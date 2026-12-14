@@ -1,5 +1,20 @@
 # Changelog (Android)
 
+## v3.0.1
+Struktur & UI
+- Tombol dipisah: titik tiga (kanan atas) = Pengaturan; tombol kanan bawah = halaman Kelola Kota tersendiri (bukan lagi di dalam Pengaturan), lengkap dengan search, Gunakan lokasi saya, daftar kota, dan tombol tambah (FAB) ala ColorOS 17
+- Pengaturan dirapikan gaya ColorOS 17 dengan kartu About di paling atas: foto, nama pembuat (riskigma), dan versi aplikasi
+- Perbaikan: tombol "Gunakan lokasi saya" tidak lagi nabrak dengan kolom pencarian
+
+Animasi
+- Animasi buka/tutup panel dibuat bertahap dan lebih fluid: muncul sebagai bubble dari tombol, sedikit memantul, baru melebar penuh (dan sebaliknya saat ditutup)
+- Animasi geser antar kota diperkuat: perpindahan lebih jauh, sedikit rotasi, dan pegas yang lebih terasa
+
+Tampilan
+- Awan kini ikut bergerak saat layar di-scroll (efek parallax; lapisan awan dekat bergeser lebih jauh dari yang jauh)
+
+> Catatan: foto di kartu About adalah placeholder. Ganti dengan fotomu dengan menimpa file `app/src/main/assets/avatar.png`.
+
 ## v3.0.0
 Tampilan
 - Awan dirombak jadi realistis ala ColorOS 17: gumpalan bervolume dengan dasar rata, puncak berlobus, cahaya dari atas dan bayangan di bawah (menggantikan awan gumpal blur yang lama)

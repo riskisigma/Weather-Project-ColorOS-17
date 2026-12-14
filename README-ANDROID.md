@@ -1,4 +1,4 @@
-# Cuaca Widget untuk Android (v3.0.0)
+# Cuaca Widget untuk Android (v3.0.1)
 
 Isi proyek ini: aplikasi cuaca dengan tampilan yang sama seperti versi Windows
 (awan berlapis, hujan, depth, animasi fluid), ditambah widget layar utama.
