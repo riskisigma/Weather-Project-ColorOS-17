@@ -1,4 +1,4 @@
-# 🌦️ Weather
+# Weather #
 
 A beautiful Android weather app with realistic clouds, fluid ColorOS 17-style
 animations, and a home-screen widget — powered by free Open-Meteo data (no API key).
