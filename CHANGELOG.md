@@ -1,5 +1,20 @@
 # Changelog (Android)
 
+## v3.1.0 (stable)
+Animasi
+- Geser antar kota sekarang mengikuti jari: tahan dan geser, berhenti di tengah pun kontennya ikut; dilepas → lanjut ke kota berikutnya atau balik lagi. Lebih lurus (tanpa miring) dan fluid
+- Animasi buka Pengaturan diganti jadi geser mulus dari kanan ke kiri (tidak lagi patah-patah), dan background di belakang tidak lagi ikut nge-zoom — diam di tempat
+- Animasi buka Kelola Kota dibuat zoom dari besar ke kecil (dan sebaliknya saat ditutup), tanpa nge-zoom background
+
+Tampilan
+- Pengaturan di-redesign ala ColorOS 17: background hitam flat, kartu abu gelap (bukan abu-putih lagi)
+- Halaman Kelola Kota: tiap kota jadi kartu dengan background sesuai cuacanya (suhu, AQI, kondisi), seperti ColorOS
+- Buka Kelola Kota tidak lagi otomatis memunculkan keyboard; untuk menambah kota tekan tombol + (FAB)
+- Ketuk kartu kota untuk langsung pindah ke kota itu
+
+Performa
+- Optimasi untuk HP kelas menengah (mis. Helio G99): render dioptimalkan, jumlah partikel awan/hujan/salju dikurangi, dan mode Auto lebih cepat menurunkan kualitas efek saat terdeteksi framedrop
+
 ## v3.0.1
 Struktur & UI
 - Tombol dipisah: titik tiga (kanan atas) = Pengaturan; tombol kanan bawah = halaman Kelola Kota tersendiri (bukan lagi di dalam Pengaturan), lengkap dengan search, Gunakan lokasi saya, daftar kota, dan tombol tambah (FAB) ala ColorOS 17
