@@ -29,6 +29,24 @@ Download it from **Release Github** .apk , and then install it from File manager
 
 The full guide, including Android Studio and widget setup, is in [README-ANDROID.md](README-ANDROID.md) (Indonesian). See [CHANGELOG.md](CHANGELOG.md) for the version history (Indonesian).
 
+## 🛡️ About the security warning
+
+Android may show a warning when you install this app. That happens because the APK comes from GitHub instead of the Play Store, and it is signed with a debug key, so Google doesn't recognize the developer. The warning alone doesn't mean a virus was found.
+
+**What the app can access**
+- 🌐 **Internet:** to load weather data
+- 📍 **Location (optional):** to show the weather where you are. You can deny it and search for a city instead
+
+It doesn't ask for access to your contacts, files, camera, or messages. It only connects to Open-Meteo (weather, air quality, and city search) and BigDataCloud (location names).
+
+**How to install**
+1. Download the APK only from this repository.
+2. Open the file. If asked, allow your browser or file manager to install unknown apps.
+3. If Play Protect says the app is unrecognized, you can let it scan the app, then choose whether to install or if you can't install because of play protect, disable it then turn it on after installing.
+4. When you're done, turn the unknown apps permission off again.
+
+🔍 Want to check for yourself? The full source code is here, and you can build the APK with GitHub Actions.
+
 ## 🛠️ Tech
 
 - **Interface:** HTML, CSS, and JavaScript in a WebView, with no libraries
