@@ -549,7 +549,7 @@ function strike(force){near=force||Math.random()<.68;if(calm)near=false;bx=.16+M
 function frame(now){requestAnimationFrame(frame);if(HID||PAUSE||!ok||!S){last=now;ld=0;return}
  const L=LVT[LV],fp=busy||(s.rain+s.snow+s.storm<.03)?30:L.fps;/* awan bergerak lambat: 30 fps cukup kalau tidak ada hujan/salju/petir */if(now-ld<1000/fp-3)return;const di=now-ld;ld=now;
  if(!busy&&S.perf=='auto'&&LV<2&&di<250&&raw.sheet){sumI+=di;if(++cntI>=90){if(sumI/cntI>1000/fp*1.4){AL=LV+1;level(AL)}sumI=cntI=0}}
- const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;if(T>3000)T-=2600;Tw=(Tw+dt*(1+s.wind*2.2))%1e4;draw(dt,fp>40)}
+ const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;if(T>3000)T-=2600;Tw=(Tw+dt*(1+s.wind*2.2))%1e4;draw(dt,fp>40);front(dt,FL)}
 function draw(dt,half){const L=LVT[LV],fst=first,k=first?1:1-Math.exp(-dt*2.4);first=false;for(const q in s)s[q]+=(tg[q]-s[q])*k;const t=colors(tg);sky=sky?[mix(sky[0],t[0],k),mix(sky[1],t[1],k)]:t;
  scS+=(sc-scS)*Math.min(1,dt*14);const F=S.fx;for(let i=0;i<2;i++)yo[i]+=(yt[i]-yo[i])*k;ht+=((busy||pull?0:1)-ht)*(fst?1:1-Math.exp(-dt*(busy||pull?16:5)));
  let fl=0,gb=0,co=0,go=0,rv=1;
@@ -560,12 +560,11 @@ function draw(dt,half){const L=LVT[LV],fst=first,k=first?1:1-Math.exp(-dt*2.4);f
  const rn=s.rain*F>.02,sn=s.snow*F>.02;
  /* hujan 60 fps di atas langit 30 fps: awan digambar ke tekstur dan dipakai dua kali */
  const ca=half&&(rn||sn)&&fl<.002;let heavy=true;if(ca){if(fw!==w||fh!==h||!fb)mkfb(w,h);odd^=1;heavy=fst||!fok||odd}else fok=false;
- gl.viewport(0,0,w,h);gl.disable(gl.BLEND);gl.bindBuffer(gl.ARRAY_BUFFER,b1);gl.enableVertexAttribArray(0);gl.disableVertexAttribArray(1);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ FL=fl;gl.viewport(0,0,w,h);gl.disable(gl.BLEND);gl.bindBuffer(gl.ARRAY_BUFFER,b1);gl.enableVertexAttribArray(0);gl.disableVertexAttribArray(1);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
  if(heavy){if(ca)gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.useProgram(P1.p);
  gl.uniform2f(u.R,w,h);gl.uniform2f(u.Yo,yo[0],yo[1]);gl.uniform1f(u.Tw,Tw);for(const[n,v]of[['T',T],['Day',s.day],['Cov',s.cover],['Rain',s.rain],['Fog',s.fog*Math.min(1,.5+F*.5)],['Scr',Math.min(1.2,scS/H0)],['Gold',s.gold],['Ph',phase]])gl.uniform1f(u[n],v);
  f3(u.A,c1[0]);f3(u.B,c1[1]);f3(u.Cs,Cs);f3(u.Ca,Ca);gl.uniform4f(u.Fl,bx*w/h,near?.2:.26,fl*Math.min(1.2,F),gb);gl.uniform3f(u.Bo,rv,co*Math.min(1.2,F),go*Math.min(1.2,F));for(let i=0;i<5;i++)gl.uniform1i(u[UN[i]],i);
  gl.drawArrays(gl.TRIANGLES,0,3);if(ca){gl.bindFramebuffer(gl.FRAMEBUFFER,null);fok=true}}
- front(dt,fl);
  if(ca){gl.useProgram(P3.p);gl.uniform2f(P3.u.R,w,h);gl.uniform1i(P3.u.tF,5);gl.drawArrays(gl.TRIANGLES,0,3)}
  if(!rn&&!sn)return;
  const v=P2.u;gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(P2.p);gl.bindBuffer(gl.ARRAY_BUFFER,b2);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(0,2,gl.FLOAT,false,24,0);gl.vertexAttribPointer(1,4,gl.FLOAT,false,24,8);
@@ -575,7 +574,7 @@ function draw(dt,half){const L=LVT[LV],fst=first,k=first?1:1-Math.exp(-dt*2.4);f
  if(rn){go2(0,330*L.rn*Math.min(1,s.rain*F),1,.05+s.wind*.22);if(hs>.01)go2(3,330*L.rn*Math.min(1,s.rain*F),1,.05+s.wind*.22);if(LV<2)go2(2,26*Math.min(1,s.rain*F),Math.min(1,(s.rain-.15)*2),0)}
  if(sn)go2(1,240*L.rn*Math.min(1,s.snow*F),1,.2+s.wind*2)}
 /* waktu awan sendiri, supaya ganti kecepatan angin tidak membuat awan melompat */
-let Tw=74+Math.random()*16,yo=[.12,.33],yt=[.12,.33],fok=false,ht=0,pull=0,cd=null;
+let Tw=74+Math.random()*16,yo=[.12,.33],yt=[.12,.33],fok=false,FL=0,ht=0,pull=0,cd=null;
 function mkfb(w,h){if(fb){gl.deleteFramebuffer(fb);gl.deleteTexture(ft)}ft=gl.createTexture();gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,ft);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[a,b]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST]])gl.texParameteri(gl.TEXTURE_2D,a,b);
  fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,ft,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);fw=w;fh=h;fok=false}
 /* bulan sesuai fase asli, untuk kartu */
@@ -586,9 +585,9 @@ addEventListener('resize',size);size();requestAnimationFrame(frame);
 return{ready,moon,colors,strike,level:()=>level(S.perf=='high'?0:S.perf=='lite'?2:AL),snap:()=>{first=true},busy:v=>{busy=v;sumI=cntI=0},scroll:v=>{sc=v},card:c=>{cd=c},pull:v=>{pull=v},lay:(a,b)=>{yt=[a,b]},
  /* lapisan awan yang melintas di depan angka, dengan rumus yang sama seperti di shader */
  get fr(){const c=s.cover,S1=(a,b)=>{const x=Math.min(1,Math.max(0,(c-a)/(b-a)));return x*x*(3-2*x)},sh=S1(.72,.92),sy=Math.min(1.2,scS/H0),wx=(x,y)=>(Math.sin(y*9+T*.09)+.5*Math.sin(y*21-T*.13))*.0045,wy=(x,y)=>(Math.sin(x*8+T*.11)+.5*Math.sin(x*17-T*.07))*.0045;
-  return{raw,H:H0,tint:tint(s),wx,wy,L:[{n:'scat',a:S1(.08,.25)*(1-S1(.72,.93))*S1(.12,.4),x:.46,x0:.37+Tw*.0027,y:.92,y0:yo[0]-sy*.13,d:1},{n:'bank',a:S1(.4,.62)*(.95-.15*sh),x:.6,x0:.2+Tw*.0031,y:1.06,y0:.56+(yo[1]-.56)*sh-sy*.16,d:1.04}]}},phase:p=>{phase=p},
+  return{raw,H:H0,sy,tint:tint(s),wx,wy,L:[{n:'scat',a:S1(.08,.25)*(1-S1(.72,.93))*S1(.12,.4),x:.46,x0:.37+Tw*.0027,y:.92,y0:yo[0]-sy*.13,d:1},{n:'bank',a:S1(.4,.62)*(.95-.15*sh),x:.6,x0:.2+Tw*.0031,y:1.06,y0:.56+(yo[1]-.56)*sh-sy*.16,d:1.04}]}},phase:p=>{phase=p},
  scene(code,day,wind,gold){const c=W(code);tg={cover:c.cover,rain:c.rain,snow:c.snow,storm:c.storm,fog:c.fog,day:day?1:0,wind:Math.min(1,wind/40),gold:gold||0};if(c.storm&&s.storm<.5)next=.9;return colors(tg)},
- get lv(){return LV},_t:{get Tw(){return Tw},set Tw(v){Tw=v},dr:draw,bolt(t){bt=t;near=true;bx=.4;drawBolt()},step(){first=true;draw(.0001)}}}})();
+ get lv(){return LV},_t:{get heavy(){return odd},get Tw(){return Tw},set Tw(v){Tw=v},dr:draw,bolt(t){bt=t;near=true;bx=.4;drawBolt()},step(){first=true;draw(.0001)}}}})();
 /* ---------- pegas asli: kurva dihitung dari kekakuan & redaman, lalu dijalankan compositor lewat linear() ---------- */
 const LIN=window.CSS&&CSS.supports('animation-timing-function','linear(0,.5,1)');
 function spring(k,c,v0=0){let x=0,v=v0,t=0,o=[0],d=1/240,i=0;while(t<2){for(let j=0;j<2;j++){v+=(k*(1-x)-c*v)*d/2;x+=v*d/2}t+=d;if(++i%5==0)o.push(+x.toFixed(4));if(Math.abs(1-x)<.0008&&Math.abs(v)<.01)break}o.push(1);return{duration:Math.round(t*1000),easing:LIN?`linear(${o.join()})`:'cubic-bezier(.22,1,.36,1)'}}
@@ -602,7 +601,7 @@ function mk(){const e=document.createElement('div');e.className='pg off';e.inner
  let tick=0;p.scr.addEventListener('scroll',()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;head(p)})},{passive:true});
  e.style.pointerEvents='none';pager.appendChild(e);pool.push(p);return p}
 /* saat scroll: angka mengecil & memudar, langit ikut bergeser */
-function head(p){const y=p.scr.scrollTop,h=innerHeight,k=Math.min(1,y/(h*.27));p.hero.style.transform=y?`translate3d(0,${(y*.32).toFixed(1)}px,0) scale(${(1-k*.16).toFixed(3)})`:'';p.hero.style.opacity=(1-k*k).toFixed(3);if(p===P)SKY.scroll(y)}
+function head(p){const y=p.scr.scrollTop,h=innerHeight,k=Math.min(1,y/(h*.27));if(k<1||p.hk<1)p.hero.style.transform=y?`translate3d(0,${(y*.32).toFixed(1)}px,0) scale(${(1-k*.16).toFixed(3)})`:'';p.hero.style.opacity=(1-k*k).toFixed(3);p.hero.style.visibility=k<1?'':'hidden';p.hk=k;if(p===P)SKY.scroll(y)}
 const sideOf=d=>{const L=S.cities.length;return(idx+d+L)%L};
 /* d = -1 kota sebelumnya, 1 berikutnya */
 function neighbor(d){if(S.cities.length<2)return null;const j=sideOf(d);let p=pool.find(q=>q!==P&&q.ci===j);if(!p){p=pool.find(q=>q!==P&&q.ci<0)||(pool.length<3?mk():pool.find(q=>q!==P&&q.ci!==sideOf(-d))||pool.find(q=>q!==P));fill(p,j)}return p}
@@ -681,8 +680,9 @@ function show(anim){if(raf){pend=1;return}if(idx>=S.cities.length)idx=Math.max(0
  P.e.classList.remove('off');fill(P,idx);chrome1();if(anim)replay();prep()}
 /* ---------- depth: awan melintas di depan angka suhu ----------
    Angka digambar di kanvas kecil, lalu potongan awan yang sama dengan awan di langit dilukis di atasnya, hanya di dalam bentuk angkanya.
-   Saat diam cukup 12 kali per detik karena awan bergerak pelan. Bagian atas angka tidak pernah tertutup penuh supaya tetap terbaca. */
-let NR=null,fAcc=9,fSc=-1;const bk={};
+   Saat diam cukup 12 kali per detik karena awan bergerak pelan. Selama halaman di-scroll tidak digambar sama sekali supaya hujan tetap lancar;
+   begitu berhenti, awan di dalam angka menyusul ke tempatnya. Bagian atas angka tidak pernah tertutup penuh supaya tetap terbaca. */
+let NR=null,fAcc=9,fSc=0,fSt=0;const bk={};
 const nc=document.createElement('canvas'),nx=nc.getContext('2d');
 /* tekstur awan diwarnai sesuai suasana; hanya baris yang dilewati angka yang dihitung */
 function bake(L,F){const g=F.raw[L.n];if(!g||!NR)return null;const o=bk[L.n]||(bk[L.n]={c:document.createElement('canvas'),t:0,q:null}),q=[...F.tint[0],...F.tint[1]],v=y=>Math.max(0,Math.min(g.h,Math.round((y/F.H-L.y0)*L.y*g.h))),r0=v(NR[0]-24),r1=v(NR[1]+36),now=performance.now();
@@ -700,12 +700,12 @@ function numDraw(p,F,force){const e=p.temp,tx=e.textContent,w=e.offsetWidth,h=e.
  x.setTransform(D,0,0,D,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);const a=168*Math.PI/180,l=(Math.abs(w*Math.sin(a))+Math.abs(h*Math.cos(a)))/2,g=x.createLinearGradient(w/2-Math.sin(a)*l,h/2+Math.cos(a)*l,w/2+Math.sin(a)*l,h/2-Math.cos(a)*l);g.addColorStop(.42,'#fff');g.addColorStop(.88,'rgba(255,255,255,.82)');
  x.font=p.nf;x.fillStyle=g;for(const[ch,X]of p.ng)x.fillText(ch,X,p.nb);
  const b=c.getBoundingClientRect(),k=b.width/w;if(!k)return;if(nc.width<c.width||nc.height<c.height){nc.width=Math.max(nc.width,c.width);nc.height=Math.max(nc.height,c.height)}
- nx.setTransform(1,0,0,1,0,0);nx.globalCompositeOperation='source-over';nx.globalAlpha=1;nx.clearRect(0,0,nc.width,nc.height);nx.setTransform(D/k,0,0,D/k,-b.left*D/k,-b.top*D/k);let any=false;const px=(b.left+b.width/2)/F.H,py=(b.top+b.height/2)/F.H,wx=F.wx(px,py),wy=F.wy(px,py);
- for(const L of F.L){if(L.a<.02)continue;const o=bake(L,F);if(!o)continue;any=true;const g2=F.raw[L.n],W=F.H/L.x,y=(L.y0+((o.r0/g2.h)-wy)/L.y)*F.H,hh=(o.r1-o.r0)/g2.h/L.y*F.H;let X=-(((L.x0+wx)%1+1)%1)*W;nx.globalAlpha=Math.min(1,L.a);for(;X<b.right;X+=W)if(X+W>b.left)nx.drawImage(o.c,X,y,W,hh)}
+ nx.setTransform(1,0,0,1,0,0);nx.globalCompositeOperation='source-over';nx.globalAlpha=1;nx.clearRect(0,0,nc.width,nc.height);nx.setTransform(D/k,0,0,D/k,-b.left*D/k,-b.top*D/k);let any=false;/* selisih letak sejak gambar terakhir, lalu mengecil jadi nol */const at=b.top+F.sy*.14*F.H;if(p.sk&&p.at!=null){p.oy=Math.max(-90,Math.min(90,at-p.at+(p.oy||0)));p.sk=0}else p.oy=Math.abs(p.oy||0)<.4?0:p.oy*.78;p.sk=0;p.at=at;const px=(b.left+b.width/2)/F.H,py=(b.top+b.height/2)/F.H,wx=F.wx(px,py),wy=F.wy(px,py);
+ for(const L of F.L){if(L.a<.02)continue;const o=bake(L,F);if(!o)continue;any=true;const g2=F.raw[L.n],W=F.H/L.x,y=(L.y0+((o.r0/g2.h)-wy)/L.y)*F.H,hh=(o.r1-o.r0)/g2.h/L.y*F.H;let X=-(((L.x0+wx)%1+1)%1)*W;nx.globalAlpha=Math.min(1,L.a);for(;X<b.right;X+=W)if(X+W>b.left)nx.drawImage(o.c,X,y+p.oy,W,hh)}
  if(!any)return;nx.setTransform(D,0,0,D,0,0);nx.globalAlpha=1;nx.globalCompositeOperation='destination-in';const m=nx.createLinearGradient(0,h*.10,0,h*.62);m.addColorStop(0,'rgba(0,0,0,.12)');m.addColorStop(.55,'rgba(0,0,0,.6)');m.addColorStop(1,'rgba(0,0,0,.86)');nx.fillStyle=m;nx.fillRect(0,0,w+1,h+1);
  x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';x.drawImage(nc,0,0)}
 /* dipanggil setiap langit digambar */
-function front(dt,fl){if(!P)return;if(!S.depth){for(const p of pool)numOff(p);return}if(MC.busy||MD.busy||openEl)return;const sc=P.scr.scrollTop,mv=raf||sc!==fSc||document.body.classList.contains('go');fSc=sc;fAcc+=dt;const due=mv||fAcc>.08;if(due)fAcc=0;const F=SKY.fr;
+function front(dt,fl){if(!P)return;if(!S.depth){for(const p of pool)numOff(p);return}if(MC.busy||MD.busy||openEl)return;const sc=P.scr.scrollTop;if(sc!==fSc){fSc=sc;fSt=.12;P.sk=1;return}if(fSt>0){fSt-=dt;return}if(sc>innerHeight*.27)return;fAcc+=dt;const due=raf||P.sk||P.oy||fAcc>.08;if(due)fAcc=0;const F=SKY.fr;
  for(const p of pool){if(p.ci<0){numOff(p);continue}if(due||!p.nk||!p.nk.startsWith(p.temp.textContent+','))numDraw(p,F)}
  const b=fl>.01?`brightness(${(1+fl*1.5).toFixed(2)})`:'';if(P.fb!==b)P.nc.style.filter=P.fb=b}
 /* letak angka saat diam menentukan tinggi awan di langit */
