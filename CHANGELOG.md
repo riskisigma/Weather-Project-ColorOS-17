@@ -1,5 +1,17 @@
 # Changelog (Android)
 
+## v4.5.0
+- Efek depth: awan melintas di depan angka suhu, jadi angkanya tertutup sebagian. Sakelarnya di Pengaturan > Performa
+- Hujan memercik di tepi atas kartu pertama, dan percikannya hilang saat halaman di-scroll. Bisa dimatikan di Pengaturan > Performa
+- Pil AQI di bawah suhu; ketuk untuk melihat grafik 24 jam
+- Posisi suhu bisa di kiri, tengah, atau kanan (Pengaturan > Tampilan)
+- Lingkaran cahaya tipis di sekitar matahari saat cerah
+- Performa: saat hujan dan salju, awan digambar separuh lebih jarang tanpa mengurangi kehalusan hujannya
+- Opasitas panel sekarang membuat kartu makin gelap, bukan makin putih
+- Awan tidak lagi melompat saat pindah ke kota yang anginnya berbeda
+- Suhu dan ikon "Kini" di prakiraan per jam sekarang selalu sama dengan suhu besar
+- Nama aplikasi dan widget sekarang Weather
+
 ## v4.4.1
 - Perbaikan: aplikasi tertutup sendiri saat Peringatan hujan atau Ringkasan pagi dinyalakan
 - Animasi kartu detail disamakan dengan animasi kartu kota: kartunya sendiri yang membesar, isinya melebur ke grafik

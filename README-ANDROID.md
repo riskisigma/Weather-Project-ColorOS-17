@@ -1,4 +1,4 @@
-# Cuaca Widget untuk Android (v4.4.1)
+# Weather untuk Android (v4.5.0)
 
 Isi proyek ini: aplikasi cuaca bergaya ColorOS 17 dengan langit realistis dan animasi
 pegas, ditambah widget layar utama.
@@ -26,13 +26,13 @@ Butuh Android 8.0 atau lebih baru.
 
 1. Kirim file APK ke HP (kabel USB, Google Drive, atau Telegram).
 2. Buka file-nya. Kalau diminta, izinkan "Pasang dari sumber ini".
-3. Buka aplikasi **Cuaca**. Saat pertama kali, izinkan akses lokasi: kota pertama
+3. Buka aplikasi **Weather**. Saat pertama kali, izinkan akses lokasi: kota pertama
    otomatis diambil dari lokasimu. Kalau ditolak, cari kota lewat tombol di kanan bawah.
    Bahasa mengikuti bahasa HP dan bisa diganti di Pengaturan.
 
 ## Memasang widget layar utama
 
-Tekan lama di layar utama > Widget > **Cuaca 2x2**, **4x2**, atau **4x4** > seret ke layar.
+Tekan lama di layar utama > Widget > **Weather 2x2**, **4x2**, atau **4x4** > seret ke layar.
 Susunannya menyesuaikan kalau ukurannya diubah. Animasinya berjalan sekitar 5 detik saat widget
 muncul, lalu berhenti.
 

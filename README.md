@@ -2,16 +2,19 @@
 
 An Android weather app with realistic skies, animations that follow your finger, and home screen widgets. The look is inspired by ColorOS 17.
 
-![Screenshots of the Cuaca app](docs/pratinjau.jpg)
+![Screenshots of the Weather app](docs/pratinjau.jpg)
 
 *Weather data in the screenshots is sample data.*
 
 ## ✨ Features
 
 - ☁️ **Living skies:** volumetric clouds, rain, snow, fog, stars, and branching lightning that lights up the clouds
+- 💧 **Rain that lands:** drops splash along the top edge of the first card. You can turn it off
+- 🪟 **Depth effect:** clouds drift in front of the temperature. You can turn it off
 - 🌙 **Moon that matches today's phase**, based on NASA imagery of the lunar surface
 - 📅 **Forecasts** for 24 hours and 7 days, plus a rain summary and daily tips
 - 📊 **Detail cards:** air quality, UV, wind, humidity, pressure, sunrise and sunset, moon phase, and more. You can hide any card
+- 🍃 **AQI at a glance** under the temperature, which you can place on the left, center, or right
 - 👆 **Multiple cities:** swipe between them with spring-based motion
 - 📱 **Animated widgets** in 2x2, 4x2, and 4x4: they play for about 5 seconds, then stop. Each widget can show a different city
 - 🔔 **Rain alerts and a morning summary** (both optional)

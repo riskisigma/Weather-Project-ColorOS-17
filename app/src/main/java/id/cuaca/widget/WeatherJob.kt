@@ -36,7 +36,7 @@ class WeatherJob : JobService() {
         /** Nyalakan atau matikan jadwal sesuai pengaturan. Jadwal yang sudah ada tidak diulang dari awal. */
         fun sync(ctx: Context) {
             // gagal menjadwalkan tidak boleh ikut menutup aplikasi
-            try { plan(ctx) } catch (e: RuntimeException) { Log.w("Cuaca", "Jadwal notifikasi gagal", e) }
+            try { plan(ctx) } catch (e: RuntimeException) { Log.w("Weather", "Jadwal notifikasi gagal", e) }
         }
 
         private fun plan(ctx: Context) {

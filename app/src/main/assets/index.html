@@ -1,7 +1,7 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';script-src 'self' 'unsafe-inline';connect-src https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://api.bigdatacloud.net;img-src 'self' data:;font-src 'self'">
-<title>Cuaca</title>
+<title>Weather</title>
 <link rel="preload" href="fonts/OPPOSans3-VF.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 @font-face{font-family:"OPPO Sans";src:url(fonts/OPPOSans3-VF.ttf) format("truetype");font-weight:300 700;font-display:block}
@@ -19,7 +19,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linec
 /* ===== halaman kota ===== */
 #pager{position:absolute;inset:0;z-index:2;touch-action:pan-y;overflow:clip}
 .pg{position:absolute;inset:0;contain:layout style;will-change:transform}
-.hd,.tw,.cond,.cards>*{will-change:transform}
+.hd,.tw,.cond,.aqp,.cards>*{will-change:transform}
 .pg.off{visibility:hidden}
 .scr{position:absolute;inset:calc(var(--sat,0px) + 80px) -50vw 0;overflow-y:auto;overscroll-behavior:none;scrollbar-width:none;padding:8px calc(50vw + 16px) calc(var(--sab,0px) + 100px)}
 .scr::-webkit-scrollbar,.hs::-webkit-scrollbar,.sc::-webkit-scrollbar{display:none}
@@ -35,9 +35,19 @@ svg.i{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linec
 .tw{position:relative}
 .temp{font-size:clamp(100px,31vw,132px);font-weight:600;line-height:1;letter-spacing:-.04em;font-feature-settings:"tnum"}
 .deg{position:absolute;left:100%;top:.02em;margin-left:3px;font-size:clamp(46px,14vw,62px);font-weight:500;line-height:1}
-.cond{display:flex;align-items:baseline;gap:9px;margin-top:12px;font-size:17.5px;font-weight:500;text-shadow:0 1px 3px rgba(15,25,45,.4),0 2px 14px rgba(15,25,45,.3)}
+.cond{display:flex;align-items:baseline;gap:9px;margin-top:12px;font-size:17.5px;font-weight:500;text-shadow:0 1px 3px rgba(15,25,45,.5),0 0 12px rgba(15,25,45,.38),0 0 26px rgba(15,25,45,.28)}
+/* angka suhu seperti kena cahaya langit: gradien diam, tidak digambar ulang */
+.temp{text-shadow:none;background:linear-gradient(168deg,#fff 42%,rgba(255,255,255,.82) 88%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .05em;margin:0 -.05em}
+.nc{position:absolute;pointer-events:none;display:none}.cv .nc{display:block}.cv .temp{background:none}
+.deg{opacity:.86}
+.aqp{position:relative;display:flex;align-items:center;gap:7px;margin-top:12px;height:32px;padding:0 13px 0 11px;border-radius:16px;font-size:13.5px;font-weight:500;background:rgba(22,34,56,.30);text-shadow:0 1px 3px rgba(15,25,45,.4)}
+.aqp[hidden]{display:none}.aqp i.dt{width:8px;height:8px;border-radius:50%;flex:none}
+[data-ta=left] .hero{align-items:flex-start;padding-left:8px;padding-right:8px;transform-origin:0 50%}
+[data-ta=right] .hero{align-items:flex-end;padding-left:8px;padding-right:8px;transform-origin:100% 50%}
+[data-ta=left] .tw{margin-left:-5px}
+[data-ta=right] .tw{margin-right:clamp(26px,8vw,36px)}
 /* ===== kartu ===== */
-.g{position:relative;overflow:hidden;background:linear-gradient(rgba(255,255,255,var(--g)),rgba(255,255,255,var(--g))),rgba(22,34,56,.34);border-radius:24px;padding:14px 16px 15px;margin-top:10px}
+.g{position:relative;overflow:hidden;background:linear-gradient(rgba(255,255,255,.055),rgba(255,255,255,.055)),rgba(20,29,48,calc(.14 + var(--g)*1.95));border-radius:24px;padding:14px 16px 15px;margin-top:10px}
 .cl{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;font-weight:500;opacity:.82;margin-bottom:10px}
 .cl .lb{display:flex;align-items:center;gap:7px;min-width:0}
 .hs{display:flex;overflow-x:auto;gap:2px;scrollbar-width:none;margin:0 -8px;padding:0 6px;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
@@ -45,7 +55,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linec
 .h small{opacity:.82;font-size:12.5px}.h b{font-weight:500;font-size:17px}
 .h.now{background:rgba(255,255,255,.14)}
 .h .ci{width:36px;height:36px}
-.h .p,.d .p,.dc .p{font-size:11.5px;color:#b5dcff;font-weight:500;min-height:14px;text-align:center}
+.h .p,.d .p,.dc .p{font-size:11.5px;color:#b5dcff;font-weight:500;height:16px;line-height:16px;text-align:center}
 .d{display:grid;grid-template-columns:74px 32px 34px 32px 1fr 32px;align-items:center;gap:6px;height:40px;font-size:15px}
 .d+.d{border-top:1px solid rgba(255,255,255,.08)}
 .d em{font-style:normal;opacity:.66;text-align:right}.d>b{font-weight:500;text-align:right}
@@ -98,14 +108,14 @@ svg.i{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linec
 .spin{width:30px;height:30px;margin:16px auto 0;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* contour glow untuk semua kartu; hanya garis tepi diam, jadi tidak menambah kerja saat digeser */
-.g,.card,.srch,#res,.ccard,#menu,.pbtn,.seg,.tp,.h.now,.about{box-shadow:inset 0 1px 6px rgba(255,255,255,.10),inset 0 -2px 8px rgba(255,255,255,.06)}
-.g::before,.card::before,.srch::before,#res::before,.ccard::before,#menu::before,.pbtn::before,.seg::before,.tp::before,.h.now::before,.about::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.1px;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,var(--r1,.66)),rgba(255,255,255,.20) 26%,rgba(255,255,255,.08) 52%,rgba(255,255,255,.16) 76%,rgba(255,255,255,var(--r2,.46)));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.g,.card,.srch,#res,.ccard,#menu,.pbtn,.seg,.tp,.h.now,.aqp,.about{box-shadow:inset 0 1px 6px rgba(255,255,255,.10),inset 0 -2px 8px rgba(255,255,255,.06)}
+.g::before,.card::before,.srch::before,#res::before,.ccard::before,#menu::before,.pbtn::before,.seg::before,.tp::before,.h.now::before,.aqp::before,.about::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.1px;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,var(--r1,.66)),rgba(255,255,255,.20) 26%,rgba(255,255,255,.08) 52%,rgba(255,255,255,.16) 76%,rgba(255,255,255,var(--r2,.46)));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .tp,.h.now,.seg{--r1:.42;--r2:.28}#res:empty{display:none}
 /* cahaya di bawah jari: satu elemen yang digeser compositor, jadi kartu tidak digambar ulang */
 .gl{position:absolute;left:0;top:0;width:300px;height:300px;margin:-150px 0 0 -150px;z-index:2;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .4s;will-change:transform,opacity;background:radial-gradient(circle,rgba(255,255,255,.30),rgba(255,255,255,.13) 34%,rgba(255,255,255,.03) 58%,transparent 70%)}
 .gl.sm{width:120px;height:120px;margin:-60px 0 0 -60px;background:radial-gradient(circle,rgba(255,255,255,.62),rgba(255,255,255,.22) 45%,transparent 70%)}
 .gl.on{opacity:1;transition:opacity .08s}
-#gear,#bp,#add,#fab,.cls,.seg,.tp,.pbtn,.srch,.h.now{overflow:hidden}
+#gear,#bp,#add,#fab,.cls,.seg,.tp,.pbtn,.srch,.h.now,.aqp{overflow:hidden}
 #gear,#bp,#add,#fab,.cls{touch-action:none}
 /* ===== bar bawah ===== */
 #bar{position:absolute;left:0;right:0;bottom:calc(var(--sab,0px) + 16px);z-index:4;display:flex;justify-content:center;align-items:center;pointer-events:none}
@@ -163,8 +173,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .op .sh,.op .sc>*{animation:setin var(--spd) var(--sp) calc(var(--i,0)*.022s) both}
 @keyframes setin{from{transform:translateX(56px)}to{transform:none}}
 /* contour glow dimatikan: tanpa garis tepi bertopeng, bayangan dalam, dan cahaya sentuh */
-.nog :is(#gear,#bp,#add,#fab,.cls,.g,.card,.srch,#res,.ccard,#menu,.pbtn,.seg,.tp,.h.now,.about)::before{display:none}
-.nog :is(#gear,#bp,#add,#fab,.cls,.g,.card,.srch,#res,.ccard,.pbtn,.seg,.tp,.h.now,.about,.by){box-shadow:none!important}
+.nog :is(#gear,#bp,#add,#fab,.cls,.g,.card,.srch,#res,.ccard,#menu,.pbtn,.seg,.tp,.h.now,.aqp,.about)::before{display:none}
+.nog :is(#gear,#bp,#add,#fab,.cls,.g,.card,.srch,#res,.ccard,.pbtn,.seg,.tp,.h.now,.aqp,.about,.by){box-shadow:none!important}
 .nog #menu{box-shadow:0 14px 44px rgba(0,0,0,.55)!important}
 /* jendela cuaca <-> kartu kota: win = posisi & skala, w1/w2 = dua klip saling melawan arah untuk memotong tinggi.
    Hanya transform & opacity, jadi seluruhnya berjalan di compositor. */
@@ -176,7 +186,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .mo #w1,.mo #w2,.mo #e1,.mo #e2{overflow:hidden;border-radius:var(--rr,28px);will-change:transform}
 #gh{position:absolute;inset:0;z-index:9;opacity:0;will-change:opacity;overflow:hidden}
 #gh .ccard{position:absolute;left:0;top:0;margin:0;transform-origin:0 0;transition:none;border-radius:0;box-shadow:none}#gh .ccard::before{display:none}
-#gh>.g{position:absolute;left:0;top:0;margin:0;transform-origin:0 0;animation:none!important}
+#gh>.g,#gh>.aqp{position:absolute;left:0;top:0;margin:0;transform-origin:0 0;animation:none!important}
 .g[data-k]{cursor:pointer}
 .dbig{padding:20px 8px 18px}.dbig b{display:block;font-size:52px;font-weight:600;line-height:1.05;letter-spacing:-.02em}.dbig span{display:block;margin-top:6px;font-size:15px;opacity:.82}
 .dchart{padding:14px 16px}.chart{touch-action:pan-y;margin-top:4px}.chart svg{display:block;overflow:visible}.chart text{fill:rgba(255,255,255,.78);font-size:11.5px}.chart .yl{text-anchor:end}
@@ -236,10 +246,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 const $=s=>document.querySelector(s);
 if(window.Android)document.documentElement.classList.add('an');
 if(!window.api){document.documentElement.classList.add('web');
- const K='cuaca.s',nl=(navigator.language||'id').slice(0,2),D={cities:[],unit:'C',wind:'kmh',perf:'auto',view:'line',lang:['id','en','ms','es','zh','ja'].includes(nl)?nl:'en',h24:true,glass:.14,fx:1,glow:true,nrain:false,nmorn:false};
+ const K='cuaca.s',nl=(navigator.language||'id').slice(0,2),D={cities:[],unit:'C',wind:'kmh',perf:'auto',view:'line',lang:['id','en','ms','es','zh','ja'].includes(nl)?nl:'en',h24:true,glass:.14,fx:1,glow:true,depth:true,drip:true,ta:"center",nrain:false,nmorn:false};
  const ld=()=>{try{return{...D,...JSON.parse(localStorage.getItem(K))}}catch{return{...D}}};
  const sv=s=>{try{Android.saveSettings(JSON.stringify(s))}catch{}};
- window.api={get:async()=>{const s=ld();sv(s);return s},set:async p=>{const s={...ld(),...p};try{localStorage.setItem(K,JSON.stringify(s))}catch{}sv(s);return s},version:async()=>'4.4.1'};}
+ window.api={get:async()=>{const s=ld();sv(s);return s},set:async p=>{const s={...ld(),...p};try{localStorage.setItem(K,JSON.stringify(s))}catch{}sv(s);return s},version:async()=>'4.5.0'};}
 main();
 function main(){
 let S,DATA={},ERR={},idx=0,PV='',HID=false,PAUSE=false,curTemp=null,gt=0,VER='',curLang='',locBusy=false;
@@ -335,6 +345,14 @@ d_hi:["Tertinggi", "Highest", "Tertinggi", "Máximo", "最高", "最高"],
 d_av:["Rata-rata", "Average", "Purata", "Promedio", "平均", "平均"],
 d_pop:["Peluang hujan", "Chance of rain", "Kebarangkalian hujan", "Probabilidad de lluvia", "降水概率", "降水確率"],
 s_ord:["Tahan kartu lalu geser untuk mengurutkan", "Hold and drag a card to reorder", "Tahan dan seret kad untuk menyusun", "Mantén pulsada una tarjeta y arrástrala para ordenar", "长按并拖动卡片可调整顺序", "カードを長押ししてドラッグすると並べ替えできます"],
+s_depth:["Efek depth", "Depth effect", "Kesan kedalaman", "Efecto de profundidad", "景深效果", "奥行き効果"],
+s_depthx:["Awan lewat di depan angka suhu.", "Clouds drift in front of the temperature.", "Awan melintas di hadapan angka suhu.", "Las nubes pasan por delante de la temperatura.", "云朵会从温度数字前飘过。", "雲が気温の数字の手前を流れます。"],
+s_drip:["Percikan hujan", "Rain splashes", "Percikan hujan", "Salpicaduras de lluvia", "雨滴飞溅", "雨のしぶき"],
+s_dripx:["Air memercik di tepi kartu paling atas saat hujan.", "Drops splash on the top card when it rains.", "Air memercik di tepi kad paling atas apabila hujan.", "Las gotas salpican en la tarjeta superior cuando llueve.", "下雨时雨滴会溅在最上方的卡片边缘。", "雨の日は一番上のカードの縁でしずくが跳ねます。"],
+s_ta:["Posisi suhu", "Temperature position", "Kedudukan suhu", "Posición de la temperatura", "温度位置", "気温の位置"],
+ta_l:["Kiri", "Left", "Kiri", "Izquierda", "左", "左"],
+ta_c:["Tengah", "Center", "Tengah", "Centro", "居中", "中央"],
+ta_r:["Kanan", "Right", "Kanan", "Derecha", "右", "右"],
 s_glow:['Contour glow','Contour glow','Contour glow','Contour glow','轮廓光','輪郭グロー'],s_glowx:['Garis cahaya di tepi dan di bawah jari. Matikan kalau HP terasa berat.','Light along edges and under your finger. Turn off if your phone feels slow.','Cahaya di tepi dan di bawah jari. Matikan jika telefon terasa perlahan.','Luz en los bordes y bajo el dedo. Desactívalo si el teléfono va lento.','边缘和手指下的光效。手机卡顿时可关闭。','縁と指の下の光。動作が重い場合はオフにしてください。'],sl_glass:['Opasitas panel','Panel opacity','Kelegapan panel','Opacidad del panel','面板不透明度','パネルの不透明度'],sl_blur:['Blur panel (lebih berat)','Panel blur (heavier)','Kabur panel (lebih berat)','Desenfoque (más pesado)','面板模糊（更耗电）','パネルのぼかし（重め）'],sl_radius:['Sudut jendela','Window corners','Sudut tetingkap','Esquinas','窗口圆角','ウィンドウの角'],
 s_prev:['Pratinjau efek cuaca','Weather effect preview','Pratonton kesan cuaca','Vista previa de efectos','天气特效预览','天気エフェクトのプレビュー'],
 pv_real:['Sesuai cuaca asli','Real weather','Cuaca sebenar','Clima real','实际天气','実際の天気'],pv_nc:['Malam cerah','Clear night','Malam cerah','Noche despejada','晴夜','晴れた夜'],pv_nr:['Malam hujan','Rainy night','Malam hujan','Noche de lluvia','雨夜','雨の夜'],
@@ -415,7 +433,7 @@ const SKY=(()=>{
 const cv=$('#sky'),gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
 const LVT=[{fps:60,px:1.25,rn:1},{fps:60,px:1,rn:.65},{fps:30,px:.85,rn:.4}];
 const FS=`precision highp float;
-uniform vec2 R;uniform float T,Day,Cov,Rain,Fog,Scr,Gold,Ph,Wd,Fx;uniform vec3 A,B,Cs,Ca;uniform vec4 Fl;uniform vec3 Bo;
+uniform vec2 R;uniform float T,Day,Cov,Rain,Fog,Scr,Gold,Ph;uniform vec3 A,B,Cs,Ca;uniform vec4 Fl;uniform vec3 Bo;uniform vec2 Yo;uniform float Tw;
 uniform sampler2D tS,tB,tC,tM,tL;
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 
@@ -437,15 +455,16 @@ void main(){float as=R.x/R.y;vec2 p=vec2(gl_FragCoord.x/R.y,1.-gl_FragCoord.y/R.
   vec3 w=mix(vec3(1.,.97,.90),vec3(1.,.80,.55),Gold);
   float core=smoothstep(.030,.021,d);
   c+=w*su*(core*1.6+.85*exp(-d*30.)+.42*exp(-d*9.)+.20*exp(-d*3.2)+ray*exp(-d*17.)*.42);
+  /* lingkaran cahaya tipis di sekitar matahari */
+  vec3 hd=(vec3(d)-vec3(.268,.280,.293))/vec3(.017,.018,.020);c+=exp(-hd*hd)*vec3(.95,.85,1.)*(.030+.045*smoothstep(-.2,.9,-q.x/d))*su*clr;
   vec2 ax=vec2(as*.5,.5)-sc;for(int k=0;k<3;k++){float f=k==0?.55:k==1?.95:1.5;vec2 g=p-sc-ax*f;float rr=k==0?.018:k==1?.045:.028;float gd=length(g);c+=vec3(.55,.8,.7)*smoothstep(rr,rr*.72,gd)*(.35+.65*gd/rr)*.035*su;}}
- float wi=1.+Wd*2.2;
  float a1=smoothstep(.08,.25,Cov)*(1.-smoothstep(.72,.93,Cov));
- if(a1>.01){vec2 u=vec2(p.x*.74+T*.0016*wi,(y-.0+s*.05)*1.36);vec4 t=u.y<1.&&u.y>0.?texture2D(tS,u+wb):vec4(0.);c=mix(c,mix(lit(t,1.,p),B,.18),t.a*a1*.85);
-  u=vec2(p.x*.46+.37+T*.0027*wi,(y-.12+s*.13)*.92);t=u.y<1.&&u.y>0.?texture2D(tS,u+wb):vec4(0.);c=mix(c,lit(t,1.,p),t.a*a1*smoothstep(.12,.4,Cov));}
+ if(a1>.01){vec2 u=vec2(p.x*.74+Tw*.0016,(y-.0+s*.05)*1.36);vec4 t=u.y<1.&&u.y>0.?texture2D(tS,u+wb):vec4(0.);c=mix(c,mix(lit(t,1.,p),B,.18),t.a*a1*.85);
+  u=vec2(p.x*.46+.37+Tw*.0027,(y-Yo.x+s*.13)*.92);t=u.y<1.&&u.y>0.?texture2D(tS,u+wb):vec4(0.);c=mix(c,lit(t,1.,p),t.a*a1*smoothstep(.12,.4,Cov));}
  float sh=smoothstep(.72,.92,Cov);
- if(sh>.01){vec2 u=vec2(p.x*.62+T*.0013*wi,y*.62+s*.03+.03);vec4 t=texture2D(tC,u+wb);vec3 k=lit(t,mix(.86,1.05,y),p);c=mix(c,k,sh*mix(1.,t.a,.35));}
+ if(sh>.01){vec2 u=vec2(p.x*.62+Tw*.0013,y*.62+s*.03+.03);vec4 t=texture2D(tC,u+wb);vec3 k=lit(t,mix(.86,1.05,y),p);c=mix(c,k,sh*mix(1.,t.a,.35));}
  float bk=smoothstep(.40,.62,Cov);
- if(bk>.01){float top=mix(.56,.33,sh);vec2 u=vec2(p.x*.60+.2+T*.0031*wi,(y-top+s*.16)*1.06);if(u.y>0.){vec4 t=u.y<1.?texture2D(tB,u+wb):vec4(0.);c=mix(c,lit(t,1.04,p),t.a*bk*(1.-smoothstep(.5,.95,u.y))*mix(.95,.8,sh));}}
+ if(bk>.01){float top=mix(.56,Yo.y,sh);vec2 u=vec2(p.x*.60+.2+Tw*.0031,(y-top+s*.16)*1.06);if(u.y>0.){vec4 t=u.y<1.?texture2D(tB,u+wb):vec4(0.);c=mix(c,lit(t,1.04,p),t.a*bk*(1.-smoothstep(.5,.95,u.y))*mix(.95,.8,sh));}}
  c=mix(c,mix(A,B,.6)*1.02,Rain*.22*smoothstep(.1,.8,y));
  if(Fog>.01){float n=texture2D(tC,vec2(p.x*.32+T*.004,y*.38)).g*.6+texture2D(tC,vec2(p.x*.21-T*.003+.4,y*.3+.3)).r*.5;
   c=mix(c,mix(vec3(.16,.18,.22),vec3(.77,.80,.82),Day),clamp(Fog*(.45+.55*smoothstep(.1,.75,y))*(.62+.5*n),0.,.96));}
@@ -455,23 +474,32 @@ void main(){float as=R.x/R.y;vec2 p=vec2(gl_FragCoord.x/R.y,1.-gl_FragCoord.y/R.
  c+=(h1(gl_FragCoord.xy*.37)-.5)*.012;
  gl_FragColor=vec4(c,1.);}`;
 /* partikel: posisi dihitung di GPU, CPU hanya mengirim waktu */
-const PV2=`attribute vec2 q;attribute vec4 e;uniform vec2 R;uniform float T,M,Sl,Px;varying vec2 v;varying float al,z;
-void main(){z=e.z;v=q;vec2 c;vec2 o;
- if(M<.5){float sp=.75+z*z*1.75,l=.012+z*z*.085;float y=fract(e.y+T*sp)*(1.2+l)-.1;float x=fract(e.x+floor(e.y+T*sp)*.37)*1.35-.2;vec2 d=normalize(vec2(-Sl,1.));
-  c=vec2(x*R.x/R.y-Sl*y+Sl*.3,y);o=d*q.y*l*.5+vec2(d.y,-d.x)*q.x*(.7+z*1.1)*Px/R.y;al=.07+z*z*.30;}
+const PV2=`attribute vec2 q;attribute vec4 e;uniform vec2 R;uniform float T,M,Sl,Px;uniform vec4 K;varying vec2 v;varying float al,z,yy,hk,sd;
+void main(){z=e.z;v=q;hk=0.;sd=e.x;vec2 c;vec2 o;
+ if(M<.5||M>2.5){float sp=.75+z*z*1.75,l=.012+z*z*.085,u=e.y+T*sp,f=fract(u),n=floor(u);vec2 d=normalize(vec2(-Sl,1.));
+  /* garis hujan yang dekat berhenti di tepi atas kartu (K = atas, kiri, kanan, kekuatan), lalu garis yang sama memercik */
+  float y0=K.x-d.y*l*.5,f0=(y0+.1)/(1.2+l),near=step(.40,z)*step(.52,e.w)*step(.005,K.w);float tau=(f-f0)/sp;if(M>2.5&&tau<0.){tau+=1./sp;n-=1.;}
+  float x=(fract(e.x+n*.37)*1.35-.2)*R.x/R.y,xh=x-Sl*y0+Sl*.3+d.x*l*.5;near*=step(K.y,xh)*step(xh,K.z);
+  if(M>2.5){float k=tau/(.30+.16*z);if(near<.5||k>1.){gl_Position=vec4(2.,2.,0.,1.);return;}
+   float hh=(11.+15.*z)*Px/R.y;v=vec2(q.x*1.5,.5-.5*q.y);z=k;al=K.w*(.55+.45*e.z);sd=fract(e.x*17.31+n*.619);vec2 g=vec2(xh+q.x*hh*1.5,K.x-v.y*hh+.6*Px/R.y);gl_Position=vec4(g.x*R.y/R.x*2.-1.,1.-g.y*2.,0.,1.);return;}
+  hk=near*K.w;float y=f*(1.2+l)-.1;c=vec2(x-Sl*y+Sl*.3,y);o=d*q.y*l*.5+vec2(d.y,-d.x)*q.x*(.7+z*1.1)*Px/R.y;al=.07+z*z*.30;}
  else if(M<1.5){float sp=.022+z*z*.11;float y=fract(e.y+T*sp)*1.1-.05;c=vec2((fract(e.x+T*Sl*.03)*1.1-.05)*R.x/R.y+sin(T*(.5+e.w)+e.w*40.)*.02*(.4+z),y);o=q*(1.1+z*z*6.5)*Px/R.y;al=.35+z*.55;}
  else{float r=.025+e.w*.05,k=T*r+e.y,f=fract(k),n=floor(k);float g=smoothstep(0.,.12,f),sl=smoothstep(.55,1.,f);sl*=sl;float s=(2.2+e.z*e.z*5.5)*Px/R.y*g;
   c=vec2(fract(e.x+n*.618)*R.x/R.y,fract(e.w*7.3+n*.381)*.9+sl*(.12+.5*e.z));o=q*s*vec2(1.,1.12+sl*.5);al=g*(1.-smoothstep(.93,1.,f));}
- vec2 p=c+o;gl_Position=vec4(p.x*R.y/R.x*2.-1.,1.-p.y*2.,0.,1.);}`;
-const PF=`precision mediump float;varying vec2 v;varying float al,z;uniform highp float M;uniform float Op;uniform highp vec2 R;uniform vec3 A,B,Tn;
+ vec2 p=c+o;yy=p.y;gl_Position=vec4(p.x*R.y/R.x*2.-1.,1.-p.y*2.,0.,1.);}`;
+const PF=`precision highp float;varying vec2 v;varying float al,z,yy,hk,sd;uniform highp float M;uniform highp vec4 K;uniform float Op;uniform highp vec2 R;uniform vec3 A,B,Tn;
 void main(){float a;vec3 c=Tn;
- if(M<.5){a=(1.-v.x*v.x)*smoothstep(-1.,.7,v.y)*smoothstep(1.,.85,v.y);}
+ if(M<.5){a=(1.-v.x*v.x)*smoothstep(-1.,.7,v.y)*smoothstep(1.,.85,v.y)*(1.-hk*step(K.x,yy));}
+ else if(M>2.5){/* mahkota percikan: lima butir melengkung + kilat kecil di titik kena */
+  a=exp(-(v.x*v.x*9.+v.y*v.y*90.))*(1.-z)*(1.-z)*.9;for(int i=0;i<5;i++){float r=fract(sd*(7.13+float(i)*3.71)),r2=fract(sd*(11.7+float(i)*5.3));vec2 b=vec2((float(i)-2.+(r-.5)*.9)*.52*z,(.55+1.5*r2)*z*(1.35-1.35*z));float w=.050+.035*r2;a+=smoothstep(w,w*.35,length(v-b))*(1.-z*z);}
+  a=min(a,1.);}
  else if(M<1.5){float r=dot(v,v);a=mix(smoothstep(1.,.35,r),exp(-r*3.5)*smoothstep(1.,.6,r),smoothstep(.5,1.,z));}
  else{float r=length(v);a=smoothstep(1.,.86,r);vec3 n=vec3(v,sqrt(max(1.-r*r,0.)));c=mix(B,A,.5-.5*v.y)*1.12;c*=1.-.28*smoothstep(.45,1.,r)*smoothstep(.5,-.6,v.y);
   c+=vec3(.9)*smoothstep(.34,.12,length(v-vec2(-.34,-.42)))+vec3(.28)*smoothstep(.55,.95,r)*smoothstep(.1,.9,v.y);a*=.5;}
  a*=al*Op;gl_FragColor=vec4(c*a,a);}`;
+const BF='precision highp float;uniform vec2 R;uniform sampler2D tF;void main(){gl_FragColor=texture2D(tF,gl_FragCoord.xy/R);}';
 const VS='attribute vec2 q;void main(){gl_Position=vec4(q,0.,1.);}';
-let P1,P2,b1,b2,ok=false,LV=0,AL=0,W0=0,H0=0,px=1,raw={},tx={};
+let P1,P2,P3,fb=null,ft,fw=0,fh=0,odd=0,b1,b2,ok=false,LV=0,AL=0,W0=0,H0=0,px=1,raw={},tx={};
 const mk=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}
  gl.bindAttribLocation(p,0,'q');gl.bindAttribLocation(p,1,'e');gl.linkProgram(p);const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}};
 const UN=['tS','tB','tC','tM','tL'];
@@ -481,7 +509,7 @@ const img=u=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n
 const pix=async u=>{const i=await img(u),c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);return{w:i.width,h:i.height,d:x.getImageData(0,0,i.width,i.height).data}};
 /* gambar abu bertumpuk (cahaya, ambient, alpha) -> satu tekstur RGBA */
 async function layer(n){const g=await pix('art/'+n+'.webp'),h=g.h/3|0,N=g.w*h,o=new Uint8Array(N*4),d=g.d;for(let i=0;i<N;i++){const k=i*4;o[k]=d[k];o[k+1]=d[k+N*4];o[k+3]=o[k+2]=d[k+N*8]<6?0:d[k+N*8]}return{w:g.w,h,d:o}}
-function setup(){P1=mk(VS,FS);P2=mk(PV2,PF);b1=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b1);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+function setup(){P1=mk(VS,FS);P2=mk(PV2,PF);P3=mk(VS,BF);fb=null;fw=0;b1=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b1);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
  const N=360,a=new Float32Array(N*36),c=[-1,-1,1,-1,-1,1,-1,1,1,-1,1,1];let k=0;for(let i=0;i<N;i++){const e=[Math.random(),Math.random(),Math.random(),Math.random()];for(let j=0;j<6;j++){a[k++]=c[j*2];a[k++]=c[j*2+1];for(const q of e)a[k++]=q}}
  b2=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b2);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);tx={};
  const z=new Uint8Array(4);for(const n of UN)tex(n,1,1,z,0,0);
@@ -521,32 +549,46 @@ function strike(force){near=force||Math.random()<.68;if(calm)near=false;bx=.16+M
 function frame(now){requestAnimationFrame(frame);if(HID||PAUSE||!ok||!S){last=now;ld=0;return}
  const L=LVT[LV],fp=busy||(s.rain+s.snow+s.storm<.03)?30:L.fps;/* awan bergerak lambat: 30 fps cukup kalau tidak ada hujan/salju/petir */if(now-ld<1000/fp-3)return;const di=now-ld;ld=now;
  if(!busy&&S.perf=='auto'&&LV<2&&di<250&&raw.sheet){sumI+=di;if(++cntI>=90){if(sumI/cntI>1000/fp*1.4){AL=LV+1;level(AL)}sumI=cntI=0}}
- const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;if(T>3000)T-=2600;draw(dt)}
-function draw(dt){const L=LVT[LV],k=first?1:1-Math.exp(-dt*2.4);first=false;for(const q in s)s[q]+=(tg[q]-s[q])*k;const t=colors(tg);sky=sky?[mix(sky[0],t[0],k),mix(sky[1],t[1],k)]:t;
- scS+=(sc-scS)*Math.min(1,dt*14);const F=S.fx;
+ const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;if(T>3000)T-=2600;Tw=(Tw+dt*(1+s.wind*2.2))%1e4;draw(dt,fp>40)}
+function draw(dt,half){const L=LVT[LV],fst=first,k=first?1:1-Math.exp(-dt*2.4);first=false;for(const q in s)s[q]+=(tg[q]-s[q])*k;const t=colors(tg);sky=sky?[mix(sky[0],t[0],k),mix(sky[1],t[1],k)]:t;
+ scS+=(sc-scS)*Math.min(1,dt*14);const F=S.fx;for(let i=0;i<2;i++)yo[i]+=(yt[i]-yo[i])*k;ht+=((busy||pull?0:1)-ht)*(fst?1:1-Math.exp(-dt*(busy||pull?16:5)));
  let fl=0,gb=0,co=0,go=0,rv=1;
  if(s.storm>.5){bt+=dt;if(bt>BD){next-=dt;if(next<0){next=2.2+Math.random()*4.5;strike()}}
   if(bt<=BD){const e=Math.min(1,(BD-bt)*5);if(near){rv=Math.min(1,bt/.15);const m=dec(bt,.15,1,6.5)+dec(bt,.37,.62,8)+dec(bt,.60,.42,7);fl=(m*.8+dec(bt,.15,.3,2.2))*e;gb=.75;co=((bt<.15?.22+.1*Math.sin(bt*190):0)+Math.min(1.25,m*1.25)+dec(bt,.15,.4,2.6))*e;go=co*1.15}
    else{fl=(dec(bt,.02,.42,4)+dec(bt,.34,.3,4))*e;gb=.18}}}
  const c1=sky.map(a=>a.map(v=>v/255)),[Cs,Ca]=tint(s),u=P1.u,w=cv.width,h=cv.height,f3=(n,v)=>gl.uniform3f(n,v[0],v[1],v[2]);
- gl.viewport(0,0,w,h);gl.disable(gl.BLEND);gl.useProgram(P1.p);gl.bindBuffer(gl.ARRAY_BUFFER,b1);gl.enableVertexAttribArray(0);gl.disableVertexAttribArray(1);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
- gl.uniform2f(u.R,w,h);for(const[n,v]of[['T',T],['Day',s.day],['Cov',s.cover],['Rain',s.rain],['Fog',s.fog*Math.min(1,.5+F*.5)],['Scr',Math.min(1.2,scS/H0)],['Gold',s.gold],['Ph',phase],['Wd',s.wind]])gl.uniform1f(u[n],v);
+ const rn=s.rain*F>.02,sn=s.snow*F>.02;
+ /* hujan 60 fps di atas langit 30 fps: awan digambar ke tekstur dan dipakai dua kali */
+ const ca=half&&(rn||sn)&&fl<.002;let heavy=true;if(ca){if(fw!==w||fh!==h||!fb)mkfb(w,h);odd^=1;heavy=fst||!fok||odd}else fok=false;
+ gl.viewport(0,0,w,h);gl.disable(gl.BLEND);gl.bindBuffer(gl.ARRAY_BUFFER,b1);gl.enableVertexAttribArray(0);gl.disableVertexAttribArray(1);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ if(heavy){if(ca)gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.useProgram(P1.p);
+ gl.uniform2f(u.R,w,h);gl.uniform2f(u.Yo,yo[0],yo[1]);gl.uniform1f(u.Tw,Tw);for(const[n,v]of[['T',T],['Day',s.day],['Cov',s.cover],['Rain',s.rain],['Fog',s.fog*Math.min(1,.5+F*.5)],['Scr',Math.min(1.2,scS/H0)],['Gold',s.gold],['Ph',phase]])gl.uniform1f(u[n],v);
  f3(u.A,c1[0]);f3(u.B,c1[1]);f3(u.Cs,Cs);f3(u.Ca,Ca);gl.uniform4f(u.Fl,bx*w/h,near?.2:.26,fl*Math.min(1.2,F),gb);gl.uniform3f(u.Bo,rv,co*Math.min(1.2,F),go*Math.min(1.2,F));for(let i=0;i<5;i++)gl.uniform1i(u[UN[i]],i);
- gl.drawArrays(gl.TRIANGLES,0,3);
- const rn=s.rain*F>.02,sn=s.snow*F>.02;if(!rn&&!sn)return;
+ gl.drawArrays(gl.TRIANGLES,0,3);if(ca){gl.bindFramebuffer(gl.FRAMEBUFFER,null);fok=true}}
+ front(dt,fl);
+ if(ca){gl.useProgram(P3.p);gl.uniform2f(P3.u.R,w,h);gl.uniform1i(P3.u.tF,5);gl.drawArrays(gl.TRIANGLES,0,3)}
+ if(!rn&&!sn)return;
  const v=P2.u;gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(P2.p);gl.bindBuffer(gl.ARRAY_BUFFER,b2);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(0,2,gl.FLOAT,false,24,0);gl.vertexAttribPointer(1,4,gl.FLOAT,false,24,8);
  gl.uniform2f(v.R,w,h);gl.uniform1f(v.T,T);gl.uniform1f(v.Px,px);f3(v.A,c1[0]);f3(v.B,c1[1]);const n=s.day*.35+.62+fl*.5;f3(v.Tn,[n*.90,n*.95,n]);
  const go2=(m,cn,op,sl)=>{gl.uniform1f(v.M,m);gl.uniform1f(v.Op,op);gl.uniform1f(v.Sl,sl);gl.drawArrays(gl.TRIANGLES,0,6*Math.max(0,Math.min(360,cn|0)))};
- if(rn){go2(0,330*L.rn*Math.min(1,s.rain*F),1,.05+s.wind*.22);if(LV<2)go2(2,26*Math.min(1,s.rain*F),Math.min(1,(s.rain-.15)*2),0)}
+ const hs=rn&&cd&&S.drip?ht*Math.max(0,1-sc/64)*Math.min(1,s.rain*1.6):0;gl.uniform4f(v.K,cd?(cd[0]-sc)/H0:2,cd?cd[1]/H0:0,cd?cd[2]/H0:0,hs);
+ if(rn){go2(0,330*L.rn*Math.min(1,s.rain*F),1,.05+s.wind*.22);if(hs>.01)go2(3,330*L.rn*Math.min(1,s.rain*F),1,.05+s.wind*.22);if(LV<2)go2(2,26*Math.min(1,s.rain*F),Math.min(1,(s.rain-.15)*2),0)}
  if(sn)go2(1,240*L.rn*Math.min(1,s.snow*F),1,.2+s.wind*2)}
+/* waktu awan sendiri, supaya ganti kecepatan angin tidak membuat awan melompat */
+let Tw=74+Math.random()*16,yo=[.12,.33],yt=[.12,.33],fok=false,ht=0,pull=0,cd=null;
+function mkfb(w,h){if(fb){gl.deleteFramebuffer(fb);gl.deleteTexture(ft)}ft=gl.createTexture();gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,ft);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[a,b]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST]])gl.texParameteri(gl.TEXTURE_2D,a,b);
+ fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,ft,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);fw=w;fh=h;fok=false}
 /* bulan sesuai fase asli, untuk kartu */
 function moon(c,p){const g=raw.moon;if(!g)return ready.then(()=>raw.moon&&moon(c,p));const N=228,x=c.getContext('2d');c.width=c.height=N;const im=x.createImageData(N,N),o=im.data,a=p*2*Math.PI,sa=Math.sin(a),ca=Math.cos(a),R=N/2-1;
  for(let j=0,k=0;j<N;j++)for(let i=0;i<N;i++,k+=4){const X=(i-N/2+.5)/R,Y=(j-N/2+.5)/R,r=Math.sqrt(X*X+Y*Y),e=Math.min(1,Math.max(0,(1-r)*R+.5));if(!e)continue;const z=Math.sqrt(Math.max(0,1-r*r)),q=g.d[(Math.min(g.h-1,(Y*.496+.5)*g.h|0)*g.w+Math.min(g.w-1,(X*.496+.5)*g.w|0))*4]/255,L=Math.min(1,Math.max(0,(X*sa-z*ca+(q-.55)*.1)*3)),v=q*(L+.07)*262;o[k]=v;o[k+1]=v*.985;o[k+2]=v*.94;o[k+3]=e*(110+145*L)}
  x.putImageData(im,0,0)}
 addEventListener('resize',size);size();requestAnimationFrame(frame);
-return{ready,moon,colors,strike,level:()=>level(S.perf=='high'?0:S.perf=='lite'?2:AL),snap:()=>{first=true},busy:v=>{busy=v;sumI=cntI=0},scroll:v=>{sc=v},phase:p=>{phase=p},
+return{ready,moon,colors,strike,level:()=>level(S.perf=='high'?0:S.perf=='lite'?2:AL),snap:()=>{first=true},busy:v=>{busy=v;sumI=cntI=0},scroll:v=>{sc=v},card:c=>{cd=c},pull:v=>{pull=v},lay:(a,b)=>{yt=[a,b]},
+ /* lapisan awan yang melintas di depan angka, dengan rumus yang sama seperti di shader */
+ get fr(){const c=s.cover,S1=(a,b)=>{const x=Math.min(1,Math.max(0,(c-a)/(b-a)));return x*x*(3-2*x)},sh=S1(.72,.92),sy=Math.min(1.2,scS/H0),wx=(x,y)=>(Math.sin(y*9+T*.09)+.5*Math.sin(y*21-T*.13))*.0045,wy=(x,y)=>(Math.sin(x*8+T*.11)+.5*Math.sin(x*17-T*.07))*.0045;
+  return{raw,H:H0,tint:tint(s),wx,wy,L:[{n:'scat',a:S1(.08,.25)*(1-S1(.72,.93))*S1(.12,.4),x:.46,x0:.37+Tw*.0027,y:.92,y0:yo[0]-sy*.13,d:1},{n:'bank',a:S1(.4,.62)*(.95-.15*sh),x:.6,x0:.2+Tw*.0031,y:1.06,y0:.56+(yo[1]-.56)*sh-sy*.16,d:1.04}]}},phase:p=>{phase=p},
  scene(code,day,wind,gold){const c=W(code);tg={cover:c.cover,rain:c.rain,snow:c.snow,storm:c.storm,fog:c.fog,day:day?1:0,wind:Math.min(1,wind/40),gold:gold||0};if(c.storm&&s.storm<.5)next=.9;return colors(tg)},
- get lv(){return LV},_t:{bolt(t){bt=t;near=true;bx=.4;drawBolt()},step(){first=true;draw(.0001)}}}})();
+ get lv(){return LV},_t:{get Tw(){return Tw},set Tw(v){Tw=v},dr:draw,bolt(t){bt=t;near=true;bx=.4;drawBolt()},step(){first=true;draw(.0001)}}}})();
 /* ---------- pegas asli: kurva dihitung dari kekakuan & redaman, lalu dijalankan compositor lewat linear() ---------- */
 const LIN=window.CSS&&CSS.supports('animation-timing-function','linear(0,.5,1)');
 function spring(k,c,v0=0){let x=0,v=v0,t=0,o=[0],d=1/240,i=0;while(t<2){for(let j=0;j<2;j++){v+=(k*(1-x)-c*v)*d/2;x+=v*d/2}t+=d;if(++i%5==0)o.push(+x.toFixed(4));if(Math.abs(1-x)<.0008&&Math.abs(v)<.01)break}o.push(1);return{duration:Math.round(t*1000),easing:LIN?`linear(${o.join()})`:'cubic-bezier(.22,1,.36,1)'}}
@@ -555,8 +597,8 @@ const SP={page:spring(210,27),soft:spring(170,22),bounce:spring(320,19),out:spri
 
 /* ---------- halaman kota: satu elemen per kota, tetangga disiapkan saat senggang ---------- */
 const pager=$('#pager'),pool=[];let P=null,X=0,VX=0,raf=0,W0=innerWidth;
-function mk(){const e=document.createElement('div');e.className='pg off';e.innerHTML=`<div class="scr"><div class="hero"><div class="tw"><div class="temp">--</div><span class="deg"></span></div><div class="cond"><span class="ct"></span><span class="hl"></span></div></div><div class="cards"></div></div><div class="hd"><div class="cn"></div><button class="upd"><span></span></button></div>`;
- const q=s=>e.querySelector(s),p={e,scr:q('.scr'),hero:q('.hero'),temp:q('.temp'),deg:q('.deg'),ct:q('.ct'),hl:q('.hl'),cards:q('.cards'),cn:q('.cn'),upd:q('.upd span'),hd:q('.hd'),ci:-1,k:''};
+function mk(){const e=document.createElement('div');e.className='pg off';e.innerHTML=`<div class="scr"><div class="hero"><div class="tw"><div class="temp">--</div><canvas class="nc"></canvas><span class="deg"></span></div><div class="cond"><span class="ct"></span><span class="hl"></span></div><button class="aqp" data-a="aqi" hidden></button></div><div class="cards"></div></div><div class="hd"><div class="cn"></div><button class="upd"><span></span></button></div>`;
+ const q=s=>e.querySelector(s),p={e,scr:q('.scr'),hero:q('.hero'),temp:q('.temp'),tw:q('.tw'),nc:q('.nc'),nk:'',deg:q('.deg'),ct:q('.ct'),hl:q('.hl'),aq:q('.aqp'),cards:q('.cards'),cn:q('.cn'),upd:q('.upd span'),hd:q('.hd'),ci:-1,k:''};
  let tick=0;p.scr.addEventListener('scroll',()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;head(p)})},{passive:true});
  e.style.pointerEvents='none';pager.appendChild(e);pool.push(p);return p}
 /* saat scroll: angka mengecil & memudar, langit ikut bergeser */
@@ -573,7 +615,7 @@ const HX=18;/* px, jarak geser judul */
 const GAP=()=>26*Math.sin(Math.PI*Math.min(1,Math.abs(X)/W0));
 const base=p=>p===P?X:X+qs*(W0+GAP());
 /* daftar elemen dibuat saat jari lepas, bukan saat mulai menggeser */
-function grab(p,v){const H=innerHeight,x=base(p);p.it=[p.temp.parentNode,p.ct.parentNode,...p.cards.children].map(el=>{const r=el.getBoundingClientRect();return{el,y:(Math.max(0,r.top)+Math.min(H,r.bottom))/2,in:r.bottom>0&&r.top<H,x,v}}).filter(o=>o.in)}
+function grab(p,v){const H=innerHeight,x=base(p);p.it=[p.temp.parentNode,p.ct.parentNode,p.aq,...p.cards.children].map(el=>{const r=el.getBoundingClientRect();return{el,y:(Math.max(0,r.top)+Math.min(H,r.bottom))/2,in:r.bottom>0&&r.top<H,x,v}}).filter(o=>o.in)}
 function paint(p){const b=base(p);p.e.style.transform=`translate3d(${b.toFixed(2)}px,0,0)`;const a=Math.min(1,Math.abs(b)/W0);p.hd.style.transform=b?`translate3d(${(-b+Math.sign(b)*a*HX).toFixed(2)}px,0,0)`:'';p.hd.style.opacity=Math.max(0,1-a*2).toFixed(3);
  if(p.it)for(const o of p.it){const r=o.x-b,q=drag?0:Math.min(.05,Math.abs(o.v)/52000);o.el.style.transform=Math.abs(r)<.05&&q<.0005?'':`translate3d(${r.toFixed(2)}px,0,0) scale(${(1+q).toFixed(4)},${(1-q*.5).toFixed(4)})`}}
 /* halaman sebelah diparkir persis di luar layar dan tetap digambar, jadi sudah siap saat jari mulai bergerak */
@@ -606,11 +648,11 @@ function commit(d,v){const n=neighbor(d);if(!n)return settle(v);const j=sideOf(d
  pager.addEventListener('touchmove',e=>{if(e.touches.length>1)return;const q=e.touches[0],dx=q.clientX-sx,dy=q.clientY-sy;
   if(!lock){if(Math.abs(dx)>4&&Math.abs(dx)>Math.abs(dy)){if(sk)return void(lock=3);lock=1;fy=q.clientY;drag=true;off=dx;raw=x0+dx;P.b0=X;SKY.busy(1);start()}else if(Math.abs(dy)>6){lock=2;sy=q.clientY}else return}
   if(lock===1){hist.push([e.timeStamp,q.clientX]);if(hist.length>6)hist.shift();raw=x0+q.clientX-sx}
-  else if(lock===2&&top0&&dy>0&&P.scr.scrollTop<=0){py=rub(q.clientY-sy,150);P.scr.style.transform=`translate3d(0,${py.toFixed(1)}px,0)`}},{passive:true});
+  else if(lock===2&&top0&&dy>0&&P.scr.scrollTop<=0){py=rub(q.clientY-sy,150);SKY.pull(1);P.scr.style.transform=`translate3d(0,${py.toFixed(1)}px,0)`}},{passive:true});
  const end=e=>{if(lock===1){setX(raw-off);const a=hist[0],b=hist[hist.length-1],v=(b[1]-a[1])/Math.max(8,b[0]-a[0])*1000,idleT=e.timeStamp-b[0]>90,vv=idleT?0:Math.max(-3200,Math.min(3200,v)),go=X+vv*.2;
    if(S.cities.length>1&&Math.abs(vv)>300&&(gv*vv>0||X*vv>0))commit(vv<0?1:-1,vv);
    else if(S.cities.length>1&&Math.abs(go)>W0*.36)commit(go<0?1:-1,vv);else settle(vv)}
-  if(py){const y=py;py=0;P.scr.animate([{transform:`translate3d(0,${y}px,0)`},{transform:'none'}],SP.soft);P.scr.style.transform='';if(y>62)doRefresh()}lock=0;sk=true};
+  if(py){const y=py;py=0;P.scr.animate([{transform:`translate3d(0,${y}px,0)`},{transform:'none'}],SP.soft).onfinish=()=>SKY.pull(0);P.scr.style.transform='';if(y>62)doRefresh()}lock=0;sk=true};
  pager.addEventListener('touchend',end,{passive:true});pager.addEventListener('touchcancel',end,{passive:true})}
 function jump(i){const L=S.cities.length;if(i===idx||i<0||i>=L||drag)return;W0=innerWidth;const d=i>idx?1:-1;let n=pool.find(q=>q!==P&&q.ci===i);if(!n){n=pool.find(q=>q!==P&&q!==Q)||(pool.length<3?mk():Q);if(n===Q){park(Q);Q=null}fill(n,i)}
  fy=innerHeight;idx=i;swap(n,d,0)}
@@ -618,7 +660,7 @@ $('#bd').onclick=e=>{const i=e.target.dataset.i;if(i!=null)jump(+i)};
 const doRefresh=async()=>{if(!P)return;P.upd.textContent=t('refr');await refresh();P.upd.textContent=ago(idx)};
 pager.onclick=e=>{const b=e.target.closest('.dv button');
  if(b&&b.dataset.v!==S.view){upd({view:b.dataset.v});const x=P.cards.querySelector('.dvb');if(x)x.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],SP.soft);return}
- const a=e.target.closest('[data-a]');if(a){if(a.dataset.a==='loc')useMyLocation();else openPanel('#cities',true);return}
+ const a=e.target.closest('[data-a]');if(a){if(a.dataset.a==='aqi'){if(!raf)openDet('aqi',a,true);return}if(a.dataset.a==='loc')useMyLocation();else openPanel('#cities',true);return}
  if(e.target.closest('.upd'))return void doRefresh();const g=e.target.closest('.g[data-k]');if(g&&!raf)openDet(g.dataset.k,g)};
 /* ---------- tampilan ---------- */
 function tween(el,to){const from=parseFloat(el.dataset.v),f0=isNaN(from)?to:from;el.dataset.v=to;if(f0===to){el.textContent=to;return}const t0=performance.now();
@@ -629,7 +671,7 @@ function syncDots(){const bd=$('#bd'),n=S.cities.length,bp=$('#bp');document.bod
  if(bd.children.length!==n){const w0=bp.offsetWidth;bd.innerHTML=S.cities.map((_,i)=>`<i data-i="${i}"></i>`).join('');if(bd.children[idx])bd.children[idx].classList.add('on');const w1=bp.offsetWidth;if(n&&w0&&w1&&w0!==w1)bp.animate([{transform:`scaleX(${w0/w1})`},{transform:'none'}],SP.bounce)}
  else[...bd.children].forEach((e,i)=>e.classList.toggle('on',i===idx))}
 /* langit, titik kota, dan widget pil mengikuti kota aktif */
-function chrome1(moving){syncDots();for(const p of pool)p.e.style.pointerEvents=p===P?'':'none';if(moving)return;const c=S.cities[idx],d=c&&DATA[key(c)];SKY.phase(moonP());
+function chrome1(moving){syncDots();for(const p of pool)p.e.style.pointerEvents=p===P?'':'none';if(moving)return;edge();const c=S.cities[idx],d=c&&DATA[key(c)];SKY.phase(moonP());
  if(!c){const h=new Date().getHours();SKY.scene(1,h>=6&&h<18?1:0,0,0);return}
  if(PV){const[p,q]=PV.split('|');SKY.scene(+p,+q,12,0);return}
  if(!d||!d.current)return;const cu=d.current,dl=d.daily;let gold=0;try{const n=mmin(cu.time);for(const k of['sunrise','sunset'])gold=Math.max(gold,Math.exp(-Math.pow((n-mmin(dl[k][0]))/38,2)))}catch{}
@@ -637,14 +679,49 @@ function chrome1(moving){syncDots();for(const p of pool)p.e.style.pointerEvents=
 function show(anim){if(raf){pend=1;return}if(idx>=S.cities.length)idx=Math.max(0,S.cities.length-1);if(!P)P=mk();
  for(const p of pool)if(p!==P){p.ci=-1;park(p)}
  P.e.classList.remove('off');fill(P,idx);chrome1();if(anim)replay();prep()}
+/* ---------- depth: awan melintas di depan angka suhu ----------
+   Angka digambar di kanvas kecil, lalu potongan awan yang sama dengan awan di langit dilukis di atasnya, hanya di dalam bentuk angkanya.
+   Saat diam cukup 12 kali per detik karena awan bergerak pelan. Bagian atas angka tidak pernah tertutup penuh supaya tetap terbaca. */
+let NR=null,fAcc=9,fSc=-1;const bk={};
+const nc=document.createElement('canvas'),nx=nc.getContext('2d');
+/* tekstur awan diwarnai sesuai suasana; hanya baris yang dilewati angka yang dihitung */
+function bake(L,F){const g=F.raw[L.n];if(!g||!NR)return null;const o=bk[L.n]||(bk[L.n]={c:document.createElement('canvas'),t:0,q:null}),q=[...F.tint[0],...F.tint[1]],v=y=>Math.max(0,Math.min(g.h,Math.round((y/F.H-L.y0)*L.y*g.h))),r0=v(NR[0]-24),r1=v(NR[1]+36),now=performance.now();
+ if(r1<=r0)return null;const far=!o.q||q.some((x,i)=>Math.abs(x-o.q[i])>.012),out=!o.q||r0<o.r0||r1>o.r1;if(!out&&(!far||now-o.t<110))return o;
+ o.r0=Math.max(0,r0-24);o.r1=Math.min(g.h,r1+24);o.q=q;o.t=now;const h=o.r1-o.r0;if(o.c.width!==g.w||o.c.height!==h){o.c.width=g.w;o.c.height=h}const x=o.c.getContext('2d'),im=x.createImageData(g.w,h),p=im.data,s=g.d,b=o.r0*g.w*4,lu=Math.min(1,Math.max(0,(q[1]-.6)/.35)),m=L.d*(1-.17*lu);/* awan putih: bagian yang tertutup sedikit lebih teduh supaya bentuk angkanya tetap terlihat */
+ for(let i=0,n=p.length;i<n;i+=4){const A=s[b+i+3];if(!A)continue;const l=s[b+i]*m,e=s[b+i+1]*m;p[i]=l*q[0]+e*q[3];p[i+1]=l*q[1]+e*q[4];p[i+2]=l*q[2]+e*q[5];p[i+3]=A}
+ x.putImageData(im,0,0);return o}
+function numOff(p){if(p.nk){p.nk='';p.tw.classList.remove('cv')}}
+function numDraw(p,F,force){const e=p.temp,tx=e.textContent,w=e.offsetWidth,h=e.offsetHeight;if(!w||!tx)return;const D=Math.min(3,devicePixelRatio||1),key=[tx,w,h,D,document.fonts.status].join();
+ const r=p.nc.getBoundingClientRect(),vis=r.right>0&&r.left<innerWidth;if(p.nk===key&&(!vis&&!force))return;
+ const c=p.nc,x=c.getContext('2d');
+ if(p.nk!==key){c.width=Math.round(w*D);c.height=Math.round(h*D);c.style.cssText=`left:${e.offsetLeft}px;top:${e.offsetTop}px;width:${w}px;height:${h}px`;
+  const cs=getComputedStyle(e),R=document.createRange(),q=e.getBoundingClientRect(),k=q.width/w||1,n=e.firstChild;p.nf=`${cs.fontWeight} ${cs.fontSize} "OPPO Sans",sans-serif`;p.ng=[...tx].map((ch,i)=>{R.setStart(n,i);R.setEnd(n,i+1);return[ch,(R.getBoundingClientRect().left-q.left)/k]});
+  x.font=p.nf;const m=x.measureText('0');p.nb=(h-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2+m.fontBoundingBoxAscent;p.nk=key;p.tw.classList.add('cv')}
+ x.setTransform(D,0,0,D,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);const a=168*Math.PI/180,l=(Math.abs(w*Math.sin(a))+Math.abs(h*Math.cos(a)))/2,g=x.createLinearGradient(w/2-Math.sin(a)*l,h/2+Math.cos(a)*l,w/2+Math.sin(a)*l,h/2-Math.cos(a)*l);g.addColorStop(.42,'#fff');g.addColorStop(.88,'rgba(255,255,255,.82)');
+ x.font=p.nf;x.fillStyle=g;for(const[ch,X]of p.ng)x.fillText(ch,X,p.nb);
+ const b=c.getBoundingClientRect(),k=b.width/w;if(!k)return;if(nc.width<c.width||nc.height<c.height){nc.width=Math.max(nc.width,c.width);nc.height=Math.max(nc.height,c.height)}
+ nx.setTransform(1,0,0,1,0,0);nx.globalCompositeOperation='source-over';nx.globalAlpha=1;nx.clearRect(0,0,nc.width,nc.height);nx.setTransform(D/k,0,0,D/k,-b.left*D/k,-b.top*D/k);let any=false;const px=(b.left+b.width/2)/F.H,py=(b.top+b.height/2)/F.H,wx=F.wx(px,py),wy=F.wy(px,py);
+ for(const L of F.L){if(L.a<.02)continue;const o=bake(L,F);if(!o)continue;any=true;const g2=F.raw[L.n],W=F.H/L.x,y=(L.y0+((o.r0/g2.h)-wy)/L.y)*F.H,hh=(o.r1-o.r0)/g2.h/L.y*F.H;let X=-(((L.x0+wx)%1+1)%1)*W;nx.globalAlpha=Math.min(1,L.a);for(;X<b.right;X+=W)if(X+W>b.left)nx.drawImage(o.c,X,y,W,hh)}
+ if(!any)return;nx.setTransform(D,0,0,D,0,0);nx.globalAlpha=1;nx.globalCompositeOperation='destination-in';const m=nx.createLinearGradient(0,h*.10,0,h*.62);m.addColorStop(0,'rgba(0,0,0,.12)');m.addColorStop(.55,'rgba(0,0,0,.6)');m.addColorStop(1,'rgba(0,0,0,.86)');nx.fillStyle=m;nx.fillRect(0,0,w+1,h+1);
+ x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';x.drawImage(nc,0,0)}
+/* dipanggil setiap langit digambar */
+function front(dt,fl){if(!P)return;if(!S.depth){for(const p of pool)numOff(p);return}if(MC.busy||MD.busy||openEl)return;const sc=P.scr.scrollTop,mv=raf||sc!==fSc||document.body.classList.contains('go');fSc=sc;fAcc+=dt;const due=mv||fAcc>.08;if(due)fAcc=0;const F=SKY.fr;
+ for(const p of pool){if(p.ci<0){numOff(p);continue}if(due||!p.nk||!p.nk.startsWith(p.temp.textContent+','))numDraw(p,F)}
+ const b=fl>.01?`brightness(${(1+fl*1.5).toFixed(2)})`:'';if(P.fb!==b)P.nc.style.filter=P.fb=b}
+/* letak angka saat diam menentukan tinggi awan di langit */
+function place(){const e=P&&P.temp;if(!e||!S.depth){SKY.lay(.12,.33);return}let y=0,n=e;while(n&&n!==pager){y+=n.offsetTop;n=n.offsetParent}const h=e.offsetHeight,H=innerHeight;NR=[y,y+h];SKY.lay((y+h*.54)/H-.50/.92,(y+h*.30)/H-.16/1.06)}
+/* tepi atas kartu pertama untuk percikan hujan */
+function edge(){place();const e=P&&P.cards.firstElementChild;if(!e||!e.classList.contains('g')){SKY.card(null);return}let y=0,x=0,n=e;while(n&&n!==pager){y+=n.offsetTop;x+=n.offsetLeft;n=n.offsetParent}const r=Math.max(12,(parseFloat(getComputedStyle(e).borderTopLeftRadius)||24)-4);SKY.card([y,x+r,x+e.offsetWidth-r])}
+const aqL=v=>v<=50?[t('aq1'),'#6fe88a']:v<=100?[t('aq2'),'#ffe14d']:v<=150?[t('aq3'),'#ffa05a']:v<=200?[t('aq4'),'#ff7a6e']:v<=300?[t('aq5'),'#c98bff']:[t('aq6'),'#ff6fa0'];
 /* isi satu halaman kota; HTML hanya diganti kalau datanya memang berubah supaya tidak tersendat */
 function fill(P,ci){const c=S.cities[ci];P.ci=ci;
- if(!c){P.ci=-1;P.k='';P.cn.textContent=t('ob_t');P.upd.textContent='';P.temp.textContent='';P.temp.dataset.v='';P.deg.textContent=P.ct.textContent=P.hl.textContent='';
+ if(!c){P.ci=-1;P.k='';P.cn.textContent=t('ob_t');P.upd.textContent='';P.temp.textContent='';P.temp.dataset.v='';P.deg.textContent=P.ct.textContent=P.hl.textContent='';P.aq.hidden=true;
   P.cards.innerHTML=`<div class="g ob"><b>${t('ob_t')}</b><p>${t('ob_x')}</p>`+(locBusy?'<div class="spin"></div>':`<button class="pbtn" data-a="loc">${t('s_loc')}</button><button class="pbtn ghost" data-a="srch">${t('ob_s')}</button>`)+'</div>';return}
  const d=DATA[key(c)];P.cn.textContent=dispName(c).split(',')[0];P.upd.textContent=ago(ci);
- if(!d||!d.current){P.k='';P.temp.textContent='--';P.temp.dataset.v='';P.deg.textContent='';P.ct.textContent=t('loadd');P.hl.textContent='';P.cards.innerHTML='';return}
+ if(!d||!d.current){P.k='';P.temp.textContent='--';P.temp.dataset.v='';P.deg.textContent='';P.ct.textContent=t('loadd');P.aq.hidden=true;P.hl.textContent='';P.cards.innerHTML='';return}
  const cu=d.current,w=W(cu.weather_code),dl=d.daily,hh=d.hourly,A=(a,i)=>a?a[i]:null,C=S.cards,nt=tc(cu.temperature_2m);
  const same=P.cn.dataset.k===key(c);P.cn.dataset.k=key(c);if(!same)P.temp.dataset.v='';tween(P.temp,nt);P.deg.textContent='°';P.ct.textContent=w.l;
+{const v=d.aq&&d.aq.us_aqi,L=v!=null&&aqL(v);P.aq.hidden=!L;if(L)P.aq.innerHTML=`<i class="dt" style="background:${L[1]}"></i><span>AQI ${Math.round(v)} · ${L[0]}</span>`}
  P.hl.textContent=tc(dl.temperature_2m_min[0])+'° / '+tc(dl.temperature_2m_max[0])+'°';
  let i0=hh.time.findIndex(x=>x>=cu.time.slice(0,13));if(i0<0)i0=0;
  const out=[],LCL=LC[S.lang];
@@ -655,10 +732,10 @@ function fill(P,ci){const c=S.cities[ci];P.ci=ci;
   if(w.storm)ic=MI.bolt;
   out.push(`<div class="g sm"><svg viewBox="0 0 24 24">${ic}</svg><span>${txt}</span></div>`)}
  let hs='';for(let k=0;k<24;k++){const i=i0+k;if(i>=hh.time.length)break;const p=A(hh.precipitation_probability,i);
-  hs+=`<div class="h${k?'':' now'}" style="--j:${Math.min(k,8)}"><small>${k?hr(hh.time[i]):t('nowh')}</small>${svg(hh.weather_code[i],hh.is_day[i])}<span class="p">${p>=20?p+'%':''}</span><b>${tc(hh.temperature_2m[i])}°</b></div>`}
+  hs+=`<div class="h${k?'':' now'}" style="--j:${Math.min(k,8)}"><small>${k?hr(hh.time[i]):t('nowh')}</small>${k?svg(hh.weather_code[i],hh.is_day[i]):svg(cu.weather_code,cu.is_day)}<span class="p">${p>=20?p+'%':''}</span><b>${k?tc(hh.temperature_2m[i]):nt}°</b></div>`}
  out.push(`<div class="g hours">${LB(MI.clock,t('hourly'))}<div class="hs">${hs}</div></div>`);
  const N=Math.min(7,dl.time.length),ix=[...Array(N).keys()],mn=ix.map(i=>dl.temperature_2m_min[i]),mxv=ix.map(i=>dl.temperature_2m_max[i]);
- const dn=(tt,i)=>i==0?t('today'):i==1?t('tmrw'):new Date(tt+'T00:00').toLocaleDateString(LCL,{weekday:i<3?'long':'short'});
+ const dn=(tt,i)=>i==0?t('today'):i==1?t('tmrw'):new Date(tt+'T00:00').toLocaleDateString(LCL,{weekday:'short'});
  const seg=`<div class="seg dv"><button data-v="line" class="${S.view=='line'?'on':''}">${t('line')}</button><button data-v="list" class="${S.view=='list'?'on':''}">${t('list')}</button></div>`;
  let body;
  if(S.view=='list'){const lo=Math.min(...mn),rg=Math.max(1,Math.max(...mxv)-lo);
@@ -683,7 +760,7 @@ function fill(P,ci){const c=S.cities[ci];P.ci=ci;
   if(vis!=null&&vis<2000)tp.push([MI.eye,t('tp_vis'),(vis/1000).toFixed(1)+' km']);
   const sh=tp.slice(0,6);
   out.push(`<div class="g">${LB(MI.umb,t('tp_title'))}<div class="tps">`+(sh.length?sh.map((x,k)=>`<div class="tp${sh.length%2&&k==sh.length-1?' one':''}"><svg viewBox="0 0 24 24">${x[0]}</svg><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join(''):`<div class="tp one"><svg viewBox="0 0 24 24">${MI.leaf}</svg><div><b>${t('tp_ok')}</b><small>${t('tp_ok2')}</small></div></div>`)+'</div></div>')}
- if(C.aqi){const a=d.aq,v=aq,L=v==null?[t('loading'),'#fff']:v<=50?[t('aq1'),'#6fe88a']:v<=100?[t('aq2'),'#ffe14d']:v<=150?[t('aq3'),'#ffa05a']:v<=200?[t('aq4'),'#ff7a6e']:v<=300?[t('aq5'),'#c98bff']:[t('aq6'),'#ff6fa0'],r0=x=>x!=null?Math.round(x):'-';
+ if(C.aqi){const a=d.aq,v=aq,L=v==null?[t('loading'),'#fff']:aqL(v),r0=x=>x!=null?Math.round(x):'-';
   out.push(`<div class="g" data-k="aqi" role="button">${LB(MI.leaf,t('aq_t'))}<div class="ar2"><b>${v==null?'–':v}</b><span class="lv" style="color:${L[1]}">${L[0]}</span></div><div class="mb aqb"><u style="left:${Math.min(100,(v||0)/300*100)}%"></u></div><div class="pm"><span>PM2.5 <b>${r0(a&&a.pm2_5)}</b> µg/m³</span><span>PM10 <b>${r0(a&&a.pm10)}</b> µg/m³</span></div></div>`)}
  const df=ap-cu.temperature_2m,hu=cu.relative_humidity_2m,ps=cu.surface_pressure,wd=cu.wind_direction_10m,DN=DIRS[S.lang],cc=cu.cloud_cover,dw=A(hh.dew_point_2m,i0),pr=A(dl.precipitation_sum,0),pp0=A(dl.precipitation_probability_max,0);
  const uvL=uv==null?'':uv<3?t('u1'):uv<6?t('u2'):uv<8?t('u3'):uv<11?t('u4'):t('u5');
@@ -704,7 +781,7 @@ function fill(P,ci){const c=S.cities[ci];P.ci=ci;
  if(C.moon){const p=moonP(),il=Math.round((1-Math.cos(2*Math.PI*p))/2*100),nf=Math.round(((.5-p+1)%1)*29.53);
   out.push(`<div class="g">${LB(MI.moon,t('moon'))}<div class="mn"><canvas></canvas><div><b>${t('mp'+(Math.round(p*8)%8))}</b><small>${t('lit',{n:il})} · ${nf<1?t('fullto'):t('fulln',{n:nf})}</small></div></div></div>`)}
  const html=out.join('');if(P.k===html)return;P.k=html;const hx=same?[...P.cards.querySelectorAll('.hs')].map(e=>e.scrollLeft):[];const ce=P.cards;ce.innerHTML=html;let q=0;ce.querySelectorAll('.g').forEach(e=>e.style.setProperty('--i',Math.min(q++,9)));
- ce.querySelectorAll('.hs').forEach((e,i)=>{if(hx[i])e.scrollLeft=hx[i]});const mc=ce.querySelector('.mn canvas');if(mc)SKY.moon(mc,moonP())}
+ ce.querySelectorAll('.hs').forEach((e,i)=>{if(hx[i])e.scrollLeft=hx[i]});const mc=ce.querySelector('.mn canvas');if(mc)SKY.moon(mc,moonP());if(P===pool.find(q=>q.ci===idx))edge()}
 function goOff(){clearTimeout(gt);gt=setTimeout(()=>document.body.classList.remove('go'),1900)}
 function replay(){const b=document.body;b.classList.remove('go');void b.offsetWidth;b.classList.add('go');goOff()}
 function playOpen(){HID=false;if(P){P.scr.scrollTop=0;head(P)}replay();if(curTemp!=null&&P){const e=P.temp;e.dataset.v=curTemp-9;e.textContent=curTemp-9;tween(e,curTemp)}}
@@ -724,7 +801,7 @@ async function updLoc(){const c=S.cities.find(isLoc);if(!c)return false;
 const BACK='<button class="cls" data-x aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M19.5 12H5M11 5.5L4.5 12l6.5 6.5"/></svg></button>',UD='<svg class="ud" viewBox="0 0 12 18"><path d="M2 7l4-4 4 4M2 11l4 4 4-4"/></svg>',GO='<svg class="ud" viewBox="0 0 12 18"><path d="M4 4.5L8.5 9 4 13.5"/></svg>';
 const PINSVG='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 const SL=[['fx',.2,1.5,.05],['glass',0,.4,.01]];
-const OPT={unit:()=>[['C','°C'],['F','°F']],wind:()=>[['kmh',t('kmh')],['ms','m/s'],['mph','mph']],lang:()=>LGS.map(l=>[l,LN[l]]),perf:()=>[['auto',t('pf_auto')],['high',t('pf_high')],['lite',t('pf_lite')]],
+const OPT={ta:()=>[['left',t('ta_l')],['center',t('ta_c')],['right',t('ta_r')]],unit:()=>[['C','°C'],['F','°F']],wind:()=>[['kmh',t('kmh')],['ms','m/s'],['mph','mph']],lang:()=>LGS.map(l=>[l,LN[l]]),perf:()=>[['auto',t('pf_auto')],['high',t('pf_high')],['lite',t('pf_lite')]],
  pv:()=>[['',t('pv_real')],['0|1',t('c0')],['2|1',t('c2')],['3|1',t('c3')],['63|1',t('c63')],['95|1',t('c95')],['73|1',t('c71')],['45|1',t('c45')],['0|0',t('pv_nc')],['65|0',t('pv_nr')]]};
 const optV=k=>k==='pv'?PV:S[k],optL=k=>(OPT[k]().find(o=>o[0]===optV(k))||['',''])[1];
 const NTF=!!(window.Android&&Android.askNotif);
@@ -736,13 +813,13 @@ function buildSet(){const o=$('#set .sc'),st=o?o.scrollTop:0,pick=(k,l,s)=>`<but
  <div class="lbl">${t('s_units')}</div><div class="card">${pick('unit',t('s_temp'))}${pick('wind',t('s_wind'))}<button class="rw tap" role="switch" data-t="h24"><span class="rt">${t('s_24')}</span><span class="sw"></span></button></div>
  <div class="card" style="margin-top:12px">${pick('lang',t('s_lang'))}<button class="rw tap" data-sub><span class="rt">${t('s_cards')}</span><span class="va" id="cdn"></span>${GO}</button></div>
  ${NTF?`<div class="lbl">${t('nt_t')}</div><div class="card"><button class="rw tap" role="switch" data-t="nrain"><span class="rt">${t('nt_r')}<small>${t('nt_rx')}</small></span><span class="sw"></span></button><button class="rw tap" role="switch" data-t="nmorn"><span class="rt">${t('nt_m')}<small>${t('nt_mx')}</small></span><span class="sw"></span></button></div><div class="lbl" id="ntno" hidden>${t('nt_no')}</div>`:''}
- <div class="lbl">${t('s_perf')}</div><div class="card">${pick('perf',t('s_mode'),t('s_hint'))}<button class="rw tap" role="switch" data-t="glow"><span class="rt">${t('s_glow')}<small>${t('s_glowx')}</small></span><span class="sw"></span></button></div>
- <div class="lbl">${t('s_disp')}</div><div class="card">${pick('pv',t('s_prev'))}${SL.map(s=>`<label class="rw sl"><span class="top"><span>${t('sl_'+s[0])}</span><span class="va" data-sv="${s[0]}"></span></span><input type="range" data-k="${s[0]}" min="${s[1]}" max="${s[2]}" step="${s[3]}"></label>`).join('')}</div>
+ <div class="lbl">${t('s_perf')}</div><div class="card">${pick('perf',t('s_mode'),t('s_hint'))}<button class="rw tap" role="switch" data-t="glow"><span class="rt">${t('s_glow')}<small>${t('s_glowx')}</small></span><span class="sw"></span></button><button class="rw tap" role="switch" data-t="depth"><span class="rt">${t('s_depth')}<small>${t('s_depthx')}</small></span><span class="sw"></span></button><button class="rw tap" role="switch" data-t="drip"><span class="rt">${t('s_drip')}<small>${t('s_dripx')}</small></span><span class="sw"></span></button></div>
+ <div class="lbl">${t('s_disp')}</div><div class="card">${pick('ta',t('s_ta'))}${pick('pv',t('s_prev'))}${SL.map(s=>`<label class="rw sl"><span class="top"><span>${t('sl_'+s[0])}</span><span class="va" data-sv="${s[0]}"></span></span><input type="range" data-k="${s[0]}" min="${s[1]}" max="${s[2]}" step="${s[3]}"></label>`).join('')}</div>
  <div class="foot">Font: OPPO Sans © OPPO<br>${t('moon')}: NASA · Open-Meteo · BigDataCloud</div></div>`;
  $('#set .sc').scrollTop=st;
  const b=$('#sub .sc'),s2=b?b.scrollTop:0;$('#sub').innerHTML=`<div class="sh">${BACK}<h1>${t('s_cards')}</h1></div><div class="sc"><div class="card">${Object.keys(CD).map(k=>`<button class="rw tap" role="switch" data-card="${k}"><span class="rt">${t(CK[k])}</span><span class="sw"></span></button>`).join('')}</div></div>`;$('#sub .sc').scrollTop=s2;number()}
 const number=()=>document.querySelectorAll('.panel').forEach(p=>{let q=0;p.querySelectorAll('.sc>*').forEach(e=>e.style.setProperty('--i',Math.min(q++,9)))});
-function stateSet(){document.body.classList.toggle('nog',!S.glow);document.documentElement.style.setProperty('--g',S.glass);
+function stateSet(){document.body.classList.toggle('nog',!S.glow);document.body.dataset.ta=S.ta;place();document.documentElement.style.setProperty('--g',S.glass);
  document.querySelectorAll('#set [data-val]').forEach(e=>e.textContent=optL(e.dataset.val));
  document.querySelectorAll('#set [data-k]').forEach(e=>{e.value=S[e.dataset.k];const f=(e.value-e.min)/(e.max-e.min)*100;e.style.setProperty('--f',f+'%');$(`#set [data-sv=${e.dataset.k}]`).textContent=Math.round(f)+'%'});
  const sw=(q,f)=>document.querySelectorAll(q).forEach(e=>{const on=f(e);e.setAttribute('aria-checked',on);e.querySelector('.sw').classList.toggle('on',on)});
@@ -760,7 +837,7 @@ function closeMenu(){if(!mk0)return false;const m=$('#menu');mk0.row.classList.r
  M.onclick=e=>{const b=e.target.closest('button');if(b&&mk0){const k=mk0.k,v=b.dataset.o;closeMenu();setTimeout(()=>setOpt(k,v),40)}else if(!e.target.closest('#menu'))closeMenu()};
  m.addEventListener('touchmove',e=>{if(m.scrollHeight>m.clientHeight+2)return;sl=true;const b=at(e.touches[0]);m.querySelectorAll('.hv').forEach(x=>x!==b&&x.classList.remove('hv'));if(b)b.classList.add('hv')},{passive:true});
  m.addEventListener('touchend',e=>{if(!sl)return;sl=false;const b=m.querySelector('.hv');if(b&&at(e.changedTouches[0])===b){e.preventDefault();b.click()}})}
-$('#set').onclick=e=>{const T=e.target;if(T.closest('[data-x]'))return closePanel();if(T.closest('[data-sub]'))return openSub();const p=T.closest('[data-pick]');if(p)return openMenu(p);const w=T.closest('[data-t]');if(w){const k=w.dataset.t,v=!S[k];upd({[k]:v},k[0]!=='n');if(v&&k[0]==='n')Android.askNotif()}};
+$('#set').onclick=e=>{const T=e.target;if(T.closest('[data-x]'))return closePanel();if(T.closest('[data-sub]'))return openSub();const p=T.closest('[data-pick]');if(p)return openMenu(p);const w=T.closest('[data-t]');if(w){const k=w.dataset.t,v=!S[k];upd({[k]:v},k==='h24');if(v&&k[0]==='n')Android.askNotif()}};
 $('#sub').onclick=e=>{const T=e.target;if(T.closest('[data-x]'))return closeSub();const c=T.closest('[data-card]');if(c)upd({cards:{...S.cards,[c.dataset.card]:!S.cards[c.dataset.card]}},false)};
 let slT=0;$('#set').addEventListener('input',e=>{const T=e.target;if(!T.dataset.k)return;S[T.dataset.k]=+T.value;stateSet();clearTimeout(slT);slT=setTimeout(()=>api.set({[T.dataset.k]:+T.value}),250)});
 /* ---------- kelola kota ---------- */
@@ -835,7 +912,7 @@ window.__go=k=>{const i=cityAt(k);if(i<0)return;if(openEl)closePanel();if(i!==id
 window.__back=()=>{if(closeMenu())return true;if(subOpen){closeSub();return true}if(openEl){closePanel();return true}return false};
 /* ---------- elemen kenyal: semua yang punya contour glow bisa ditarik, melar ke arah jari, lalu memantul balik ----------
    Memakai properti translate/scale terpisah supaya tidak bentrok dengan transform milik animasi lain. */
-const JQ='.g,.card,.srch,#res,.ccard,#menu,.pbtn,.seg,.tp,.h.now,.about,#gear,#bp,#add,#fab,.cls',JL=new Set();let J=null,jr=0,jt=0;
+const JQ='.g,.card,.srch,#res,.ccard,#menu,.pbtn,.seg,.tp,.h.now,.aqp,.about,#gear,#bp,#add,#fab,.cls',JL=new Set();let J=null,jr=0,jt=0;
 function jtick(n){const dt=Math.min(.03,Math.max(.001,(n-jt)/1000));jt=n;for(const j of JL){const on=j===J,w=on?46:19,z=on?.95:.42,m=4,h=dt/m;
   for(let i=0;i<m;i++)for(const k of['x','y','p']){j['v'+k]+=(w*w*(j['t'+k]-j[k])-2*z*w*j['v'+k])*h;j[k]+=j['v'+k]*h}
   if(!on&&Math.abs(j.x)+Math.abs(j.y)<.08&&Math.abs(j.vx)+Math.abs(j.vy)<3&&Math.abs(j.p)<.01&&Math.abs(j.vp)<.1){j.x=j.y=j.p=j.vx=j.vy=j.vp=0;j.el.style.translate=j.el.style.scale=j.el.style.willChange='';JL.delete(j);continue}
@@ -863,7 +940,7 @@ function sorter(cl){let tm=0,R=null,sx=0,sy=0,sc=null;const clr=()=>{clearTimeou
   r.el.animate([{transform:`translateY(${y}px) scale(1.035)`},{transform:`translateY(${r.tops[r.to]-r.tops[r.i]}px)`}],{...SP.page,fill:'forwards'}).onfinish=()=>{if(r.to!==r.i)fin();else{r.el.getAnimations().forEach(a=>a.cancel());r.el.style.transform='';r.el.classList.remove('lift');R=null}}};
  cl.addEventListener('touchend',end,{passive:true});cl.addEventListener('touchcancel',end,{passive:true});cl.addEventListener('contextmenu',e=>e.preventDefault())}
 /* ---------- kartu diketuk: membesar jadi grafik 24 jam ---------- */
-const det=$('#det'),MD=morpher(det,$('#e1'),$('#e2'),[$('#eb'),$('#e3')]);let detK='';
+const det=$('#det'),MD=morpher(det,$('#e1'),$('#e2'),[$('#eb'),$('#e3')]);let detK='',detE=null;
 const DT={feel:{n:'feel',ic:'therm',h:d=>d.hourly.apparent_temperature,c:d=>d.current.apparent_temperature,f:v=>tc(v)+'°',g:v=>tc(v)},hum:{n:'hum',ic:'drop',h:d=>d.hourly.relative_humidity_2m,c:d=>d.current.relative_humidity_2m,f:v=>Math.round(v)+'%',lo:0,hi:100},
  wind:{n:'wind',ic:'wind',h:d=>d.hourly.wind_speed_10m,c:d=>d.current.wind_speed_10m,f:v=>wv(v).join(' '),lo:0},press:{n:'press',ic:'gauge',h:d=>d.hourly.surface_pressure,c:d=>d.current.surface_pressure,f:v=>Math.round(v)+' hPa'},
  uv:{n:'uv',ic:'uv',h:d=>d.hourly.uv_index,f:v=>String(Math.round(v)),lo:0,min:8,cs:[[0,'#5ee27a'],[3,'#ffe14d'],[6,'#ff9340'],[8,'#ff4d6d'],[11,'#b85cff']]},
@@ -887,9 +964,9 @@ function buildDet(k,p){const q=DT[k],v=p.map(x=>x[1]),mn=Math.min(...v),mx=Math.
  const ch=$('#e2 .chart'),cur=ch.querySelector('.cur'),dot=cur.querySelector('circle'),big=$('#e2 .dv0'),bt=$('#e2 .dt0');let li=-1;
  const set=i=>{i=Math.max(0,Math.min(p.length-1,i));if(i===li)return;li=i;const x=q.bar?W*(i+.5)/p.length:X(i);cur.style.transform=`translateX(${x}px)`;if(dot)dot.setAttribute('cy',Y(v[i]));big.textContent=q.f(v[i]);bt.textContent=i?hr(p[i][0]):t('nowh')};set(0);
  const mv=e=>{const r=ch.getBoundingClientRect();set(Math.round((e.touches[0].clientX-r.left)/r.width*(p.length-1)))};ch.addEventListener('touchstart',mv,{passive:true});ch.addEventListener('touchmove',mv,{passive:true})}
-function openDet(k,el){if(openEl)return;const p=detData(k);if(!p)return;rest();el=P.cards.querySelector(`[data-k="${k}"]`)||el;detK=k;const d=DATA[key(S.cities[idx])];det.style.setProperty('--db',cityGrad(d));buildDet(k,p);openEl=det;SKY.busy(1);
+function openDet(k,el,own){if(openEl)return;const p=detData(k);if(!p)return;rest();if(!own)el=P.cards.querySelector(`[data-k="${k}"]`)||el;detK=k;detE=own?el:null;const d=DATA[key(S.cities[idx])];det.style.setProperty('--db',cityGrad(d));buildDet(k,p);openEl=det;SKY.busy(1);
  const go=()=>{SKY.busy(0);if(openEl===det)PAUSE=true};if(calmP){det.classList.remove('hid');go()}else MD.run(el,false,go)}
-function closeDet(){openEl=null;PAUSE=false;const el=P.cards.querySelector(`[data-k="${detK}"]`);if(calmP||!el){det.classList.add('hid');return}SKY.busy(1);MD.run(el,true,()=>SKY.busy(0))}
+function closeDet(){openEl=null;PAUSE=false;const el=detE||P.cards.querySelector(`[data-k="${detK}"]`);if(calmP||!el){det.classList.add('hid');return}SKY.busy(1);MD.run(el,true,()=>SKY.busy(0))}
 det.onclick=e=>{if(e.target.closest('[data-x]'))closeDet()};
 let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){HID=true;hiddenAt=Date.now()}else{const long=Date.now()-hiddenAt>20000;if(long){playOpen();updLoc().then(ch=>ch&&refresh())}else HID=false;if(Date.now()-lastR>6e4)refresh()}});
@@ -898,6 +975,6 @@ async function autoLocate(){locBusy=true;show(false);await useMyLocation()}
 (async()=>{VER=await api.version();S=await api.get();norm();{const k=window.Android&&Android.startCity&&Android.startCity();if(k)idx=Math.max(0,cityAt(k))}apply(false);show(true);
  if(S.cities.length){refresh();updLoc().then(ch=>ch&&refresh())}else autoLocate();
  setInterval(()=>{if(!HID)refresh()},9e5)})();
-if(location.hash==='#test')window.__t={SKY,pause:v=>{PAUSE=v},openPanel,closePanel,openMenu,openSub,commit,jump,set:p=>upd(p),pv:v=>{PV=v;show(false)},get P(){return P},get X(){return X},get idx(){return idx}};
+if(location.hash==='#test')window.__t={SKY,nd:()=>numDraw(P,SKY.fr),pause:v=>{PAUSE=v},openPanel,closePanel,openMenu,openSub,commit,jump,set:p=>upd(p),pv:v=>{PV=v;show(false)},get P(){return P},get X(){return X},get idx(){return idx}};
 }
 </script></body></html>

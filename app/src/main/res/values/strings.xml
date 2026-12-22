@@ -1,7 +1,7 @@
 <resources>
-    <string name="app_name">Cuaca</string>
-    <string name="widget_name">Cuaca 4x2</string>
-    <string name="widget_small_name">Cuaca 2x2</string>
-    <string name="widget_large_name">Cuaca 4x4</string>
-    <string name="widget_config">Kota widget</string>
+    <string name="app_name">Weather</string>
+    <string name="widget_name">Weather 4x2</string>
+    <string name="widget_small_name">Weather 2x2</string>
+    <string name="widget_large_name">Weather 4x4</string>
+    <string name="widget_config">Widget city</string>
 </resources>
