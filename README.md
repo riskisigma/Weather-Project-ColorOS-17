@@ -13,11 +13,15 @@ An Android weather app with realistic skies, animations that follow your finger,
 - 📅 **Forecasts** for 24 hours and 7 days, plus a rain summary and daily tips
 - 📊 **Detail cards:** air quality, UV, wind, humidity, pressure, sunrise and sunset, moon phase, and more. You can hide any card
 - 👆 **Multiple cities:** swipe between them with spring-based motion
-- 📱 **Widgets** in 4x2 and 2x2, with artwork that changes with the weather
+- 📱 **Animated widgets** in 2x2, 4x2, and 4x4: they play for about 5 seconds, then stop. Each widget can show a different city
+- 🔔 **Rain alerts and a morning summary** (both optional)
+- 📈 **24-hour charts:** tap a detail card to open one
 - 🫧 **Stretchy UI:** cards, buttons, and menus follow your finger and bounce back, with a glow under your touch
 - 🌐 **6 languages:** Indonesian, English, Malay, Spanish, Chinese, and Japanese
 - ⚙️ **Animation modes:** Auto, High, and Saver
 - 🔓 No account and no API key
+
+![Widgets](docs/widget.jpg)
 
 ## 📥 Installation
 
@@ -36,6 +40,8 @@ Android may show a warning when you install this app. That happens because the A
 **What the app can access**
 - 🌐 **Internet:** to load weather data
 - 📍 **Location (optional):** to show the weather where you are. You can deny it and search for a city instead
+- 🔔 **Notifications (optional):** only if you turn on rain alerts or the morning summary
+- 🔁 **Run at startup:** so those alerts keep working after you restart your phone
 
 It doesn't ask for access to your contacts, files, camera, or messages. It only connects to Open-Meteo (weather, air quality, and city search) and BigDataCloud (location names).
 

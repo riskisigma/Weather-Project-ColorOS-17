@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ProgressBar memutar gambar vektor beranimasi dengan sendirinya; animasinya punya akhir, jadi berhenti sendiri -->
+<ProgressBar xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@android:style/Widget.Material.ProgressBar"
+    android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+    android:indeterminate="true" android:indeterminateOnly="true"
+    android:indeterminateDrawable="@drawable/a_snow"
+    android:importantForAccessibility="no" />

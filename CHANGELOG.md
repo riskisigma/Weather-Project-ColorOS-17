@@ -1,5 +1,13 @@
 # Changelog (Android)
 
+## v4.4.0
+- Widget didesain ulang, ada ukuran baru 4x4, dan beranimasi sekitar 5 detik lalu berhenti
+- Tiap widget bisa menampilkan kota berbeda; ketuk nama kota di widget untuk menggantinya
+- Peringatan hujan dan ringkasan pagi (Pengaturan > Notifikasi, bawaannya mati)
+- Kartu detail bisa diketuk dan membesar jadi grafik 24 jam yang bisa digeser
+- Kota bisa diurutkan dengan menahan lalu menggeser kartunya
+- "Gunakan lokasi saya" tidak lagi memindahkan kota lokasi ke urutan pertama
+
 ## v4.3.0
 - Pengaturan > Performa: sakelar untuk menyalakan atau mematikan contour glow
 

@@ -14,18 +14,23 @@ import android.graphics.PorterDuffXfermode
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
+import android.graphics.Typeface
+import java.time.LocalDate
+import java.time.format.TextStyle
+import java.util.Locale
 import java.util.Random
 
-/** Menggambar latar widget (gradasi langit + hiasan awan, matahari, bulan, hujan, dll) langsung ke Bitmap. */
+/** Menggambar lapisan widget ke Bitmap: langit, awan, dan teks. Semua ukuran dalam dp, skala diatur lewat Canvas. */
 object WidgetArt {
 
     private fun paint() = Paint(Paint.ANTI_ALIAS_FLAG)
 
     private fun grad(k: String, day: Boolean): IntArray = when {
         k == "storm" -> intArrayOf(Color.parseColor("#232B3E"), Color.parseColor("#4A5670"))
+        k == "heavy" -> intArrayOf(Color.parseColor("#2C3A50"), Color.parseColor("#5A6C84"))
         k == "rain" -> intArrayOf(Color.parseColor("#3C4D67"), Color.parseColor("#6F829A"))
-        k == "snow" -> intArrayOf(Color.parseColor("#7F93AD"), Color.parseColor("#C7D3E0"))
-        k == "fog" -> intArrayOf(Color.parseColor("#8896A4"), Color.parseColor("#BAC3CB"))
+        k == "snow" -> intArrayOf(Color.parseColor("#6A7F9B"), Color.parseColor("#A3B3C6"))
+        k == "fog" -> intArrayOf(Color.parseColor("#71808F"), Color.parseColor("#9AA6B1"))
         k == "cloud" -> if (day) intArrayOf(Color.parseColor("#5C7190"), Color.parseColor("#9AAABE"))
         else intArrayOf(Color.parseColor("#262F44"), Color.parseColor("#4B566C"))
         k == "part" -> intArrayOf(Color.parseColor("#3A78C4"), Color.parseColor("#8EBFE8"))
@@ -60,12 +65,6 @@ object WidgetArt {
         c.drawBitmap(b, null, RectF(cx - width / 2f, cy - hh, cx + width / 2f, cy + hh), p)
     }
 
-    private fun cloud(ctx: Context, c: Canvas, name: String, cx: Float, cy: Float, sz: Float, alpha: Float) =
-        image(c, sprite(ctx, name), cx, cy, sz * 1.35f, alpha)
-
-    private fun sun(ctx: Context, c: Canvas, cx: Float, cy: Float, r: Float) =
-        image(c, sprite(ctx, "w_sun"), cx, cy, r * 6.6f, 1f)
-
     /** Bulan dari foto permukaan asli, disinari sesuai fase hari ini. */
     private fun moon(ctx: Context, c: Canvas, cx: Float, cy: Float, r: Float) {
         val src = sprite(ctx, "moon") ?: return
@@ -98,180 +97,287 @@ object WidgetArt {
         image(c, Bitmap.createBitmap(out, n, n, Bitmap.Config.ARGB_8888), cx, cy, r * 2f, 1f)
     }
 
-    private fun stars(c: Canvas, w: Int, h: Int, n: Int, seed: Long) {
+    private fun stars(c: Canvas, s: Spec, n: Int, seed: Long) {
         val r = Random(seed)
         val p = paint()
         for (i in 0 until n) {
-            val x = r.nextFloat() * w
-            val y = r.nextFloat() * h * 0.7f
-            val s = 0.8f + r.nextFloat() * 2.2f
             p.color = Color.WHITE
-            p.alpha = 90 + r.nextInt(150)
-            c.drawCircle(x, y, s * h / 280f, p)
+            p.alpha = 70 + r.nextInt(150)
+            c.drawCircle(r.nextFloat() * s.w, r.nextFloat() * s.h * 0.7f, 0.35f + r.nextFloat() * 0.75f, p)
         }
     }
 
-    private fun rain(c: Canvas, w: Int, h: Int, x0: Float, n: Int, seed: Long) {
+    private fun rain(c: Canvas, s: Spec, n: Int, seed: Long) {
         val r = Random(seed)
         val p = paint()
         p.color = Color.parseColor("#D6E6FF")
         p.strokeCap = Paint.Cap.ROUND
-        val u = h / 280f
         for (i in 0 until n) {
-            val x = x0 + r.nextFloat() * (w - x0)
-            val y = h * 0.35f + r.nextFloat() * h * 0.62f
-            val len = (14f + r.nextFloat() * 22f) * u
-            p.alpha = 50 + r.nextInt(110)
-            p.strokeWidth = (1.6f + r.nextFloat() * 1.6f) * u
-            c.drawLine(x, y, x - len * 0.28f, y + len, p)
+            val x = r.nextFloat() * s.w
+            val y = s.h * (0.2f + r.nextFloat() * 0.75f)
+            val len = 7f + r.nextFloat() * 11f
+            p.alpha = 26 + r.nextInt(60)
+            p.strokeWidth = 0.7f + r.nextFloat() * 0.6f
+            c.drawLine(x, y, x - len * 0.22f, y + len, p)
         }
     }
 
-    private fun flakes(c: Canvas, w: Int, h: Int, x0: Float, n: Int, seed: Long) {
+    private fun flakes(c: Canvas, s: Spec, n: Int, seed: Long) {
         val r = Random(seed)
         val p = paint()
-        val u = h / 280f
         for (i in 0 until n) {
             p.color = Color.WHITE
-            p.alpha = 120 + r.nextInt(130)
-            c.drawCircle(x0 + r.nextFloat() * (w - x0), h * 0.3f + r.nextFloat() * h * 0.68f, (2f + r.nextFloat() * 4f) * u, p)
+            p.alpha = 90 + r.nextInt(120)
+            c.drawCircle(r.nextFloat() * s.w, s.h * (0.1f + r.nextFloat() * 0.85f), 0.8f + r.nextFloat() * 1.5f, p)
         }
     }
 
-    /** Sambaran bercabang; [s] = panjang dari titik awal ke bawah. */
-    private fun bolt(c: Canvas, cx: Float, y0: Float, s: Float) {
-        glow(c, cx, y0 + s * 0.3f, s * 0.9f, Color.parseColor("#9FB4FF"), 0.5f)
-        val r = Random(5)
-        val main = Path()
-        main.moveTo(cx, y0)
-        var x = cx
-        val n = 9
-        for (i in 1..n) {
-            val y = y0 + s * i / n
-            x += (r.nextFloat() - 0.52f) * s * 0.2f
-            main.lineTo(x, y)
-            if (i == 4 || i == 6) {
-                var bx = x
-                var by = y
-                val dir = if (i == 4) 1f else -1f
-                for (k in 0 until 3) {
-                    bx += dir * s * (0.05f + r.nextFloat() * 0.08f)
-                    by += s * (0.04f + r.nextFloat() * 0.06f)
-                    main.lineTo(bx, by)
-                }
-                main.moveTo(x, y)
+    private fun fogBands(c: Canvas, x: Float, y: Float, w: Float, h: Float) {
+        val p = paint()
+        p.color = Color.WHITE
+        p.maskFilter = BlurMaskFilter(h * 0.05f, BlurMaskFilter.Blur.NORMAL)
+        for (i in 0 until 4) {
+            p.alpha = 78 - i * 12
+            val t = y + h * (0.22f + i * 0.15f)
+            c.drawRoundRect(RectF(x + w * (0.05f + 0.07f * i), t, x + w * 1.05f, t + h * 0.07f), h * 0.04f, h * 0.04f, p)
+        }
+    }
+
+    const val SMALL = 0
+    const val WIDE = 1
+    const val LARGE = 2
+
+    /** Ukuran widget dalam dp. [ax],[ay],[side] = kotak hiasan; harus sama dengan letak fxa di layout. */
+    class Spec(val w: Float, val h: Float, val r: Float, val size: Int, val ax: Float, val ay: Float, val side: Float)
+
+    fun spec(w: Float, h: Float, r: Float): Spec {
+        val size = if (w < 210f) SMALL else if (h < 230f) WIDE else LARGE
+        val cw = if (size == SMALL) w else w / 2f
+        val ch = if (size == LARGE) h * 0.42f else h
+        val side = Math.min(cw, ch)
+        val x0 = if (size == SMALL) 0f else w / 2f
+        return Spec(w, h, Math.min(r, Math.min(w, h) / 2f), size, x0 + (cw - side) / 2f, (ch - side) / 2f, side)
+    }
+
+    private val faces = HashMap<Int, Typeface>()
+
+    /** OPPO Sans dari assets dengan ketebalan [wght]. */
+    @Synchronized
+    fun face(ctx: Context, wght: Int): Typeface = faces.getOrPut(wght) {
+        try {
+            Typeface.Builder(ctx.assets, "fonts/OPPOSans3-VF.ttf").setFontVariationSettings("'wght' $wght").build() ?: Typeface.DEFAULT
+        } catch (e: Exception) { Typeface.DEFAULT }
+    }
+
+    private fun layer(s: Spec, scale: Float, draw: (Canvas) -> Unit): Bitmap {
+        val bmp = Bitmap.createBitmap(Math.max(1, Math.round(s.w * scale)), Math.max(1, Math.round(s.h * scale)), Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        c.scale(bmp.width / s.w, bmp.height / s.h)
+        draw(c)
+        return bmp
+    }
+
+    /** Potong sudut membulat dengan tepi halus. */
+    private fun round(c: Canvas, s: Spec) {
+        val o = Path()
+        o.addRoundRect(RectF(0f, 0f, s.w, s.h), s.r, s.r, Path.Direction.CW)
+        o.fillType = Path.FillType.INVERSE_WINDING
+        val p = paint()
+        p.xfermode = PorterDuffXfermode(PorterDuff.Mode.CLEAR)
+        c.drawPath(o, p)
+    }
+
+    /** Lapisan paling bawah: gradasi langit, matahari atau bulan, dan bintang. */
+    fun sky(ctx: Context, s: Spec, scale: Float, kind: String, day: Boolean): Bitmap = layer(s, scale) { c ->
+        val g = grad(kind, day)
+        val p = paint()
+        p.shader = LinearGradient(0f, 0f, 0f, s.h, g[0], g[1], Shader.TileMode.CLAMP)
+        c.drawRect(0f, 0f, s.w, s.h, p)
+        val sx = s.ax + s.side * 0.70f
+        val sy = s.ay + s.side * 0.27f
+        when (kind) {
+            "sun", "part" -> {
+                glow(c, sx, sy, s.side * 0.75f, Color.parseColor("#FFF1C9"), 0.38f)
+                image(c, sprite(ctx, "w_sun"), sx, sy, s.side * 0.72f, 1f)
+            }
+            "moon", "partn" -> {
+                stars(c, s, if (s.size == SMALL) 20 else 44, 3)
+                moon(ctx, c, sx, sy, s.side * 0.13f)
             }
         }
+        round(c, s)
+    }
+
+    /** Awan dan hujan diam; lapisan ini yang bergeser pelan saat widget muncul. */
+    fun clouds(ctx: Context, s: Spec, scale: Float, kind: String, day: Boolean): Bitmap = layer(s, scale) { c ->
+        val u = s.side
+        val small = s.size == SMALL
+        val cx = s.ax + u * (if (small) 0.72f else 0.60f)
+        val cy = s.ay + u * (if (small) 0.31f else 0.40f)
+        val big = u * (if (small) 0.62f else 0.78f)
+        fun put(n: String, dx: Float, dy: Float, k: Float, a: Float) = image(c, sprite(ctx, n), cx + u * dx, cy + u * dy, big * k, a)
+        val wet = kind == "rain" || kind == "heavy" || kind == "storm"
+        when {
+            kind == "sun" -> put("w_cloud2", 0.10f, 0.44f, 0.62f, 0.75f)
+            kind == "part" -> { put("w_cloud2", -0.62f, 0.34f, 0.5f, 0.55f); put("w_cloud", -0.02f, 0.12f, 1f, 1f) }
+            kind == "partn" -> put("w_cloudg", 0f, 0.14f, 1f, 0.95f)
+            kind == "cloud" -> {
+                put("w_cloudg", 0.20f, -0.10f, 0.95f, 0.95f)
+                put(if (day) "w_cloud" else "w_cloudg", -0.06f, 0.10f, 1f, 1f)
+            }
+            wet -> {
+                rain(c, s, if (small) 12 else 26, 7)
+                put("w_cloudd", 0.20f, -0.12f, 0.95f, 0.95f)
+                put(if (kind == "rain") "w_cloudg" else "w_cloudd", -0.05f, 0.05f, 1.05f, 1f)
+            }
+            kind == "snow" -> { put("w_cloudg", 0.18f, -0.10f, 0.9f, 0.9f); put("w_cloudg", -0.04f, 0.06f, 1f, 1f); flakes(c, s, if (small) 14 else 30, 5) }
+            kind == "fog" -> { put("w_cloudg", 0f, 0.02f, 1f, 0.8f); fogBands(c, s.ax, s.ay, s.w - s.ax, u) }
+        }
+        round(c, s)
+    }
+
+    private class Pen(val ctx: Context, val c: Canvas) {
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+
+        fun fit(t: String, max: Float): String {
+            if (p.measureText(t) <= max) return t
+            var n = t.length
+            while (n > 1 && p.measureText(t.substring(0, n) + "…") > max) n--
+            return t.substring(0, n).trimEnd() + "…"
+        }
+
+        /** [al] 0 kiri, 1 tengah, 2 kanan. Mengembalikan lebar teks. */
+        fun text(t: String, x: Float, y: Float, size: Float, w: Int, a: Float = 1f, al: Int = 0, max: Float = 1000f): Float {
+            p.typeface = face(ctx, w)
+            p.textSize = size
+            p.color = Color.WHITE
+            p.alpha = (a * 255).toInt()
+            p.setShadowLayer(size * 0.12f + 1.2f, 0f, 0.8f, Color.argb(95, 8, 14, 30))
+            val s = fit(t, max)
+            val wd = p.measureText(s)
+            c.drawText(s, if (al == 0) x else if (al == 1) x - wd / 2f else x - wd, y, p)
+            p.clearShadowLayer()
+            return wd
+        }
+    }
+
+    /** Kartu tembus pandang di dalam widget, dengan garis cahaya tipis seperti di aplikasi. */
+    private fun panel(c: Canvas, r: RectF, rad: Float, glow: Boolean) {
+        val p = paint()
+        p.color = Color.argb(46, 14, 22, 40)
+        c.drawRoundRect(r, rad, rad, p)
+        p.color = Color.argb(24, 255, 255, 255)
+        c.drawRoundRect(r, rad, rad, p)
+        if (glow) rim(c, r, rad, 0.8f, 0.55f)
+    }
+
+    private fun rim(c: Canvas, r: RectF, rad: Float, w: Float, k: Float) {
         val p = paint()
         p.style = Paint.Style.STROKE
-        p.strokeJoin = Paint.Join.ROUND
-        p.strokeCap = Paint.Cap.ROUND
-        p.color = Color.parseColor("#8FA6FF")
-        p.alpha = 110
-        p.strokeWidth = s * 0.055f
-        p.maskFilter = BlurMaskFilter(s * 0.04f, BlurMaskFilter.Blur.NORMAL)
-        c.drawPath(main, p)
-        p.maskFilter = null
-        p.color = Color.WHITE
-        p.strokeWidth = s * 0.018f
-        c.drawPath(main, p)
+        p.strokeWidth = w
+        p.shader = LinearGradient(
+            r.left, r.top, r.left + r.width() * 0.4f, r.bottom,
+            intArrayOf(Color.argb((205 * k).toInt(), 255, 255, 255), Color.argb((34 * k).toInt(), 255, 255, 255), Color.argb((40 * k).toInt(), 255, 255, 255), Color.argb((150 * k).toInt(), 255, 255, 255)),
+            floatArrayOf(0f, 0.35f, 0.65f, 1f), Shader.TileMode.CLAMP
+        )
+        val i = w / 2f
+        c.drawRoundRect(RectF(r.left + i, r.top + i, r.right - i, r.bottom - i), rad - i, rad - i, p)
     }
 
-    private fun fogBands(c: Canvas, w: Int, h: Int) {
-        val p = paint()
-        p.color = Color.WHITE
-        p.maskFilter = BlurMaskFilter(h * 0.04f, BlurMaskFilter.Blur.NORMAL)
-        for (i in 0 until 4) {
-            p.alpha = 70 - i * 10
-            val y = h * (0.25f + i * 0.17f)
-            c.drawRoundRect(RectF(w * (0.25f + 0.05f * i), y, w * 1.05f, y + h * 0.07f), h * 0.04f, h * 0.04f, p)
+    private fun locale(l: String) = Locale(if (l == "id") "in" else l)
+
+    private fun hourly(ctx: Context, c: Canvas, t: Pen, w: Wx, l: String, r: RectF) {
+        val n = Math.min(Math.min(6, w.hours.size), (r.width() / 46f).toInt())
+        if (n < 2) return
+        val cw = r.width() / n
+        val h24 = Store.settings(ctx).optBoolean("h24", true)
+        for (i in 0 until n) {
+            val h = w.hours[i]
+            val x = r.left + cw * (i + 0.5f)
+            val hh = h.time.substring(11, 13).toInt()
+            val lab = if (i == 0) Txt.now(l) else if (h24) h.time.substring(11, 13) + ":00" else "${if (hh % 12 == 0) 12 else hh % 12}${if (hh < 12) "AM" else "PM"}"
+            t.text(lab, x, r.top + 16f, 10.5f, 400, 0.88f, 1, cw - 2f)
+            image(c, sprite(ctx, "i_" + Txt.kind(h.code, h.day)), x, r.top + 32.5f, 25f, 1f)
+            t.text("${Store.temp(ctx, h.temp)}°", x + 1.5f, r.top + 58f, 13f, 500, 1f, 1)
         }
     }
 
-    /** [w] x [h] px, [radius] = sudut membulat dalam px. */
-    fun render(ctx: Context, w: Int, h: Int, kind: String, day: Boolean, radius: Float, small: Boolean): Bitmap {
-        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-        val c = Canvas(bmp)
-        val W = w.toFloat()
-        val H = h.toFloat()
-        val g = grad(kind, day)
-        val bgp = paint()
-        bgp.shader = LinearGradient(0f, 0f, 0f, H, g[0], g[1], Shader.TileMode.CLAMP)
-        c.drawRect(0f, 0f, W, H, bgp)
-
-        val unit = if (small) W * 0.62f else H
-        // posisi hiasan: widget lebar -> kanan; widget kotak -> pojok kanan atas
-        val ax = if (small) W * 0.8f else W * 0.78f
-        val ay = if (small) H * 0.2f else H * 0.3f
-        val big = unit * 0.6f
-
-        when (kind) {
-            "sun" -> {
-                sun(ctx, c, ax, ay, unit * 0.15f)
-                cloud(ctx, c, "w_cloud2", W * 0.84f, H * 0.86f, big * 0.55f, 0.6f)
-            }
-            "part" -> {
-                sun(ctx, c, ax + unit * 0.1f, ay - unit * 0.06f, unit * 0.14f)
-                cloud(ctx, c, "w_cloud", ax, ay + unit * 0.16f, big, 1f)
-                cloud(ctx, c, "w_cloud2", W * 0.5f, H * 0.9f, big * 0.45f, 0.5f)
-            }
-            "cloud" -> {
-                cloud(ctx, c, "w_cloudg", ax + unit * 0.16f, ay - unit * 0.04f, big * 0.9f, 0.9f)
-                cloud(ctx, c, "w_cloud", ax - unit * 0.04f, ay + unit * 0.14f, big, 1f)
-            }
-            "rain" -> {
-                cloud(ctx, c, "w_cloudd", ax + unit * 0.14f, ay - unit * 0.04f, big * 0.9f, 0.9f)
-                rain(c, W.toInt(), H.toInt(), W * 0.45f, if (small) 16 else 26, 7)
-                cloud(ctx, c, "w_cloudg", ax - unit * 0.03f, ay + unit * 0.1f, big, 1f)
-            }
-            "storm" -> {
-                cloud(ctx, c, "w_cloudd", ax + unit * 0.14f, ay - unit * 0.04f, big * 0.95f, 1f)
-                rain(c, W.toInt(), H.toInt(), W * 0.45f, if (small) 10 else 16, 11)
-                bolt(c, ax - unit * 0.02f, ay + unit * 0.14f, unit * 0.5f)
-                cloud(ctx, c, "w_cloudd", ax - unit * 0.03f, ay + unit * 0.08f, big, 1f)
-            }
-            "snow" -> {
-                cloud(ctx, c, "w_cloudg", ax - unit * 0.02f, ay + unit * 0.06f, big, 1f)
-                flakes(c, W.toInt(), H.toInt(), W * 0.42f, if (small) 18 else 30, 5)
-            }
-            "fog" -> {
-                cloud(ctx, c, "w_cloudg", ax, ay + unit * 0.06f, big * 0.95f, 0.75f)
-                fogBands(c, w, h)
-            }
-            "moon" -> {
-                stars(c, w, h, if (small) 18 else 30, 3)
-                moon(ctx, c, ax, ay, unit * 0.17f)
-            }
-            "partn" -> {
-                stars(c, w, h, if (small) 12 else 20, 4)
-                moon(ctx, c, ax + unit * 0.06f, ay - unit * 0.04f, unit * 0.15f)
-                cloud(ctx, c, "w_cloudg", ax, ay + unit * 0.18f, big, 1f)
-            }
-            else -> sun(ctx, c, ax, ay, unit * 0.15f)
+    private fun daily(ctx: Context, c: Canvas, t: Pen, w: Wx, l: String, r: RectF) {
+        val n = Math.min(Math.min(5, w.days.size), (r.height() / 26f).toInt())
+        if (n < 1) return
+        val rh = r.height() / n
+        val lo = w.days.take(n).minOf { it.lo }
+        val hi = Math.max(lo + 1.0, w.days.take(n).maxOf { it.hi })
+        val x0 = r.left + 14f
+        val x1 = r.right - 14f
+        val b0 = x0 + (x1 - x0) * 0.56f
+        val b1 = x1 - 34f
+        for (i in 0 until n) {
+            val d = w.days[i]
+            val m = r.top + rh * (i + 0.5f)
+            val y = m + 4.5f
+            val nm = if (i == 0) Txt.today(l) else try { LocalDate.parse(d.date).dayOfWeek.getDisplayName(TextStyle.SHORT, locale(l)) } catch (e: Exception) { "" }
+            t.text(nm, x0, y, 13f, 500, 1f, 0, 62f)
+            image(c, sprite(ctx, "i_" + Txt.kind(d.code, true)), x0 + 76f, m, 24f, 1f)
+            if (d.pop >= 20) t.text("${d.pop}%", x0 + 92f, y, 11f, 500, 0.85f)
+            t.text("${Store.temp(ctx, d.lo)}°", b0 - 6f, y, 13f, 400, 0.78f, 2)
+            t.text("${Store.temp(ctx, d.hi)}°", x1, y, 13f, 500, 1f, 2)
+            val p = paint()
+            p.color = Color.argb(60, 0, 0, 0)
+            c.drawRoundRect(RectF(b0, m - 2f, b1, m + 2f), 2f, 2f, p)
+            val a = b0 + (b1 - b0) * ((d.lo - lo) / (hi - lo)).toFloat()
+            val z = b0 + (b1 - b0) * ((d.hi - lo) / (hi - lo)).toFloat()
+            p.color = Color.WHITE
+            p.shader = LinearGradient(b0, 0f, b1, 0f, intArrayOf(Color.parseColor("#8CCBFF"), Color.parseColor("#FFE08A"), Color.parseColor("#FFAB5E")), floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP)
+            c.drawRoundRect(RectF(a, m - 2f, Math.max(a + 5f, z), m + 2f), 2f, 2f, p)
         }
+    }
 
-        // kilau halus di sisi atas + pinggir tipis
-        val gl = paint()
-        gl.shader = LinearGradient(0f, 0f, 0f, H * 0.5f, Color.argb(46, 255, 255, 255), Color.argb(0, 255, 255, 255), Shader.TileMode.CLAMP)
-        c.drawRect(0f, 0f, W, H * 0.5f, gl)
-        // bayangan bawah agar teks putih terbaca
-        val sh = paint()
-        sh.shader = LinearGradient(0f, H * 0.45f, 0f, H, Color.argb(0, 0, 0, 0), Color.argb(58, 0, 0, 0), Shader.TileMode.CLAMP)
-        c.drawRect(0f, H * 0.45f, W, H, sh)
-
-        // potong sudut membulat (tepi halus)
-        val outside = Path()
-        outside.addRoundRect(RectF(0f, 0f, W, H), radius, radius, Path.Direction.CW)
-        outside.fillType = Path.FillType.INVERSE_WINDING
-        val clear = paint()
-        clear.xfermode = PorterDuffXfermode(PorterDuff.Mode.CLEAR)
-        c.drawPath(outside, clear)
-
-        val edge = paint()
-        edge.style = Paint.Style.STROKE
-        edge.strokeWidth = 2f
-        edge.color = Color.argb(70, 255, 255, 255)
-        c.drawRoundRect(RectF(1f, 1f, W - 1f, H - 1f), radius, radius, edge)
-        return bmp
+    /** Lapisan teratas: teks, prakiraan, dan garis tepi. */
+    fun text(ctx: Context, s: Spec, scale: Float, w: Wx?, l: String, glow: Boolean): Bitmap = layer(s, scale) { c ->
+        val t = Pen(ctx, c)
+        if (w == null) {
+            t.text("--°", 16f, s.h / 2f + 6f, 40f, 600)
+            t.text(Txt.open(l), 16f, s.h / 2f + 26f, 13f, 500, 1f, 0, s.w - 32f)
+        } else {
+            val tp = "${Store.temp(ctx, w.temp)}°"
+            val lab = Txt.label(l, w.code)
+            val hl = if (w.days.isEmpty()) "" else "${Store.temp(ctx, w.days[0].lo)}° / ${Store.temp(ctx, w.days[0].hi)}°"
+            if (s.size == SMALL) {
+                t.text(w.city, 15f, 27f, 14f, 500, 1f, 0, s.w - 30f)
+                val ts = Math.min(50f, s.h * 0.32f)
+                t.text(tp, 14f, 31f + ts, ts, 600)
+                t.text(lab, 15f, s.h - 31f, 13.5f, 500, 1f, 0, s.w - 30f)
+                t.text(hl, 15f, s.h - 14f, 12f, 400, 0.88f)
+            } else {
+                val strip = s.h >= 146f
+                t.text(w.city, 18f, 29f, 15f, 500, 1f, 0, s.w * 0.62f)
+                if (strip) {
+                    val tw = t.text(tp, 17f, 76f, 46f, 600)
+                    t.text(lab, 17f + tw + 10f, 58f, 14f, 500, 1f, 0, s.w - tw - 45f)
+                    t.text(hl, 17f + tw + 10f, 75f, 12.5f, 400, 0.88f)
+                } else {
+                    t.text(tp, 17f, s.h * 0.68f, Math.min(46f, s.h * 0.4f), 600)
+                    t.text("$lab  $hl", 18f, s.h - 14f, 13f, 500, 1f, 0, s.w - 36f)
+                }
+                val g = 10f
+                val pr = Math.max(12f, s.r - g)
+                if (s.size == WIDE && strip) {
+                    val r = RectF(g, s.h - g - 66f, s.w - g, s.h - g)
+                    if (s.h >= 158f) panel(c, r, pr, glow)
+                    hourly(ctx, c, t, w, l, r)
+                } else if (s.size == LARGE) {
+                    val top = Math.max(94f, s.h * 0.30f)
+                    val r = RectF(g, top, s.w - g, top + 68f)
+                    panel(c, r, pr, glow)
+                    hourly(ctx, c, t, w, l, r)
+                    val q = RectF(g, r.bottom + 8f, s.w - g, s.h - g)
+                    panel(c, q, pr, glow)
+                    daily(ctx, c, t, w, l, RectF(q.left, q.top + 5f, q.right, q.bottom - 5f))
+                }
+            }
+        }
+        if (glow) rim(c, RectF(0f, 0f, s.w, s.h), s.r, 1.2f, 0.8f)
+        round(c, s)
     }
 }

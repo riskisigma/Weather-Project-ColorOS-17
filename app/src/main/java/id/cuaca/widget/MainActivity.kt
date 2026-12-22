@@ -2,10 +2,12 @@ package id.cuaca.widget
 
 import android.Manifest
 import android.app.Activity
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
 import android.view.WindowManager
 import android.webkit.GeolocationPermissions
 import android.webkit.JavascriptInterface
@@ -113,6 +115,7 @@ class MainActivity : Activity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 8) notifResult(grantResults.any { it == PackageManager.PERMISSION_GRANTED })
         if (requestCode == 7) {
             val ok = grantResults.any { it == PackageManager.PERMISSION_GRANTED }
             geoCallback?.invoke(geoOrigin, ok, false)
@@ -126,6 +129,19 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun notifResult(ok: Boolean) {
+        web.evaluateJavascript("window.__notif&&window.__notif($ok)", null)
+        if (ok) WeatherJob.sync(applicationContext)
+    }
+
+    /** Aplikasi sudah terbuka lalu widget kota lain atau notifikasi diketuk. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val k = intent.getStringExtra("city") ?: ""
+        if (k.isNotEmpty()) web.evaluateJavascript("window.__go&&window.__go(${JSONObject.quote(k)})", null)
+    }
+
     override fun onResume() { super.onResume(); web.onResume() }
     override fun onPause() { web.onPause(); super.onPause() }
     override fun onDestroy() { web.destroy(); super.onDestroy() }
@@ -137,11 +153,29 @@ class MainActivity : Activity() {
             val sp = getSharedPreferences("cuaca", MODE_PRIVATE)
             val key = try {
                 val o = JSONObject(json)
-                "${o.optJSONArray("cities")}|${o.optString("unit")}|${o.optString("lang")}"
+                "${o.optJSONArray("cities")}|${o.optString("unit")}|${o.optString("lang")}|${o.optString("glow")}|${o.optString("h24")}"
             } catch (e: Exception) { json }
             val changed = sp.getString("wkey", "") != key
             sp.edit().putString("settings", json).putString("wkey", key).apply()
             if (changed) WeatherWidget.refreshAll(applicationContext)
+            WeatherJob.sync(applicationContext)
+        }
+
+        /** Kota yang diminta widget atau notifikasi saat aplikasi dibuka. */
+        @JavascriptInterface
+        fun startCity(): String = intent.getStringExtra("city") ?: ""
+
+        @JavascriptInterface
+        fun haptic() {
+            runOnUiThread { web.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS) }
+        }
+
+        @JavascriptInterface
+        fun askNotif() {
+            runOnUiThread {
+                if (Build.VERSION.SDK_INT < 33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) notifResult(true)
+                else requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 8)
+            }
         }
     }
 }

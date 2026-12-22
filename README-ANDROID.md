@@ -1,4 +1,4 @@
-# Cuaca Widget untuk Android (v4.3.0)
+# Cuaca Widget untuk Android (v4.4.0)
 
 Isi proyek ini: aplikasi cuaca bergaya ColorOS 17 dengan langit realistis dan animasi
 pegas, ditambah widget layar utama.
@@ -24,7 +24,7 @@ Butuh Android 8.0 atau lebih baru.
 
 ## Memasang di HP
 
-1. Kirim `app-debug.apk` ke HP (kabel USB, Google Drive, atau Telegram).
+1. Kirim file APK ke HP (kabel USB, Google Drive, atau Telegram).
 2. Buka file-nya. Kalau diminta, izinkan "Pasang dari sumber ini".
 3. Buka aplikasi **Cuaca**. Saat pertama kali, izinkan akses lokasi: kota pertama
    otomatis diambil dari lokasimu. Kalau ditolak, cari kota lewat tombol di kanan bawah.
@@ -32,17 +32,19 @@ Butuh Android 8.0 atau lebih baru.
 
 ## Memasang widget layar utama
 
-Tekan lama di layar utama > Widget > **Cuaca 4x2** atau **Cuaca 2x2** > seret ke layar.
-Widget menampilkan kota pertama di daftar kota aplikasi (lokasimu kalau memakai
-lokasi sendiri), suhu, kondisi, dan suhu tertinggi/terendah, dengan latar bergambar
-yang berubah sesuai cuaca (matahari, awan, hujan, petir, salju, kabut, bintang dan bulan).
-Ia diperbarui sekitar tiap 30 menit dan langsung disegarkan saat kota, satuan suhu,
-atau bahasa diubah. Ketuk widget untuk membuka aplikasi.
+Tekan lama di layar utama > Widget > **Cuaca 2x2**, **4x2**, atau **4x4** > seret ke layar.
+Susunannya menyesuaikan kalau ukurannya diubah. Animasinya berjalan sekitar 5 detik saat widget
+muncul, lalu berhenti.
+
+- Ketuk widget untuk membuka aplikasi di kota itu.
+- Ketuk nama kotanya untuk memilih kota lain khusus widget itu. Bawaannya kota pertama di aplikasi.
+- Data diperbarui sekitar tiap 30 menit dan saat kota, satuan, atau bahasa diubah.
 
 ## Catatan
 
-- Ini APK debug yang ditandatangani kunci debug: aman dipasang sendiri,
-  tapi tidak untuk diunggah ke Play Store.
+- APK dari GitHub Actions memakai kunci debug, jadi pembaruan bisa ditolak HP sampai versi lama dihapus.
+- Notifikasi diperiksa sekitar tiap 45 menit sampai 1 jam. Di beberapa HP, pengelola baterai bisa
+  menundanya; izinkan aplikasi berjalan di latar belakang kalau notifikasi sering terlambat.
 - Gambar kartu Tentang di Pengaturan: `app/src/main/assets/art/about.webp` (rasio 4:3),
   potongan wallpaper ColorOS 17 © OPPO. Bisa diganti dengan gambar lain.
 - Data cuaca dari Open-Meteo (gratis, tanpa API key).

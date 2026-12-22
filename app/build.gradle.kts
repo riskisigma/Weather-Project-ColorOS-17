@@ -11,13 +11,23 @@ android {
         applicationId = "id.cuaca.widget"
         minSdk = 26
         targetSdk = 35
-        versionCode = 13
-        versionName = "4.3.0"
+        versionCode = 14
+        versionName = "4.4.0"
+    }
+    // Kunci tetap supaya APK baru bisa menimpa yang lama. File dan sandinya datang dari GitHub Secrets, tidak pernah disimpan di repo.
+    val keyFile = System.getenv("KEYSTORE_FILE")?.let { file(it) }?.takeIf { it.exists() }
+    signingConfigs {
+        if (keyFile != null) create("rilis") {
+            storeFile = keyFile
+            storePassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = "cuaca"
+            keyPassword = System.getenv("KEYSTORE_PASSWORD")
+        }
     }
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (keyFile != null) "rilis" else "debug")
         }
     }
     lint { abortOnError = false; checkReleaseBuilds = false }
