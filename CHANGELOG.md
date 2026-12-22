@@ -1,5 +1,9 @@
 # Changelog (Android)
 
+## v4.4.1
+- Perbaikan: aplikasi tertutup sendiri saat Peringatan hujan atau Ringkasan pagi dinyalakan
+- Animasi kartu detail disamakan dengan animasi kartu kota: kartunya sendiri yang membesar, isinya melebur ke grafik
+
 ## v4.4.0
 - Widget didesain ulang, ada ukuran baru 4x4, dan beranimasi sekitar 5 detik lalu berhenti
 - Tiap widget bisa menampilkan kota berbeda; ketuk nama kota di widget untuk menggantinya

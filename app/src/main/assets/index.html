@@ -171,11 +171,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 #win,#w1,#w2,#det,#e1,#e2{position:absolute;inset:0}
 #win{z-index:1;transform-origin:0 0}
 :is(#win,#det).hid,:is(#win,#det).hid *{visibility:hidden}
-#det{z-index:4;transform-origin:0 0}#det.mo{pointer-events:none;will-change:transform,opacity}#e2{display:flex;flex-direction:column;background:linear-gradient(rgba(10,16,30,.42),rgba(10,16,30,.42)),var(--db,#1d2733)}
+#det{z-index:4;transform-origin:0 0}#det.mo{pointer-events:none;will-change:transform}#det.mo :is(#e3,#eb){will-change:opacity}#e3{position:absolute;inset:0;display:flex;flex-direction:column}#eb{position:absolute;inset:0;background:linear-gradient(rgba(10,16,30,.42),rgba(10,16,30,.42)),var(--db,#1d2733)}
 #win.mo{z-index:7;pointer-events:none;will-change:transform}
 .mo #w1,.mo #w2,.mo #e1,.mo #e2{overflow:hidden;border-radius:var(--rr,28px);will-change:transform}
 #gh{position:absolute;inset:0;z-index:9;opacity:0;will-change:opacity;overflow:hidden}
 #gh .ccard{position:absolute;left:0;top:0;margin:0;transform-origin:0 0;transition:none;border-radius:0;box-shadow:none}#gh .ccard::before{display:none}
+#gh>.g{position:absolute;left:0;top:0;margin:0;transform-origin:0 0;animation:none!important}
 .g[data-k]{cursor:pointer}
 .dbig{padding:20px 8px 18px}.dbig b{display:block;font-size:52px;font-weight:600;line-height:1.05;letter-spacing:-.02em}.dbig span{display:block;margin-top:6px;font-size:15px;opacity:.82}
 .dchart{padding:14px 16px}.chart{touch-action:pan-y;margin-top:4px}.chart svg{display:block;overflow:visible}.chart text{fill:rgba(255,255,255,.78);font-size:11.5px}.chart .yl{text-anchor:end}
@@ -224,7 +225,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
  <div id="bar"><div id="bp"><svg class="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" fill="#fff"/><circle cx="12" cy="9.5" r="2.6" fill="#3a4a64"/></svg><div id="bd"></div></div>
   <button id="add" aria-label="Add city"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h11M4 12h11M4 17h7M18 13v6M15 16h6"/></svg></button></div>
  </div></div></div>
- <div id="det" class="hid"><div id="e1"><div id="e2"></div></div></div>
+ <div id="det" class="hid"><div id="e1"><div id="e2"><div id="eb"></div><div id="e3"></div></div></div></div>
  <div id="dim"></div>
  <div id="set" class="panel"></div>
  <div id="sub" class="panel" style="z-index:7"></div>
@@ -238,7 +239,7 @@ if(!window.api){document.documentElement.classList.add('web');
  const K='cuaca.s',nl=(navigator.language||'id').slice(0,2),D={cities:[],unit:'C',wind:'kmh',perf:'auto',view:'line',lang:['id','en','ms','es','zh','ja'].includes(nl)?nl:'en',h24:true,glass:.14,fx:1,glow:true,nrain:false,nmorn:false};
  const ld=()=>{try{return{...D,...JSON.parse(localStorage.getItem(K))}}catch{return{...D}}};
  const sv=s=>{try{Android.saveSettings(JSON.stringify(s))}catch{}};
- window.api={get:async()=>{const s=ld();sv(s);return s},set:async p=>{const s={...ld(),...p};try{localStorage.setItem(K,JSON.stringify(s))}catch{}sv(s);return s},version:async()=>'4.4.0'};}
+ window.api={get:async()=>{const s=ld();sv(s);return s},set:async p=>{const s={...ld(),...p};try{localStorage.setItem(K,JSON.stringify(s))}catch{}sv(s);return s},version:async()=>'4.4.1'};}
 main();
 function main(){
 let S,DATA={},ERR={},idx=0,PV='',HID=false,PAUSE=false,curTemp=null,gt=0,VER='',curLang='',locBusy=false;
@@ -801,20 +802,22 @@ function slide(s,on,done){const d=$('#dim');s.classList.add('open');if(on){s.cla
 const MO=spring(250,29.5);let fabA=null;
 const cardOf=i=>document.querySelector(`#cl .ccard[data-go="${i}"]`);
 function still(el){const j=el&&el._j;if(!j)return;if(J===j)jend();j.x=j.y=j.p=j.vx=j.vy=j.vp=0;JL.delete(j);el.style.translate=el.style.scale=el.style.willChange=''}
-/* win/w1/w2 = jendela; ghost = true: isi melebur ke salinan kartu, false: jendelanya sendiri yang memudar di atas kartu asli */
-function morpher(win,w1,w2,ghost,hook){let mo=null;const R={get busy(){return mo},run(el,on,done){const W=innerWidth,H=innerHeight;let p0=on?0:1,g0=on?0:1;
- if(mo){const m=new DOMMatrix(getComputedStyle(w1).transform);p0=mo.D?-m.m42/mo.D:p0;g0=ghost?+getComputedStyle(mo.gh).opacity:1-getComputedStyle(win).opacity;mo.an.forEach(a=>{a.onfinish=null;a.cancel()});if(mo.el!==el){mo.el.style.visibility='';p0=on?0:1;g0=p0}if(mo.gh)mo.gh.remove()}
- still(el);const r=el.getBoundingClientRect(),s=r.width/W,D=H-r.height/s;let gh=null;
- if(ghost){gh=document.createElement('div');gh.id='gh';const c=(el.style.background||'').match(/rgba?\([^)]*\)/g);gh.style.background=c?c[c.length-1]:'#1b1b1d';
-  if(el.classList.contains('ccard')){const k=el.cloneNode(true);k.removeAttribute('data-go');k.style.cssText+=`;visibility:visible;width:${r.width}px;height:${r.height}px;transform:scale(${1/s})`;k.querySelectorAll('.gl').forEach(x=>x.remove());gh.append(k)}
-  w2.append(gh);el.style.visibility='hidden'}
+/* win/w1/w2 = jendela; isi melebur ke salinan kartu. w3 = [latar, isi], untuk kartu kaca: isi kartu hilang dulu, baru isi jendela muncul, jadi tulisannya tidak bertumpuk */
+function morpher(win,w1,w2,w3,hook){let mo=null;const R={get busy(){return mo},run(el,on,done){const W=innerWidth,H=innerHeight;let p0=on?0:1,g0=on?0:1,c0=[1-g0,1-g0];
+ if(mo){const m=new DOMMatrix(getComputedStyle(w1).transform);p0=mo.D?-m.m42/mo.D:p0;g0=+getComputedStyle(mo.gh).opacity;if(w3)c0=w3.map(e=>+getComputedStyle(e).opacity);mo.an.forEach(a=>{a.onfinish=null;a.cancel()});if(mo.el!==el){mo.el.style.visibility='';p0=on?0:1;g0=p0;c0=[1-g0,1-g0]}mo.gh.remove()}
+ still(el);const r=el.getBoundingClientRect(),s=r.width/W,D=H-r.height/s;const gh=document.createElement('div');gh.id='gh';if(!w3){const c=(el.style.background||'').match(/rgba?\([^)]*\)/g);gh.style.background=c?c[c.length-1]:'#1b1b1d'}
+  if(w3||el.classList.contains('ccard')){const k=el.cloneNode(true);k.removeAttribute('data-go');k.removeAttribute('data-k');k.style.cssText+=`;visibility:visible;width:${r.width}px;height:${r.height}px;transform:scale(${1/s})`;k.querySelectorAll('.gl').forEach(x=>x.remove());gh.append(k)}
+  w2.append(gh);el.style.visibility='hidden';
  win.style.setProperty('--rr',(parseFloat(getComputedStyle(el).borderTopLeftRadius)||26)/s+'px');win.classList.remove('hid');win.classList.add('mo');
  const T=on?1:0,A=p=>`translate(${r.left*p}px,${r.top*p}px) scale(${1-(1-s)*p})`,o={...MO,fill:'both'},fo=(d,w)=>({duration:d,delay:mo?0:w,easing:'ease-in-out',fill:'both'}),
   a=win.animate([{transform:A(p0)},{transform:A(T)}],o),an=[a,w1.animate([{transform:`translateY(${-D*p0}px)`},{transform:`translateY(${-D*T}px)`}],o),w2.animate([{transform:`translateY(${D*p0}px)`},{transform:`translateY(${D*T}px)`}],o),
-   ghost?gh.animate([{opacity:g0},{opacity:T}],on?fo(150,95):fo(140,55)):win.animate([{opacity:1-g0},{opacity:1-T}],on?fo(190,110):fo(110,0))];
+   gh.animate([{opacity:g0},{opacity:T}],w3?(on?fo(130,85):fo(100,20)):on?fo(150,95):fo(140,55))];
+ if(w3){const q=on?[fo(130,180),fo(100,35)]:[fo(100,0),fo(150,55)];w3.forEach((e,i)=>an.push(e.animate([{opacity:c0[i]},{opacity:1-T}],q[i])));
+  /* kartu kecil: sudutnya mengecil saat jendela membesar */
+  if(s<.7){const R1=getComputedStyle(win).getPropertyValue('--rr'),R0='30px';for(const e of[w1,w2])an.push(e.animate([{borderRadius:mo?getComputedStyle(e).borderRadius:on?R0:R1},{borderRadius:on?R1:R0}],{duration:MO.duration*.6,easing:'ease-out',fill:'both'}))}}
  mo={el,D,gh,an};if(hook)hook(on,1);
- a.onfinish=()=>{if(on)win.classList.add('hid');win.classList.remove('mo');el.style.visibility='';if(gh)gh.remove();if(done)done();an.forEach(x=>x.cancel());mo=null;if(hook)hook(on,0)}}};return R}
-const win=$('#win'),MC=morpher(win,$('#w1'),$('#w2'),true,(on,go)=>{SKY.busy(go);const f=$('#fab');if(!go||!f)return;if(fabA)fabA.cancel();fabA=on?f.animate([{transform:'scale(.4)',opacity:0},{transform:'none',opacity:1}],{...SP.bounce,delay:300,fill:'backwards'}):f.animate([{opacity:1},{opacity:0}],{duration:130,fill:'both'})}),morph=MC.run;
+ a.onfinish=()=>{if(on)win.classList.add('hid');win.classList.remove('mo');el.style.visibility='';gh.remove();if(done)done();an.forEach(x=>x.cancel());mo=null;if(hook)hook(on,0)}}};return R}
+const win=$('#win'),MC=morpher(win,$('#w1'),$('#w2'),null,(on,go)=>{SKY.busy(go);const f=$('#fab');if(!go||!f)return;if(fabA)fabA.cancel();fabA=on?f.animate([{transform:'scale(.4)',opacity:0},{transform:'none',opacity:1}],{...SP.bounce,delay:300,fill:'backwards'}):f.animate([{opacity:1},{opacity:0}],{duration:130,fill:'both'})}),morph=MC.run;
 const calmP=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function openPanel(sel,focus){if(openEl)return;const s=$(sel);
  if(s.id==='cities'&&!focus&&!calmP&&P&&S.cities.length){rest();openEl=s;if(!MC.busy)renderCities();s.classList.remove('op');s.classList.add('open');const el=cardOf(idx);if(!MC.busy){$('#cities .sc').scrollTop=0;el.scrollIntoView({block:'nearest'})}
@@ -860,7 +863,7 @@ function sorter(cl){let tm=0,R=null,sx=0,sy=0,sc=null;const clr=()=>{clearTimeou
   r.el.animate([{transform:`translateY(${y}px) scale(1.035)`},{transform:`translateY(${r.tops[r.to]-r.tops[r.i]}px)`}],{...SP.page,fill:'forwards'}).onfinish=()=>{if(r.to!==r.i)fin();else{r.el.getAnimations().forEach(a=>a.cancel());r.el.style.transform='';r.el.classList.remove('lift');R=null}}};
  cl.addEventListener('touchend',end,{passive:true});cl.addEventListener('touchcancel',end,{passive:true});cl.addEventListener('contextmenu',e=>e.preventDefault())}
 /* ---------- kartu diketuk: membesar jadi grafik 24 jam ---------- */
-const det=$('#det'),MD=morpher(det,$('#e1'),$('#e2'),false);let detK='';
+const det=$('#det'),MD=morpher(det,$('#e1'),$('#e2'),[$('#eb'),$('#e3')]);let detK='';
 const DT={feel:{n:'feel',ic:'therm',h:d=>d.hourly.apparent_temperature,c:d=>d.current.apparent_temperature,f:v=>tc(v)+'°',g:v=>tc(v)},hum:{n:'hum',ic:'drop',h:d=>d.hourly.relative_humidity_2m,c:d=>d.current.relative_humidity_2m,f:v=>Math.round(v)+'%',lo:0,hi:100},
  wind:{n:'wind',ic:'wind',h:d=>d.hourly.wind_speed_10m,c:d=>d.current.wind_speed_10m,f:v=>wv(v).join(' '),lo:0},press:{n:'press',ic:'gauge',h:d=>d.hourly.surface_pressure,c:d=>d.current.surface_pressure,f:v=>Math.round(v)+' hPa'},
  uv:{n:'uv',ic:'uv',h:d=>d.hourly.uv_index,f:v=>String(Math.round(v)),lo:0,min:8,cs:[[0,'#5ee27a'],[3,'#ffe14d'],[6,'#ff9340'],[8,'#ff4d6d'],[11,'#b85cff']]},
@@ -874,7 +877,7 @@ function buildDet(k,p){const q=DT[k],v=p.map(x=>x[1]),mn=Math.min(...v),mx=Math.
  const lo=q.lo!=null?q.lo:mn-sp*.18,hi=q.hi!=null?q.hi:Math.max(q.min||0,mx+sp*.14,lo+1e-3),W=innerWidth-64,H=210,T=14,B=26,X=i=>W*i/(p.length-1),Y=x=>T+(hi-Math.min(hi,x))/(hi-lo)*(H-T-B),pts=v.map((x,i)=>[X(i),Y(x)]),ln=curve(pts);
  const gr=q.cs?`<linearGradient id="dg" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${Y(lo)}" y2="${Y(hi)}">${q.cs.filter(c=>c[0]<=hi).map(c=>`<stop offset="${((c[0]-lo)/(hi-lo)).toFixed(3)}" stop-color="${c[1]}"/>`).join('')}</linearGradient>`:'',st=q.cs?'url(#dg)':'#fff',hv=[hi,(hi+lo)/2,lo];
  const at=x=>hr(p[v.indexOf(x)][0]),bw=Math.max(4,W/p.length-4);
- $('#e2').innerHTML=`<div class="sh">${BACK}<h1>${t(q.n)}</h1></div><div class="sc"><div class="dbig"><b class="dv0">${q.f(v[0])}</b><span class="dt0">${t('nowh')}</span></div>
+ $('#e3').innerHTML=`<div class="sh">${BACK}<h1>${t(q.n)}</h1></div><div class="sc"><div class="dbig"><b class="dv0">${q.f(v[0])}</b><span class="dt0">${t('nowh')}</span></div>
  <div class="g dchart"><div class="cl"><span class="lb"><svg class="mi" viewBox="0 0 24 24">${MI[q.ic]}</svg><span>${t('d_24')}</span></span></div><div class="chart"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${gr}<linearGradient id="df" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
  ${hv.map(h=>`<path d="M0 ${Y(h).toFixed(1)}H${W}" stroke="rgba(255,255,255,.14)" stroke-width="1"/><text x="${W}" y="${(Y(h)-5).toFixed(1)}" class="yl">${q.f(h)}</text>`).join('')}
  ${q.bar?p.map((x,i)=>`<rect x="${(W*(i+.5)/p.length-bw/2).toFixed(1)}" y="${Math.min(Y(x[1]),Y(lo)-2).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2,Y(lo)-Y(x[1])).toFixed(1)}" rx="${Math.min(4,bw/2)}" fill="#a9d6ff" opacity="${(.45+x[1]/180).toFixed(2)}"/>`).join(''):`<path d="${ln} L${W} ${Y(lo)} L0 ${Y(lo)}Z" fill="url(#df)"/><path d="${ln}" fill="none" stroke="${st}" stroke-width="3" stroke-linecap="round"/>`}

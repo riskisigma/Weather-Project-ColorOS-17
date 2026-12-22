@@ -14,6 +14,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.util.Log
 import java.util.Calendar
 
 /** Pemeriksaan berkala di latar belakang untuk peringatan hujan dan ringkasan pagi. Hanya aktif kalau dinyalakan di Pengaturan. */
@@ -34,6 +35,11 @@ class WeatherJob : JobService() {
 
         /** Nyalakan atau matikan jadwal sesuai pengaturan. Jadwal yang sudah ada tidak diulang dari awal. */
         fun sync(ctx: Context) {
+            // gagal menjadwalkan tidak boleh ikut menutup aplikasi
+            try { plan(ctx) } catch (e: RuntimeException) { Log.w("Cuaca", "Jadwal notifikasi gagal", e) }
+        }
+
+        private fun plan(ctx: Context) {
             val s = Store.settings(ctx)
             val js = ctx.getSystemService(JobScheduler::class.java)
             if (!s.optBoolean("nrain", false) && !s.optBoolean("nmorn", false)) { js.cancel(ID); return }

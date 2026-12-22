@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- wajib sejak Android 14 untuk jadwal yang menunggu internet; tanpa ini aplikasi tertutup saat notifikasi dinyalakan -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- jadwal pemeriksaan hujan tetap ada setelah HP dinyalakan ulang -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />

@@ -11,8 +11,8 @@ android {
         applicationId = "id.cuaca.widget"
         minSdk = 26
         targetSdk = 35
-        versionCode = 14
-        versionName = "4.4.0"
+        versionCode = 15
+        versionName = "4.4.1"
     }
     // Kunci tetap supaya APK baru bisa menimpa yang lama. File dan sandinya datang dari GitHub Secrets, tidak pernah disimpan di repo.
     val keyFile = System.getenv("KEYSTORE_FILE")?.let { file(it) }?.takeIf { it.exists() }
