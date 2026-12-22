@@ -6,6 +6,7 @@
 - Contour glow jauh lebih ringan: tanpa mask, tanpa blur, dan lapisan cahaya sentuhnya dibuang setelah padam
 - Logo aplikasi baru dengan contour glow, termasuk versi satu warna untuk ikon bertema
 - Hujan tetap lancar saat halaman di-scroll
+- Perbaikan: simbol derajat tidak lagi terlalu jauh dari angka 1
 
 ## v4.5.0
 - Efek depth: awan melintas di depan angka suhu, jadi angkanya tertutup sebagian. Sakelarnya di Pengaturan > Performa

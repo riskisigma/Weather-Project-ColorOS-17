@@ -2,7 +2,7 @@
 
 An Android weather app with realistic skies, animations that follow your finger, and home screen widgets. The look is inspired by ColorOS 17.
 
-![Screenshots of the Weather app](docs/pratinjau.jpg)
+![The sky at dawn, day, dusk, and night](docs/skies.jpg)
 
 *Weather data in the screenshots is sample data.*
 
@@ -25,6 +25,15 @@ An Android weather app with realistic skies, animations that follow your finger,
 - ⚙️ **Animation modes:** Auto, High, and Saver
 - 🔓 No account and no API key
 
+## 📸 Screenshots
+
+### 🌧️ Weather effects
+![Heavy rain, a thunderstorm, snow, and fog](docs/effects.jpg)
+
+### 📊 Cards, charts, cities, and settings
+![Detail cards, a 24-hour UV chart, the city list, and settings](docs/features.jpg)
+
+### 📱 Widgets
 ![Widgets](docs/widget.jpg)
 
 ## 📥 Installation
