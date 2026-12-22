@@ -7,6 +7,7 @@
 - Kartu detail bisa diketuk dan membesar jadi grafik 24 jam yang bisa digeser
 - Kota bisa diurutkan dengan menahan lalu menggeser kartunya
 - "Gunakan lokasi saya" tidak lagi memindahkan kota lokasi ke urutan pertama
+- APK rilis dengan kunci tanda tangan tetap, jadi versi berikutnya bisa langsung menimpa
 
 ## v4.3.0
 - Pengaturan > Performa: sakelar untuk menyalakan atau mematikan contour glow

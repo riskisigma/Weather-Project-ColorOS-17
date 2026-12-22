@@ -12,7 +12,7 @@ Butuh Android 8.0 atau lebih baru.
    kalau begitu pakai GitHub Desktop atau perintah git).
 3. Buka tab **Actions**, pilih workflow **Build APK**, klik **Run workflow**.
 4. Tunggu sekitar 5 menit sampai hijau. Buka run-nya, lalu unduh
-   **cuaca-widget-apk** di bagian Artifacts. Ekstrak zip-nya untuk mendapat `app-debug.apk`.
+   **cuaca-widget-apk** di bagian Artifacts. Ekstrak zip-nya untuk mendapat `Weather.<versi>.apk`.
 
 ## Cara 2: Android Studio
 
@@ -42,7 +42,9 @@ muncul, lalu berhenti.
 
 ## Catatan
 
-- APK dari GitHub Actions memakai kunci debug, jadi pembaruan bisa ditolak HP sampai versi lama dihapus.
+- Kunci tanda tangan: isi secret `KEYSTORE_BASE64` dan `KEYSTORE_PASSWORD` di repo
+  (Settings > Secrets and variables > Actions). Dengan kunci tetap, APK baru bisa menimpa yang lama.
+  Tanpa itu, build tetap jalan tapi memakai kunci debug. Jangan pernah menaruh file kunci di repo.
 - Notifikasi diperiksa sekitar tiap 45 menit sampai 1 jam. Di beberapa HP, pengelola baterai bisa
   menundanya; izinkan aplikasi berjalan di latar belakang kalau notifikasi sering terlambat.
 - Gambar kartu Tentang di Pengaturan: `app/src/main/assets/art/about.webp` (rasio 4:3),

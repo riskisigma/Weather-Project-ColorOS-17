@@ -29,13 +29,13 @@ Requires Android 8.0 or later.
 
 Download it from **Release Github** .apk , and then install it from File manager
 
-⚠️ If the update is rejected, uninstall the old version first. This also deletes your saved cities and settings.
+⚠️ Updating from 4.3.0 or older? Uninstall the old version first. This also deletes your saved cities and settings. Versions after 4.4.0 can be installed over the previous one.
 
 The full guide, including Android Studio and widget setup, is in [README-ANDROID.md](README-ANDROID.md) (Indonesian). See [CHANGELOG.md](CHANGELOG.md) for the version history (Indonesian).
 
 ## 🛡️ About the security warning
 
-Android may show a warning when you install this app. That happens because the APK comes from GitHub instead of the Play Store, and it is signed with a debug key, so Google doesn't recognize the developer. The warning alone doesn't mean a virus was found.
+Android may show a warning when you install this app. That happens because the APK comes from GitHub instead of the Play Store, so Google doesn't recognize the developer. The warning alone doesn't mean a virus was found.
 
 **What the app can access**
 - 🌐 **Internet:** to load weather data
