@@ -4,7 +4,7 @@ An Android weather app with realistic skies, animations that follow your finger,
 
 ![Screenshots of the Cuaca app](docs/pratinjau.jpg)
 
-*Weather data in the screenshots is sample data. The app is shown in Indonesian.*
+*Weather data in the screenshots is sample data. The app is shown in Indonesian. You can Change it later*
 
 ## ✨ Features
 
