@@ -1,4 +1,4 @@
-# 🌦️ Cuaca
+# 🌦️ Weather
 
 An Android weather app with realistic skies, animations that follow your finger, and home screen widgets. The look is inspired by ColorOS 17.
 
