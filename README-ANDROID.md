@@ -1,4 +1,4 @@
-# Cuaca Widget untuk Android (v3.1.0)
+# Cuaca Widget untuk Android (v3.2.0)
 
 Isi proyek ini: aplikasi cuaca dengan tampilan yang sama seperti versi Windows
 (awan berlapis, hujan, depth, animasi fluid), ditambah widget layar utama.
@@ -44,3 +44,6 @@ atau bahasa diubah. Ketuk widget untuk membuka aplikasi.
 - Ini APK debug yang ditandatangani kunci debug: aman dipasang sendiri,
   tapi tidak untuk diunggah ke Play Store.
 - Data cuaca dari Open-Meteo (gratis, tanpa API key).
+- Font: OPPO Sans 3.0 © OPPO, dibundel tanpa modifikasi. Lisensinya ada di
+  `app/src/main/assets/fonts/OPPO-Sans-LICENSE.txt` dan harus tetap ikut kalau app dibagikan.
+- Tekstur bulan berasal dari peta permukaan bulan NASA (lewat repo three.js).

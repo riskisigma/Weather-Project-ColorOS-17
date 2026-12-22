@@ -1,6 +1,8 @@
 package id.cuaca.widget
 
+import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
 import android.graphics.Color
@@ -40,50 +42,60 @@ object WidgetArt {
         c.drawCircle(cx, cy, r, p)
     }
 
-    private fun cloud(c: Canvas, cx: Float, cy: Float, sz: Float, top: Int, bot: Int, alpha: Float, blur: Float) {
-        val path = Path()
-        path.addCircle(cx - sz * 0.32f, cy + sz * 0.06f, sz * 0.2f, Path.Direction.CW)
-        path.addCircle(cx - sz * 0.04f, cy - sz * 0.08f, sz * 0.28f, Path.Direction.CW)
-        path.addCircle(cx + sz * 0.3f, cy + sz * 0.04f, sz * 0.22f, Path.Direction.CW)
-        path.addRoundRect(RectF(cx - sz * 0.5f, cy + sz * 0.02f, cx + sz * 0.5f, cy + sz * 0.26f), sz * 0.13f, sz * 0.13f, Path.Direction.CW)
-        val q = paint()
-        q.shader = LinearGradient(0f, cy - sz * 0.36f, 0f, cy + sz * 0.26f, top, bot, Shader.TileMode.CLAMP)
-        q.alpha = (alpha * 255).toInt()
-        if (blur > 0f) q.maskFilter = BlurMaskFilter(blur, BlurMaskFilter.Blur.NORMAL)
-        c.drawPath(path, q)
+    private val cache = HashMap<String, Bitmap?>()
+
+    /** Gambar awan, matahari, dan bulan yang sama dengan yang dipakai aplikasi (assets/art). */
+    @Synchronized
+    private fun sprite(ctx: Context, name: String): Bitmap? = cache.getOrPut(name) {
+        try {
+            ctx.assets.open("art/$name.webp").use { BitmapFactory.decodeStream(it) }
+        } catch (e: Exception) { null }
     }
 
-    private fun sun(c: Canvas, cx: Float, cy: Float, r: Float) {
-        glow(c, cx, cy, r * 3.4f, Color.parseColor("#FFE9A8"), 0.55f)
-        glow(c, cx, cy, r * 1.9f, Color.parseColor("#FFD24A"), 0.6f)
-        val p = paint()
-        p.shader = RadialGradient(cx - r * 0.3f, cy - r * 0.3f, r * 1.2f, Color.parseColor("#FFFBE3"), Color.parseColor("#FF9A1F"), Shader.TileMode.CLAMP)
-        c.drawCircle(cx, cy, r, p)
-        val ray = paint()
-        ray.color = Color.parseColor("#FFD24A")
-        ray.alpha = 150
-        ray.strokeWidth = r * 0.14f
-        ray.strokeCap = Paint.Cap.ROUND
-        for (i in 0 until 12) {
-            val a = Math.toRadians(i * 30.0)
-            val x1 = cx + Math.cos(a).toFloat() * r * 1.35f
-            val y1 = cy + Math.sin(a).toFloat() * r * 1.35f
-            val x2 = cx + Math.cos(a).toFloat() * r * 1.75f
-            val y2 = cy + Math.sin(a).toFloat() * r * 1.75f
-            c.drawLine(x1, y1, x2, y2, ray)
+    private fun image(c: Canvas, b: Bitmap?, cx: Float, cy: Float, width: Float, alpha: Float) {
+        if (b == null) return
+        val hh = width * b.height / b.width / 2f
+        val p = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+        p.alpha = (alpha * 255).toInt()
+        c.drawBitmap(b, null, RectF(cx - width / 2f, cy - hh, cx + width / 2f, cy + hh), p)
+    }
+
+    private fun cloud(ctx: Context, c: Canvas, name: String, cx: Float, cy: Float, sz: Float, alpha: Float) =
+        image(c, sprite(ctx, name), cx, cy, sz * 1.35f, alpha)
+
+    private fun sun(ctx: Context, c: Canvas, cx: Float, cy: Float, r: Float) =
+        image(c, sprite(ctx, "w_sun"), cx, cy, r * 6.6f, 1f)
+
+    /** Bulan dari foto permukaan asli, disinari sesuai fase hari ini. */
+    private fun moon(ctx: Context, c: Canvas, cx: Float, cy: Float, r: Float) {
+        val src = sprite(ctx, "moon") ?: return
+        val jd = System.currentTimeMillis() / 86400000.0 + 2440587.5
+        val ph = (((jd - 2451550.1) / 29.530588853) % 1.0 + 1.0) % 1.0
+        val a = ph * 2 * Math.PI
+        val sa = Math.sin(a).toFloat()
+        val ca = Math.cos(a).toFloat()
+        val lit = ((1 - Math.cos(a)) / 2).toFloat()
+        glow(c, cx, cy, r * 2.8f, Color.parseColor("#AFC2FF"), 0.08f + 0.26f * lit)
+        val n = 160
+        val rad = n / 2f - 1f
+        val tex = IntArray(src.width * src.height)
+        src.getPixels(tex, 0, src.width, 0, 0, src.width, src.height)
+        val out = IntArray(n * n)
+        for (y in 0 until n) for (x in 0 until n) {
+            val u = (x - n / 2f + 0.5f) / rad
+            val v = (y - n / 2f + 0.5f) / rad
+            val d = Math.sqrt((u * u + v * v).toDouble()).toFloat()
+            val edge = ((1f - d) * rad + 0.5f).coerceIn(0f, 1f)
+            if (edge <= 0f) continue
+            val z = Math.sqrt(Math.max(0f, 1f - d * d).toDouble()).toFloat()
+            val tx = ((u * 0.496f + 0.5f) * src.width).toInt().coerceIn(0, src.width - 1)
+            val ty = ((v * 0.496f + 0.5f) * src.height).toInt().coerceIn(0, src.height - 1)
+            val t = (tex[ty * src.width + tx] and 0xFF) / 255f
+            val l = ((u * sa - z * ca + (t - 0.55f) * 0.1f) * 3f).coerceIn(0f, 1f)
+            val g = (t * (l + 0.07f) * 262f).toInt().coerceIn(0, 255)
+            out[y * n + x] = Color.argb((edge * (60 + 195 * l)).toInt(), g, (g * 0.985f).toInt(), (g * 0.94f).toInt())
         }
-    }
-
-    private fun moon(c: Canvas, cx: Float, cy: Float, r: Float) {
-        glow(c, cx, cy, r * 3.2f, Color.parseColor("#AFC2FF"), 0.35f)
-        val a = Path()
-        a.addCircle(cx, cy, r, Path.Direction.CW)
-        val b = Path()
-        b.addCircle(cx + r * 0.55f, cy - r * 0.25f, r * 0.9f, Path.Direction.CW)
-        a.op(b, Path.Op.DIFFERENCE)
-        val p = paint()
-        p.shader = LinearGradient(cx - r, cy - r, cx + r, cy + r, Color.parseColor("#FFFEF5"), Color.parseColor("#B9C6E6"), Shader.TileMode.CLAMP)
-        c.drawPath(a, p)
+        image(c, Bitmap.createBitmap(out, n, n, Bitmap.Config.ARGB_8888), cx, cy, r * 2f, 1f)
     }
 
     private fun stars(c: Canvas, w: Int, h: Int, n: Int, seed: Long) {
@@ -126,19 +138,43 @@ object WidgetArt {
         }
     }
 
-    private fun bolt(c: Canvas, cx: Float, cy: Float, s: Float) {
-        glow(c, cx, cy, s * 1.6f, Color.parseColor("#FFD24A"), 0.45f)
-        val path = Path()
-        path.moveTo(cx + s * 0.12f, cy - s * 0.5f)
-        path.lineTo(cx - s * 0.34f, cy + s * 0.08f)
-        path.lineTo(cx - s * 0.02f, cy + s * 0.08f)
-        path.lineTo(cx - s * 0.14f, cy + s * 0.52f)
-        path.lineTo(cx + s * 0.36f, cy - s * 0.1f)
-        path.lineTo(cx + s * 0.04f, cy - s * 0.1f)
-        path.close()
+    /** Sambaran bercabang; [s] = panjang dari titik awal ke bawah. */
+    private fun bolt(c: Canvas, cx: Float, y0: Float, s: Float) {
+        glow(c, cx, y0 + s * 0.3f, s * 0.9f, Color.parseColor("#9FB4FF"), 0.5f)
+        val r = Random(5)
+        val main = Path()
+        main.moveTo(cx, y0)
+        var x = cx
+        val n = 9
+        for (i in 1..n) {
+            val y = y0 + s * i / n
+            x += (r.nextFloat() - 0.52f) * s * 0.2f
+            main.lineTo(x, y)
+            if (i == 4 || i == 6) {
+                var bx = x
+                var by = y
+                val dir = if (i == 4) 1f else -1f
+                for (k in 0 until 3) {
+                    bx += dir * s * (0.05f + r.nextFloat() * 0.08f)
+                    by += s * (0.04f + r.nextFloat() * 0.06f)
+                    main.lineTo(bx, by)
+                }
+                main.moveTo(x, y)
+            }
+        }
         val p = paint()
-        p.shader = LinearGradient(0f, cy - s * 0.5f, 0f, cy + s * 0.5f, Color.parseColor("#FFF6A8"), Color.parseColor("#FF9D00"), Shader.TileMode.CLAMP)
-        c.drawPath(path, p)
+        p.style = Paint.Style.STROKE
+        p.strokeJoin = Paint.Join.ROUND
+        p.strokeCap = Paint.Cap.ROUND
+        p.color = Color.parseColor("#8FA6FF")
+        p.alpha = 110
+        p.strokeWidth = s * 0.055f
+        p.maskFilter = BlurMaskFilter(s * 0.04f, BlurMaskFilter.Blur.NORMAL)
+        c.drawPath(main, p)
+        p.maskFilter = null
+        p.color = Color.WHITE
+        p.strokeWidth = s * 0.018f
+        c.drawPath(main, p)
     }
 
     private fun fogBands(c: Canvas, w: Int, h: Int) {
@@ -153,7 +189,7 @@ object WidgetArt {
     }
 
     /** [w] x [h] px, [radius] = sudut membulat dalam px. */
-    fun render(w: Int, h: Int, kind: String, day: Boolean, radius: Float, small: Boolean): Bitmap {
+    fun render(ctx: Context, w: Int, h: Int, kind: String, day: Boolean, radius: Float, small: Boolean): Bitmap {
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
         val W = w.toFloat()
@@ -163,11 +199,6 @@ object WidgetArt {
         bgp.shader = LinearGradient(0f, 0f, 0f, H, g[0], g[1], Shader.TileMode.CLAMP)
         c.drawRect(0f, 0f, W, H, bgp)
 
-        val white = Color.WHITE
-        val soft = Color.parseColor("#E3EBF5")
-        val grey = Color.parseColor("#B5C1D2")
-        val dark = Color.parseColor("#7C8AA2")
-        val storm = Color.parseColor("#5C6880")
         val unit = if (small) W * 0.62f else H
         // posisi hiasan: widget lebar -> kanan; widget kotak -> pojok kanan atas
         val ax = if (small) W * 0.8f else W * 0.78f
@@ -176,50 +207,47 @@ object WidgetArt {
 
         when (kind) {
             "sun" -> {
-                sun(c, ax, ay, unit * 0.15f)
-                cloud(c, W * 0.84f, H * 0.92f, big * 0.9f, white, soft, 0.28f, unit * 0.04f)
+                sun(ctx, c, ax, ay, unit * 0.15f)
+                cloud(ctx, c, "w_cloud2", W * 0.84f, H * 0.86f, big * 0.55f, 0.6f)
             }
             "part" -> {
-                sun(c, ax - unit * 0.1f, ay - unit * 0.04f, unit * 0.13f)
-                cloud(c, ax + unit * 0.04f, ay + unit * 0.14f, big, white, soft, 0.97f, 0f)
-                cloud(c, W * 0.5f, H * 0.96f, big * 0.8f, white, soft, 0.22f, unit * 0.04f)
+                sun(ctx, c, ax + unit * 0.1f, ay - unit * 0.06f, unit * 0.14f)
+                cloud(ctx, c, "w_cloud", ax, ay + unit * 0.16f, big, 1f)
+                cloud(ctx, c, "w_cloud2", W * 0.5f, H * 0.9f, big * 0.45f, 0.5f)
             }
             "cloud" -> {
-                cloud(c, ax + unit * 0.12f, ay - unit * 0.06f, big * 0.8f, soft, grey, 0.7f, unit * 0.012f)
-                cloud(c, ax - unit * 0.04f, ay + unit * 0.1f, big, white, soft, 0.96f, 0f)
-                cloud(c, W * 0.5f, H * 0.98f, big * 0.8f, white, soft, 0.18f, unit * 0.04f)
+                cloud(ctx, c, "w_cloudg", ax + unit * 0.16f, ay - unit * 0.04f, big * 0.9f, 0.9f)
+                cloud(ctx, c, "w_cloud", ax - unit * 0.04f, ay + unit * 0.14f, big, 1f)
             }
             "rain" -> {
-                cloud(c, ax + unit * 0.1f, ay - unit * 0.04f, big * 0.75f, grey, dark, 0.65f, unit * 0.012f)
+                cloud(ctx, c, "w_cloudd", ax + unit * 0.14f, ay - unit * 0.04f, big * 0.9f, 0.9f)
                 rain(c, W.toInt(), H.toInt(), W * 0.45f, if (small) 16 else 26, 7)
-                cloud(c, ax - unit * 0.03f, ay + unit * 0.08f, big, grey, dark, 0.97f, 0f)
+                cloud(ctx, c, "w_cloudg", ax - unit * 0.03f, ay + unit * 0.1f, big, 1f)
             }
             "storm" -> {
-                cloud(c, ax + unit * 0.1f, ay - unit * 0.04f, big * 0.75f, dark, storm, 0.7f, unit * 0.012f)
+                cloud(ctx, c, "w_cloudd", ax + unit * 0.14f, ay - unit * 0.04f, big * 0.95f, 1f)
                 rain(c, W.toInt(), H.toInt(), W * 0.45f, if (small) 10 else 16, 11)
-                cloud(c, ax - unit * 0.03f, ay + unit * 0.08f, big, dark, storm, 0.98f, 0f)
-                bolt(c, ax - unit * 0.02f, ay + unit * 0.42f, unit * 0.34f)
+                bolt(c, ax - unit * 0.02f, ay + unit * 0.14f, unit * 0.5f)
+                cloud(ctx, c, "w_cloudd", ax - unit * 0.03f, ay + unit * 0.08f, big, 1f)
             }
             "snow" -> {
-                cloud(c, ax - unit * 0.02f, ay + unit * 0.04f, big, white, soft, 0.95f, 0f)
+                cloud(ctx, c, "w_cloudg", ax - unit * 0.02f, ay + unit * 0.06f, big, 1f)
                 flakes(c, W.toInt(), H.toInt(), W * 0.42f, if (small) 18 else 30, 5)
             }
             "fog" -> {
-                cloud(c, ax, ay, big * 0.9f, white, soft, 0.55f, unit * 0.01f)
+                cloud(ctx, c, "w_cloudg", ax, ay + unit * 0.06f, big * 0.95f, 0.75f)
                 fogBands(c, w, h)
             }
             "moon" -> {
                 stars(c, w, h, if (small) 18 else 30, 3)
-                moon(c, ax, ay, unit * 0.14f)
+                moon(ctx, c, ax, ay, unit * 0.17f)
             }
             "partn" -> {
                 stars(c, w, h, if (small) 12 else 20, 4)
-                moon(c, ax - unit * 0.1f, ay - unit * 0.04f, unit * 0.12f)
-                cloud(c, ax + unit * 0.04f, ay + unit * 0.14f, big, Color.parseColor("#C9D3EA"), Color.parseColor("#7C89A8"), 0.95f, 0f)
+                moon(ctx, c, ax + unit * 0.06f, ay - unit * 0.04f, unit * 0.15f)
+                cloud(ctx, c, "w_cloudg", ax, ay + unit * 0.18f, big, 1f)
             }
-            else -> {
-                sun(c, ax, ay, unit * 0.15f)
-            }
+            else -> sun(ctx, c, ax, ay, unit * 0.15f)
         }
 
         // kilau halus di sisi atas + pinggir tipis

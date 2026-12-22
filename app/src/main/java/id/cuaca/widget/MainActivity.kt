@@ -44,6 +44,17 @@ class MainActivity : Activity() {
         ic.isAppearanceLightStatusBars = false
         ic.isAppearanceLightNavigationBars = false
 
+        // minta refresh rate tertinggi pada resolusi yang sama supaya animasi pegas tampil di 90/120 Hz
+        val disp = windowManager.defaultDisplay
+        val best = disp.supportedModes
+            .filter { it.physicalWidth == disp.mode.physicalWidth && it.physicalHeight == disp.mode.physicalHeight }
+            .maxByOrNull { it.refreshRate }
+        if (best != null) {
+            val lp = window.attributes
+            lp.preferredDisplayModeId = best.modeId
+            window.attributes = lp
+        }
+
         web = WebView(this)
         web.setBackgroundColor(0xFF0E141C.toInt())
         web.overScrollMode = WebView.OVER_SCROLL_NEVER

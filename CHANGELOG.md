@@ -1,5 +1,28 @@
 # Changelog (Android)
 
+## v3.2.0
+Langit
+- Awan diganti total: hasil render volumetrik 3D dengan cahaya dan bayangan nyata, bukan gumpalan gradient
+- Bulan memakai peta foto permukaan bulan NASA, dengan fase sesuai tanggal; matahari berupa silau alami dengan pendar
+- Langit jingga di sekitar matahari terbit dan terbenam
+- Petir baru, sekitar 1,25 detik: merambat turun, sambaran utama bercabang, dua sambaran ulang, lalu memudar sambil menerangi awan
+- Ikon cuaca, kartu kota, dan widget memakai gambar awan/matahari/bulan yang sama
+
+Animasi
+- Semua gerakan memakai fisika pegas dan bisa dipotong di tengah jalan
+- Geser kota: kota sebelah langsung ikut terlihat saat jari menggeser, kecepatan jari diteruskan
+- Tarik ke bawah untuk menyegarkan; angka suhu mengecil dan memudar saat scroll
+- App meminta refresh rate tertinggi layar
+
+Tampilan
+- Font OPPO Sans dibundel di app
+- Pengaturan dirombak mengikuti ColorOS 17: tombol kembali bulat, kartu tanpa ikon, menu popup, sub-halaman kartu
+- Blur di header diganti gradient gelap yang muncul saat scroll
+
+Performa
+- Tiga kanvas 2D yang digambar CPU diganti satu kanvas WebGL; hujan dan salju dihitung di GPU
+- Semua blur dihapus (header, bar bawah, opsi blur panel)
+
 ## v3.1.0 (stable)
 Animasi
 - Geser antar kota sekarang mengikuti jari: tahan dan geser, berhenti di tengah pun kontennya ikut; dilepas → lanjut ke kota berikutnya atau balik lagi. Lebih lurus (tanpa miring) dan fluid

@@ -184,13 +184,13 @@ open class WeatherWidget : AppWidgetProvider() {
             if (w != null) {
                 val k = kind(w.code, w.day)
                 val labels = LABELS[lg] ?: LABELS["en"]!!
-                v.setImageViewBitmap(R.id.bg, WidgetArt.render(wpx, hpx, k, w.day, radius, small))
+                v.setImageViewBitmap(R.id.bg, WidgetArt.render(ctx, wpx, hpx, k, w.day, radius, small))
                 v.setTextViewText(R.id.temp, "${w.temp}°")
                 v.setTextViewText(R.id.cond, labels[labelIdx(w.code)])
                 v.setTextViewText(R.id.city, w.city)
                 v.setTextViewText(R.id.hl, "${w.hi}° / ${w.lo}°")
             } else {
-                v.setImageViewBitmap(R.id.bg, WidgetArt.render(wpx, hpx, "part", true, radius, small))
+                v.setImageViewBitmap(R.id.bg, WidgetArt.render(ctx, wpx, hpx, "part", true, radius, small))
                 v.setTextViewText(R.id.temp, "--°")
                 v.setTextViewText(R.id.cond, OPEN[lg] ?: "Open the app")
                 v.setTextViewText(R.id.city, "")
