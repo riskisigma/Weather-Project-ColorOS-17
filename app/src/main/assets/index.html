@@ -18,10 +18,10 @@ svg.i{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linec
 .mi{width:16px;height:16px;flex:none}
 /* ===== halaman kota ===== */
 #pager{position:absolute;inset:0;z-index:2;touch-action:pan-y}
-.pg{position:absolute;inset:0;contain:layout style}
+.pg{position:absolute;inset:0;contain:layout style;will-change:transform}
 .hd,.tw,.cond,.cards>*{will-change:transform}
 .pg.off{visibility:hidden}
-.scr{position:absolute;inset:calc(var(--sat,0px) + 80px) 0 0;overflow-y:auto;overscroll-behavior:none;scrollbar-width:none;padding:8px 16px calc(var(--sab,0px) + 100px)}
+.scr{position:absolute;inset:calc(var(--sat,0px) + 80px) -50vw 0;overflow-y:auto;overscroll-behavior:none;scrollbar-width:none;padding:8px calc(50vw + 16px) calc(var(--sab,0px) + 100px)}
 .scr::-webkit-scrollbar,.hs::-webkit-scrollbar,.sc::-webkit-scrollbar{display:none}
 .hd{position:absolute;left:20px;right:84px;top:calc(var(--sat,0px) + 14px);min-height:48px;display:flex;flex-direction:column;justify-content:center;text-shadow:0 1px 10px rgba(0,0,0,.28)}
 .cn{font-size:23px;font-weight:500;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -40,11 +40,11 @@ svg.i{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linec
 .deg{position:absolute;left:100%;top:.02em;margin-left:3px;font-size:clamp(46px,14vw,62px);font-weight:500;line-height:1}
 .cond{display:flex;align-items:baseline;gap:9px;margin-top:12px;font-size:17.5px;font-weight:500;text-shadow:0 1px 3px rgba(15,25,45,.4),0 2px 14px rgba(15,25,45,.3)}
 /* ===== kartu ===== */
-.g{position:relative;overflow:hidden;background:linear-gradient(rgba(255,255,255,var(--g)),rgba(255,255,255,var(--g))),rgba(22,34,56,.34);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:13px 15px 14px;margin-top:10px}
+.g{position:relative;overflow:hidden;background:linear-gradient(rgba(255,255,255,var(--g)),rgba(255,255,255,var(--g))),rgba(22,34,56,.34);border-radius:24px;padding:14px 16px 15px;margin-top:10px}
 .cl{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;font-weight:500;opacity:.82;margin-bottom:10px}
 .cl .lb{display:flex;align-items:center;gap:7px;min-width:0}
 .hs{display:flex;overflow-x:auto;gap:2px;scrollbar-width:none;margin:0 -8px;padding:0 6px;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
-.h{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 5px 9px;border-radius:18px;min-width:56px}
+.h{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 5px 9px;border-radius:18px;min-width:56px}
 .h small{opacity:.82;font-size:12.5px}.h b{font-weight:500;font-size:17px}
 .h.now{background:rgba(255,255,255,.14)}
 .h .ci{width:36px;height:36px}
@@ -62,7 +62,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linec
 .dc .ci{width:38px;height:38px}
 .lc{display:block}.lc path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .lc text{fill:#fff;font-size:13.5px;font-weight:500;text-anchor:middle}.lc .lo{fill:rgba(255,255,255,.72)}
-.seg{display:flex;background:rgba(0,0,0,.2);border-radius:15px;padding:3px}
+.seg{position:relative;display:flex;background:rgba(0,0,0,.2);border-radius:15px;padding:3px}
 .seg button{padding:4px 12px;border-radius:12px;font-size:12px;font-weight:500;white-space:nowrap;transition:background .3s,color .3s,transform var(--spbd) var(--spb)}
 .seg button:active{transform:scale(.92)}.seg .on{background:rgba(255,255,255,.92);color:#1b2432}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
@@ -80,7 +80,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linec
 .g.sm{display:flex;align-items:center;gap:10px;padding:12px 15px;font-size:14.5px;font-weight:500}
 .g.sm svg{width:22px;height:22px;flex:none}
 .tps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tp{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:16px;background:rgba(255,255,255,.08)}
+.tp{position:relative;display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:16px;background:rgba(255,255,255,.08)}
 .tp svg{width:24px;height:24px;flex:none}.tp b{display:block;font-size:13.5px;font-weight:500;line-height:1.2}.tp small{display:block;font-size:11.5px;opacity:.78;margin-top:1px}
 .tp.one{grid-column:1/-1}
 .ar2{display:flex;align-items:baseline;gap:10px}.ar2 b{font-size:34px;font-weight:500}.ar2 .lv{font-size:14px;font-weight:500}
@@ -96,10 +96,16 @@ svg.i{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linec
 .mn b{display:block;font-size:20px;font-weight:500}.mn small{display:block;font-size:12.5px;opacity:.82;margin-top:3px}
 .ob{padding:22px 20px;text-align:center;margin-top:0}
 .ob b{font-size:22px;font-weight:500}.ob p{margin-top:8px;font-size:14.5px;opacity:.85;line-height:1.45}
-.pbtn{display:block;width:100%;margin-top:14px;padding:13px;border-radius:24px;background:rgba(255,255,255,.2);font-size:15px;font-weight:500;transition:transform var(--spbd) var(--spb)}
+.pbtn{position:relative;display:block;width:100%;margin-top:14px;padding:13px;border-radius:24px;background:rgba(255,255,255,.2);font-size:15px;font-weight:500;transition:transform var(--spbd) var(--spb)}
 .pbtn:active{transform:scale(.96)}.pbtn.ghost{background:rgba(255,255,255,.1)}
 .spin{width:30px;height:30px;margin:16px auto 0;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* contour glow untuk semua kartu; hanya garis tepi diam, jadi tidak menambah kerja saat digeser */
+.g,.card,.srch,#res,.ccard,#menu,.pbtn,.seg,.tp,.h.now,.about{box-shadow:inset 0 1px 6px rgba(255,255,255,.10),inset 0 -2px 8px rgba(255,255,255,.06)}
+.g::before,.card::before,.srch::before,#res::before,.ccard::before,#menu::before,.pbtn::before,.seg::before,.tp::before,.h.now::before,.about::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.1px;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,var(--r1,.66)),rgba(255,255,255,.20) 26%,rgba(255,255,255,.08) 52%,rgba(255,255,255,.16) 76%,rgba(255,255,255,var(--r2,.46)));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.tp,.h.now,.seg{--r1:.42;--r2:.28}#res:empty{display:none}
+.pbtn::after,.ccard::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(circle 110px at var(--lx,50%) var(--ly,50%),rgba(255,255,255,.34),rgba(255,255,255,.10) 55%,transparent)}
+.pbtn:active::after,.ccard:active::after{opacity:1;transition:opacity .08s}
 /* ===== bar bawah ===== */
 #bar{position:absolute;left:0;right:0;bottom:calc(var(--sab,0px) + 16px);z-index:4;display:flex;justify-content:center;align-items:center;pointer-events:none}
 #bp,#add{pointer-events:auto;height:50px;border-radius:25px}
@@ -130,7 +136,7 @@ body.pre #app{visibility:hidden}body.out #app{animation:popout .3s cubic-bezier(
 .cls:active{transform:scale(.88)}
 .sc{overflow-y:auto;overscroll-behavior:none;padding:6px 16px calc(var(--sab,0px) + 30px);scrollbar-width:none;flex:1}
 .lbl{font-size:13px;color:rgba(255,255,255,.55);margin:20px 16px 8px}
-.card{background:#1b1b1d;border-radius:26px;overflow:hidden}
+.card{position:relative;background:#1b1b1d;border-radius:26px;overflow:hidden}
 .card+.card{margin-top:12px}
 .rw{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:9px 16px;font-size:16px;text-align:left;transition:background .25s}
 .rw::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:1px;background:rgba(255,255,255,.08)}
@@ -148,22 +154,26 @@ body.pre #app{visibility:hidden}body.out #app{animation:popout .3s cubic-bezier(
 input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin-top:6px;background:none}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--f,50%),#48484b var(--f,50%))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:11px;background:#fff}
-.ava{width:52px;height:52px;border-radius:26px;flex:none;object-fit:cover}
+.about{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:#141a33 url(art/about.webp) center/cover;text-align:center;--r1:.8;--r2:.55}
+.about b{font-size:58px;font-weight:600;line-height:1;letter-spacing:-.03em;text-shadow:0 2px 22px rgba(10,10,40,.45)}
+.about span{margin-top:10px;font-size:18px;font-weight:500;text-shadow:0 1px 10px rgba(10,10,40,.6)}
+.about .by{position:absolute;bottom:20px;display:flex;align-items:center;gap:9px;height:44px;padding:0 18px 0 7px;border-radius:22px;background:rgba(24,22,46,.62);font-size:15px;font-weight:500;box-shadow:inset 0 1px 5px rgba(255,255,255,.24),inset 0 -2px 6px rgba(255,255,255,.14)}
+.about .by img{width:30px;height:30px;border-radius:15px;object-fit:cover}
 .foot{padding:20px 16px 4px;font-size:12px;line-height:1.55;color:rgba(255,255,255,.5);text-align:center}
 .op .sh,.op .sc>*{animation:setin var(--spd) var(--sp) calc(var(--i,0)*.022s) both}
 @keyframes setin{from{transform:translateX(56px)}to{transform:none}}
 /* menu popup */
 #mask{position:absolute;inset:0;z-index:8;visibility:hidden}
 #mask.on{visibility:visible}
-#menu{position:absolute;min-width:190px;max-width:78%;max-height:70%;overflow-y:auto;scrollbar-width:none;padding:8px;border-radius:28px;background:#2a2a2d;border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 44px rgba(0,0,0,.55);will-change:transform,opacity}
+#menu{box-shadow:0 14px 44px rgba(0,0,0,.55),inset 0 1px 6px rgba(255,255,255,.12),inset 0 -2px 8px rgba(255,255,255,.07)!important;position:absolute;min-width:190px;max-width:78%;max-height:70%;overflow-y:auto;scrollbar-width:none;padding:8px;border-radius:28px;background:#2a2a2d;box-shadow:0 14px 44px rgba(0,0,0,.55);will-change:transform,opacity}
 #menu button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:48px;padding:0 16px;border-radius:24px;font-size:16px;text-align:left;transition:background .2s,transform var(--spbd) var(--spb)}
 #menu button:active,#menu button.hv{background:rgba(255,255,255,.11);transform:scale(1.02)}
 #menu .on{color:var(--acc)}#menu svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* ===== kelola kota ===== */
-.srch{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;background:#1b1b1d;border-radius:24px}
+.srch{position:relative;display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;background:#1b1b1d;border-radius:24px}
 .srch svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;opacity:.6;stroke-linecap:round}
 #q{flex:1;min-width:0;font-size:16px}#q::placeholder{color:rgba(255,255,255,.5)}
-#res{margin-top:8px;background:#1b1b1d;border-radius:24px;overflow:hidden}
+#res{position:relative;margin-top:8px;background:#1b1b1d;border-radius:24px;overflow:hidden}
 .res{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;font-size:15.5px}
 .res:active{background:#2a2a2d}.res small{opacity:.6}
 #loc{background:#1b1b1d;margin:12px 0 0}
@@ -205,7 +215,7 @@ if(!window.api){document.documentElement.classList.add('web');
  const K='cuaca.s',nl=(navigator.language||'id').slice(0,2),D={cities:[],unit:'C',wind:'kmh',perf:'auto',view:'line',lang:['id','en','ms','es','zh','ja'].includes(nl)?nl:'en',h24:true,glass:.14,fx:1};
  const ld=()=>{try{return{...D,...JSON.parse(localStorage.getItem(K))}}catch{return{...D}}};
  const sv=s=>{try{Android.saveSettings(JSON.stringify(s))}catch{}};
- window.api={get:async()=>{const s=ld();sv(s);return s},set:async p=>{const s={...ld(),...p};try{localStorage.setItem(K,JSON.stringify(s))}catch{}sv(s);return s},version:async()=>'3.2.1'};}
+ window.api={get:async()=>{const s=ld();sv(s);return s},set:async p=>{const s={...ld(),...p};try{localStorage.setItem(K,JSON.stringify(s))}catch{}sv(s);return s},version:async()=>'4.0.0'};}
 main();
 function main(){
 let S,DATA={},ERR={},idx=0,PV='',HID=false,PAUSE=false,curTemp=null,gt=0,VER='',curLang='',locBusy=false;
@@ -463,7 +473,7 @@ function tint(t){const D=t.day,m=Math.min(1,Math.max(0,(t.cover-.45)/.5));let S=
  S=mix(S,mix([.09,.115,.175],[.27,.32,.41],D),t.storm);A=mix(A,mix([.03,.04,.075],[.105,.14,.205],D),t.storm);
  S=mix(S,mix([.26,.30,.38],[.74,.78,.84],D),t.snow*.7);return[S,A]}
 /* ---- petir: 1,25 detik. leader merambat turun, sambaran utama, dua sambaran ulang, lalu cahaya sisa memudar ---- */
-const BD=1.25,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let bt=9,bx=.3,near=true,next=1.6,bc=null;
+let busy=0;const BD=1.25,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let bt=9,bx=.3,near=true,next=1.6,bc=null;
 function drawBolt(){if(!bc){bc=document.createElement('canvas');bc.width=384;bc.height=768}const x=bc.getContext('2d',{willReadFrequently:true}),R=Math.random;x.setTransform(1.5,0,0,1.5,0,0);x.globalCompositeOperation='source-over';x.fillStyle='#000';x.fillRect(0,0,256,512);x.globalCompositeOperation='lighter';x.lineCap=x.lineJoin='round';
  const paths=[],path=(a,b,d,rough)=>{let p=[a,b];for(let i=0;i<d;i++){const o=[p[0]];for(let j=1;j<p.length;j++){const u=p[j-1],v=p[j],l=Math.hypot(v[0]-u[0],v[1]-u[1]),m=.36+R()*.28,n=(R()-.5)*l*rough*(i<1?.5:i<2?.75:1);o.push([u[0]+(v[0]-u[0])*m-(v[1]-u[1])/l*n,u[1]+(v[1]-u[1])*m+(v[0]-u[0])/l*n],v)}p=o}return p};
  const main=path([128+(R()-.5)*30,0],[128+(R()-.5)*70,505],6,.56);paths.push([main,1]);
@@ -473,9 +483,9 @@ function drawBolt(){if(!bc){bc=document.createElement('canvas');bc.width=384;bc.
  gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,tx.tL);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bc);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)}
 const dec=(t,t0,a,k)=>t<t0?0:a*Math.exp(-(t-t0)*k)*Math.min(1,(t-t0)*60+.35);
 function strike(force){near=force||Math.random()<.68;if(calm)near=false;bx=.16+Math.random()*.68;bt=0;if(near&&ok)drawBolt()}
-function frame(now){requestAnimationFrame(frame);if(HID||PAUSE||!ok||!S){last=now;ld=0;return}
- const L=LVT[LV];if(now-ld<1000/L.fps-3)return;const di=now-ld;ld=now;
- if(S.perf=='auto'&&LV<2&&di<250&&raw.sheet){sumI+=di;if(++cntI>=90){if(sumI/cntI>1000/L.fps*1.4){AL=LV+1;level(AL)}sumI=cntI=0}}
+function frame(now){requestAnimationFrame(frame);if(HID||PAUSE||!ok||!S||busy===2){last=now;ld=0;return}
+ const L=LVT[LV];if(now-ld<1000/(busy?30:L.fps)-3)return;const di=now-ld;ld=now;
+ if(!busy&&S.perf=='auto'&&LV<2&&di<250&&raw.sheet){sumI+=di;if(++cntI>=90){if(sumI/cntI>1000/L.fps*1.4){AL=LV+1;level(AL)}sumI=cntI=0}}
  const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;if(T>3000)T-=2600;draw(dt)}
 function draw(dt){const L=LVT[LV],k=first?1:1-Math.exp(-dt*2.4);first=false;for(const q in s)s[q]+=(tg[q]-s[q])*k;const t=colors(tg);sky=sky?[mix(sky[0],t[0],k),mix(sky[1],t[1],k)]:t;
  scS+=(sc-scS)*Math.min(1,dt*14);const F=S.fx;
@@ -499,7 +509,7 @@ function moon(c,p){const g=raw.moon;if(!g)return ready.then(()=>raw.moon&&moon(c
  for(let j=0,k=0;j<N;j++)for(let i=0;i<N;i++,k+=4){const X=(i-N/2+.5)/R,Y=(j-N/2+.5)/R,r=Math.sqrt(X*X+Y*Y),e=Math.min(1,Math.max(0,(1-r)*R+.5));if(!e)continue;const z=Math.sqrt(Math.max(0,1-r*r)),q=g.d[(Math.min(g.h-1,(Y*.496+.5)*g.h|0)*g.w+Math.min(g.w-1,(X*.496+.5)*g.w|0))*4]/255,L=Math.min(1,Math.max(0,(X*sa-z*ca+(q-.55)*.1)*3)),v=q*(L+.07)*262;o[k]=v;o[k+1]=v*.985;o[k+2]=v*.94;o[k+3]=e*(110+145*L)}
  x.putImageData(im,0,0)}
 addEventListener('resize',size);size();requestAnimationFrame(frame);
-return{ready,moon,colors,strike,level:()=>level(S.perf=='high'?0:S.perf=='lite'?2:AL),scroll:v=>{sc=v},phase:p=>{phase=p},
+return{ready,moon,colors,strike,level:()=>level(S.perf=='high'?0:S.perf=='lite'?2:AL),busy:v=>{busy=v;sumI=cntI=0},scroll:v=>{sc=v},phase:p=>{phase=p},
  scene(code,day,wind,gold){const c=W(code);tg={cover:c.cover,rain:c.rain,snow:c.snow,storm:c.storm,fog:c.fog,day:day?1:0,wind:Math.min(1,wind/40),gold:gold||0};if(c.storm&&s.storm<.5)next=.9;return colors(tg)},
  get lv(){return LV},_t:{bolt(t){bt=t;near=true;bx=.4;drawBolt()},step(){first=true;draw(.0001)}}}})();
 /* ---------- pegas asli: kurva dihitung dari kekakuan & redaman, lalu dijalankan compositor lewat linear() ---------- */
@@ -513,47 +523,55 @@ const pager=$('#pager'),pool=[];let P=null,X=0,VX=0,raf=0,W0=innerWidth;
 function mk(){const e=document.createElement('div');e.className='pg off';e.innerHTML=`<div class="scr"><div class="hero"><div class="tw"><div class="temp">--</div><span class="deg"></span></div><div class="cond"><span class="ct"></span><span class="hl"></span></div></div><div class="cards"></div></div><div class="hd"><div class="cn"></div><button class="upd"><span></span></button></div>`;
  const q=s=>e.querySelector(s),p={e,scr:q('.scr'),hero:q('.hero'),temp:q('.temp'),deg:q('.deg'),ct:q('.ct'),hl:q('.hl'),cards:q('.cards'),cn:q('.cn'),upd:q('.upd span'),hd:q('.hd'),ci:-1,k:''};
  let tick=0;p.scr.addEventListener('scroll',()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;head(p)})},{passive:true});
- pager.appendChild(e);pool.push(p);return p}
+ e.style.pointerEvents='none';pager.appendChild(e);pool.push(p);return p}
 /* saat scroll: angka mengecil & memudar, langit ikut bergeser */
 function head(p){const y=p.scr.scrollTop,h=innerHeight,k=Math.min(1,y/(h*.27));p.hero.style.transform=y?`translate3d(0,${(y*.32).toFixed(1)}px,0) scale(${(1-k*.16).toFixed(3)})`:'';p.hero.style.opacity=(1-k*k).toFixed(3);if(p===P)SKY.scroll(y)}
 const sideOf=d=>{const L=S.cities.length;return(idx+d+L)%L};
 /* d = -1 kota sebelumnya, 1 berikutnya */
 function neighbor(d){if(S.cities.length<2)return null;const j=sideOf(d);let p=pool.find(q=>q!==P&&q.ci===j);if(!p){p=pool.find(q=>q!==P&&q.ci<0)||(pool.length<3?mk():pool.find(q=>q!==P&&q.ci!==sideOf(-d))||pool.find(q=>q!==P));fill(p,j)}return p}
-let idle=0;const prep=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(!raf&&!openEl&&S.cities.length>1){neighbor(1);setTimeout(()=>{if(!raf)neighbor(-1)},120)}},700)};
+let idle=0;const prep=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(!raf&&!openEl&&S.cities.length>1){neighbor(1);setTimeout(()=>{if(!raf)neighbor(-1)},60)}},220)};
 /* ---------- geser kota ala Pusat Kontrol ColorOS 17 ----------
-   X = posisi halaman aktif yang diikuti jari. Tiap elemen (judul, suhu, kartu) punya pegas sendiri yang mengejar X:
-   yang dekat jari kaku, yang jauh lebih lentur, jadi geser pelan terasa rapat dan geser cepat merenggang lalu memantul. */
-let Q=null,qs=0,drag=false,fy=innerHeight*.5,lt=0;const calmN=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAP=()=>34*Math.sin(Math.PI*Math.min(1,Math.abs(X)/W0));
-function grab(p,x){const H=innerHeight;p.it=[p.hd,p.temp.parentNode,p.ct.parentNode,...p.cards.children].map(el=>{const r=el.getBoundingClientRect();return{el,y:(Math.max(0,r.top)+Math.min(H,r.bottom))/2,in:r.bottom>0&&r.top<H,x,v:0}}).filter(o=>o.in);p.e.classList.remove('off');paint(p)}
-function paint(p){for(const o of p.it){const q=Math.min(.07,Math.abs(o.v)/42000);o.el.style.transform=Math.abs(o.x)<.05&&q<.0005?'':`translate3d(${o.x.toFixed(2)}px,0,0) scale(${(1+q).toFixed(4)},${(1-q*.55).toFixed(4)})`}
- p.hd.style.opacity=Math.max(0,1-Math.abs(p.it[0].x)/W0*1.7).toFixed(3)}
-function park(p){if(!p)return;if(p.it)for(const o of p.it)o.el.style.transform='';p.it=null;p.hd.style.opacity='';if(p!==P){p.e.classList.add('off');p.scr.scrollTop=0;head(p)}}
-/* pasangan = halaman di sebelah; dipilih dari arah jari */
-function pair(s){const n=neighbor(s);if(Q&&Q!==n)park(Q);Q=n;qs=s;if(n){n.scr.scrollTop=0;head(n);grab(n,X+s*(W0+GAP()))}}
-function start(){document.body.classList.remove('go');if(!P.it)grab(P,X);if(!raf){lt=performance.now();raf=requestAnimationFrame(tickN)}}
-function chase(p,t,dt){let m=0;const H=innerHeight;for(const o of p.it){const d=Math.min(1,Math.abs(o.y-fy)/(H*.62)),w=calmN?120:74-44*d,z=drag?.92:.74+.1*d;const n=4,h=dt/n;for(let i=0;i<n;i++){o.v+=(w*w*(t-o.x)-2*z*w*o.v)*h;o.x+=o.v*h}m=Math.max(m,Math.abs(t-o.x)+Math.abs(o.v)*.02)}paint(p);return m}
+   Jari menempel: seluruh halaman digeser satu transform saja, 1:1 dengan jari, tanpa pegas dan tanpa hitung tata letak.
+   Jari lepas: halaman memegas, dan tiap elemen menyusul dengan pegasnya sendiri (merenggang lalu memantul). */
+let Q=null,qs=0,drag=false,fy=innerHeight*.5,lt=0,raw=0,off=0;const calmN=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const GAP=()=>26*Math.sin(Math.PI*Math.min(1,Math.abs(X)/W0));
+const base=p=>p===P?X:X+qs*(W0+GAP());
+/* daftar elemen dibuat saat jari lepas, bukan saat mulai menggeser */
+function grab(p,v){const H=innerHeight,x=base(p);p.it=[p.hd,p.temp.parentNode,p.ct.parentNode,...p.cards.children].map(el=>{const r=el.getBoundingClientRect();return{el,y:(Math.max(0,r.top)+Math.min(H,r.bottom))/2,in:r.bottom>0&&r.top<H,x,v}}).filter(o=>o.in)}
+function paint(p){const b=base(p);p.e.style.transform=`translate3d(${b.toFixed(2)}px,0,0)`;p.hd.style.opacity=Math.max(0,1-Math.abs(b)/W0*1.5).toFixed(3);
+ if(p.it)for(const o of p.it){const r=o.x-b,q=drag?0:Math.min(.05,Math.abs(o.v)/52000);o.el.style.transform=Math.abs(r)<.05&&q<.0005?'':`translate3d(${r.toFixed(2)}px,0,0) scale(${(1+q).toFixed(4)},${(1-q*.5).toFixed(4)})`}}
+/* halaman sebelah diparkir persis di luar layar dan tetap digambar, jadi sudah siap saat jari mulai bergerak */
+function park(p){if(!p)return;if(p.it)for(const o of p.it)o.el.style.transform='';p.it=null;p.hd.style.opacity='';if(p===P){p.e.style.transform='';p.e.classList.remove('off');return}
+ if(p.scr.scrollTop){p.scr.scrollTop=0;head(p)}const d=p.ci<0?0:p.ci===sideOf(1)?1:p.ci===sideOf(-1)?-1:0;p.e.classList.toggle('off',!d);p.e.style.transform=`translate3d(${(d||1)*(innerWidth+24)}px,0,0)`}
+function pair(s){const n=neighbor(s);if(Q&&Q!==n)park(Q);Q=n;qs=s;if(n){n.it=null;n.e.classList.remove('off')}}
+function start(){document.body.classList.remove('go');if(!raf){lt=performance.now();raf=requestAnimationFrame(tickN)}}
+function chase(p,dt){if(!p.it)return 0;const t=base(p),H=innerHeight;let m=0;for(const o of p.it){const d=Math.min(1,Math.abs(o.y-fy)/(H*.62)),w=calmN?140:88-46*d,z=.76+.1*d,n=4,h=dt/n;for(let i=0;i<n;i++){o.v+=(w*w*(t-o.x)-2*z*w*o.v)*h;o.x+=o.v*h}m=Math.max(m,Math.abs(t-o.x)+Math.abs(o.v)*.02)}return m}
+/* ditangkap lagi di tengah gerakan: sisa renggangan dirapatkan cepat supaya kembali menempel ke jari */
+function tuck(p,b0,dt){if(!p||!p.it)return;const k=Math.exp(-dt*26),b=base(p);let m=0;for(const o of p.it){o.x=b+(o.x-b0)*k;o.v=0;m=Math.max(m,Math.abs(o.x-b))}if(m<.3){for(const o of p.it)o.el.style.transform='';p.it=null}}
 function tickN(now){const dt=Math.min(.032,Math.max(.001,(now-lt)/1000));lt=now;
- if(!drag){const n=8,h=dt/n,c=calmN?32:20.5;for(let i=0;i<n;i++){VX+=(-205*X-c*VX)*h;X+=VX*h}}
- let m=chase(P,X,dt);if(Q)chase(Q,X+qs*(W0+GAP()),dt);
- if(!drag&&Math.abs(X)<.4&&Math.abs(VX)<14&&m<.7){raf=0;X=VX=0;park(Q);Q=null;park(P);if(pend){pend=0;show(false)}prep();return}
- raf=requestAnimationFrame(tickN)}
+ if(drag){const a=P.b0,b=Q&&Q.b0;off*=Math.exp(-dt*34);setX(raw-off);tuck(P,a,dt);tuck(Q,b,dt);paint(P);if(Q)paint(Q)}
+ else{const n=8,h=dt/n,c=calmN?34:23.5;for(let i=0;i<n;i++){VX+=(-255*X-c*VX)*h;X+=VX*h}
+  let m=chase(P,dt);if(Q)chase(Q,dt);paint(P);if(Q)paint(Q);
+  if(Math.abs(X)<.4&&Math.abs(VX)<14&&m<.7){raf=0;X=VX=0;const o=Q;Q=null;park(P);park(o);SKY.busy(0);if(pend){pend=0;show(false)}prep();return}}
+ P.b0=base(P);if(Q)Q.b0=base(Q);raf=requestAnimationFrame(tickN)}
 const rub=(d,m)=>d*m/(Math.abs(d)+m)*.9;
-function settle(v){drag=false;VX=v;start()}
+function setX(x){X=S.cities.length>1?Math.max(-W0*1.3,Math.min(W0*1.3,x)):rub(x,90);if(S.cities.length>1&&X){const s=X>0?-1:1;if(!Q||(qs!==s&&Math.abs(X)>2)){pair(s);if(Q)Q.b0=base(Q)}}}
+function settle(v){if(drag||!raf){for(const p of[P,Q])if(p&&!p.it)grab(p,v)}drag=false;VX=v;SKY.busy(1);start()}
 let pend=0;
 /* pindah kota: halaman sebelah jadi halaman utama tanpa memutus gerakan; tiap elemen meneruskan posisi & kecepatannya */
-function swap(n,d,v){const o=P;start();if(Q!==n){if(Q)park(Q);n.scr.scrollTop=0;head(n);grab(n,X+d*(W0+GAP()))}P=n;Q=o;qs=-d;X+=d*W0;chrome1();SKY.scroll(P.scr.scrollTop);settle(v)}
+function swap(n,d,v){const o=P;if(Q!==n){if(Q)park(Q);Q=n;qs=d;n.it=null;n.e.classList.remove('off');paint(n)}for(const p of[P,Q])if(!p.it)grab(p,v);
+ P=n;Q=o;qs=-d;X+=d*W0;drag=false;chrome1();SKY.scroll(P.scr.scrollTop);settle(v)}
 function commit(d,v){const n=neighbor(d);if(!n)return settle(v);const j=sideOf(d);if(n===P)return settle(v);idx=j;swap(n,d,v)}
 {let sx=0,sy=0,x0=0,lock=0,sk=true,hist=[],gv=0,top0=false,py=0;
  pager.addEventListener('touchstart',e=>{if(openEl||e.touches.length>1||!P){sk=true;return}W0=innerWidth;const q=e.touches[0];sx=q.clientX;sy=q.clientY;x0=X;hist=[[e.timeStamp,sx]];sk=!raf&&!!e.target.closest('.hs');lock=0;top0=P.scr.scrollTop<=0;py=0;
-  gv=0;if(raf){gv=VX;lock=1;drag=true;fy=sy}},{passive:true});
+  gv=0;if(raf){gv=VX;lock=1;drag=true;fy=sy;raw=X;off=0;P.b0=base(P);if(Q)Q.b0=base(Q);SKY.busy(2)}},{passive:true});
  pager.addEventListener('touchmove',e=>{if(e.touches.length>1)return;const q=e.touches[0],dx=q.clientX-sx,dy=q.clientY-sy;
-  if(!lock){if(Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)*1.2){if(sk)return void(lock=3);lock=1;sx=q.clientX;fy=q.clientY;drag=true;start()}else if(Math.abs(dy)>7){lock=2;sy=q.clientY}else return}
-  if(lock===1){hist.push([e.timeStamp,q.clientX]);if(hist.length>6)hist.shift();const x=x0+q.clientX-sx;X=S.cities.length>1?Math.max(-W0*1.3,Math.min(W0*1.3,x)):rub(x,90);if(S.cities.length>1&&X){const s=X>0?-1:1;if(!Q||(qs!==s&&Math.abs(X)>2))pair(s)}}
+  if(!lock){if(Math.abs(dx)>4&&Math.abs(dx)>Math.abs(dy)){if(sk)return void(lock=3);lock=1;fy=q.clientY;drag=true;off=dx;raw=x0+dx;P.b0=X;SKY.busy(2);start()}else if(Math.abs(dy)>6){lock=2;sy=q.clientY}else return}
+  if(lock===1){hist.push([e.timeStamp,q.clientX]);if(hist.length>6)hist.shift();raw=x0+q.clientX-sx}
   else if(lock===2&&top0&&dy>0&&P.scr.scrollTop<=0){py=rub(q.clientY-sy,150);P.scr.style.transform=`translate3d(0,${py.toFixed(1)}px,0)`}},{passive:true});
- const end=e=>{if(lock===1){const a=hist[0],b=hist[hist.length-1],v=(b[1]-a[1])/Math.max(8,b[0]-a[0])*1000,idleT=e.timeStamp-b[0]>90,vv=idleT?0:Math.max(-3200,Math.min(3200,v)),go=X+vv*.16;
-   if(S.cities.length>1&&Math.abs(vv)>350&&gv*vv>0)commit(vv<0?1:-1,vv);
-   else if(S.cities.length>1&&Math.abs(go)>W0*.42)commit(go<0?1:-1,vv);else settle(vv)}
+ const end=e=>{if(lock===1){setX(raw-off);const a=hist[0],b=hist[hist.length-1],v=(b[1]-a[1])/Math.max(8,b[0]-a[0])*1000,idleT=e.timeStamp-b[0]>90,vv=idleT?0:Math.max(-3200,Math.min(3200,v)),go=X+vv*.2;
+   if(S.cities.length>1&&Math.abs(vv)>300&&(gv*vv>0||X*vv>0))commit(vv<0?1:-1,vv);
+   else if(S.cities.length>1&&Math.abs(go)>W0*.36)commit(go<0?1:-1,vv);else settle(vv)}
   if(py){const y=py;py=0;P.scr.animate([{transform:`translate3d(0,${y}px,0)`},{transform:'none'}],SP.soft);P.scr.style.transform='';if(y>62)doRefresh()}lock=0;sk=true};
  pager.addEventListener('touchend',end,{passive:true});pager.addEventListener('touchcancel',end,{passive:true})}
 function jump(i){const L=S.cities.length;if(i===idx||i<0||i>=L||drag)return;W0=innerWidth;const d=i>idx?1:-1;let n=pool.find(q=>q!==P&&q.ci===i);if(!n){n=pool.find(q=>q!==P&&q!==Q)||(pool.length<3?mk():Q);if(n===Q){park(Q);Q=null}fill(n,i)}
@@ -573,7 +591,7 @@ function syncDots(){const bd=$('#bd'),n=S.cities.length,bp=$('#bp');document.bod
  if(bd.children.length!==n){const w0=bp.offsetWidth;bd.innerHTML=S.cities.map((_,i)=>`<i data-i="${i}"></i>`).join('');if(bd.children[idx])bd.children[idx].classList.add('on');const w1=bp.offsetWidth;if(n&&w0&&w1&&w0!==w1)bp.animate([{transform:`scaleX(${w0/w1})`},{transform:'none'}],SP.bounce)}
  else[...bd.children].forEach((e,i)=>e.classList.toggle('on',i===idx))}
 /* langit, titik kota, dan widget pil mengikuti kota aktif */
-function chrome1(){syncDots();const c=S.cities[idx],d=c&&DATA[key(c)];SKY.phase(moonP());
+function chrome1(){syncDots();for(const p of pool)p.e.style.pointerEvents=p===P?'':'none';const c=S.cities[idx],d=c&&DATA[key(c)];SKY.phase(moonP());
  if(!c){const h=new Date().getHours();SKY.scene(1,h>=6&&h<18?1:0,0,0);return}
  if(PV){const[p,q]=PV.split('|');SKY.scene(+p,+q,12,0);return}
  if(!d||!d.current)return;const cu=d.current,dl=d.daily;let gold=0;try{const n=mmin(cu.time);for(const k of['sunrise','sunset'])gold=Math.max(gold,Math.exp(-Math.pow((n-mmin(dl[k][0]))/38,2)))}catch{}
@@ -673,12 +691,12 @@ const OPT={unit:()=>[['C','°C'],['F','°F']],wind:()=>[['kmh',t('kmh')],['ms','
 const optV=k=>k==='pv'?PV:S[k],optL=k=>(OPT[k]().find(o=>o[0]===optV(k))||['',''])[1];
 function buildSet(){const o=$('#set .sc'),st=o?o.scrollTop:0,pick=(k,l,s)=>`<button class="rw tap" data-pick="${k}" aria-haspopup="menu"><span class="rt">${l}${s?`<small>${s}</small>`:''}</span><span class="va" data-val="${k}"></span>${UD}</button>`;
  $('#set').innerHTML=`<div class="sh">${BACK}<h1>${t('s_title')}</h1></div><div class="sc">
- <div class="card"><div class="rw" style="min-height:80px"><img class="ava" src="avatar.png" width="52" height="52" alt=""><span class="rt">riskigma<small>${t('s_role')}</small></span><span class="va">v${VER}</span></div></div>
+ <div class="about"><b>Cuaca</b><span>${VER}</span><div class="by"><img src="avatar.png" width="30" height="30" alt="">riskigma</div></div>
  <div class="lbl">${t('s_units')}</div><div class="card">${pick('unit',t('s_temp'))}${pick('wind',t('s_wind'))}<button class="rw tap" role="switch" data-t="h24"><span class="rt">${t('s_24')}</span><span class="sw"></span></button></div>
  <div class="card" style="margin-top:12px">${pick('lang',t('s_lang'))}<button class="rw tap" data-sub><span class="rt">${t('s_cards')}</span><span class="va" id="cdn"></span>${GO}</button></div>
  <div class="lbl">${t('s_perf')}</div><div class="card">${pick('perf',t('s_mode'),t('s_hint'))}</div>
  <div class="lbl">${t('s_disp')}</div><div class="card">${pick('pv',t('s_prev'))}${SL.map(s=>`<label class="rw sl"><span class="top"><span>${t('sl_'+s[0])}</span><span class="va" data-sv="${s[0]}"></span></span><input type="range" data-k="${s[0]}" min="${s[1]}" max="${s[2]}" step="${s[3]}"></label>`).join('')}</div>
- <div class="foot">Cuaca v${VER}<br>Font: OPPO Sans © OPPO<br>${t('moon')}: NASA · Open-Meteo · BigDataCloud</div></div>`;
+ <div class="foot">Font: OPPO Sans © OPPO<br>${t('moon')}: NASA · Open-Meteo · BigDataCloud</div></div>`;
  $('#set .sc').scrollTop=st;
  const b=$('#sub .sc'),s2=b?b.scrollTop:0;$('#sub').innerHTML=`<div class="sh">${BACK}<h1>${t('s_cards')}</h1></div><div class="sc"><div class="card">${Object.keys(CD).map(k=>`<button class="rw tap" role="switch" data-card="${k}"><span class="rt">${t(CK[k])}</span><span class="sw"></span></button>`).join('')}</div></div>`;$('#sub .sc').scrollTop=s2;number()}
 const number=()=>document.querySelectorAll('.panel').forEach(p=>{let q=0;p.querySelectorAll('.sc>*').forEach(e=>e.style.setProperty('--i',Math.min(q++,9)))});
@@ -744,7 +762,7 @@ function closeSub(){if(!subOpen)return;subOpen=false;slide($('#sub'),false)}
 $('#gear').onclick=()=>openPanel('#set');$('#add').onclick=()=>openPanel('#cities');
 window.__back=()=>{if(closeMenu())return true;if(subOpen){closeSub();return true}if(openEl){closePanel();return true}return false};
 /* cahaya contour glow mengikuti titik sentuh */
-addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#gear,#bp,#add,#fab,.cls');if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty('--lx',e.clientX-r.left+'px');b.style.setProperty('--ly',e.clientY-r.top+'px')},{passive:true});
+addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#gear,#bp,#add,#fab,.cls,.pbtn,.ccard');if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty('--lx',e.clientX-r.left+'px');b.style.setProperty('--ly',e.clientY-r.top+'px')},{passive:true});
 let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){HID=true;hiddenAt=Date.now()}else{const long=Date.now()-hiddenAt>20000;if(long){playOpen();updLoc().then(ch=>ch&&refresh())}else HID=false;if(Date.now()-lastR>6e4)refresh()}});
 setInterval(()=>{if(!HID&&S&&S.cities.length){for(const p of pool)if(p.ci>=0)p.upd.textContent=ago(p.ci)}},30000);

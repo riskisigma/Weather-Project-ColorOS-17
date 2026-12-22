@@ -1,5 +1,20 @@
 # Changelog (Android)
 
+## v4.0.0
+Rilis besar yang merangkum semua perubahan sejak v3.1.0 (rinciannya di v3.2.0 sampai v3.2.2 di bawah).
+- Langit baru: awan volumetrik, bulan dari peta foto NASA, matahari, hujan, dan petir bercabang
+- Geser antar kota menempel ke jari, lalu memegas ala Pusat Kontrol ColorOS 17
+- Contour glow di kartu dan tombol
+- Pengaturan bergaya ColorOS 17 dengan kartu Tentang, font OPPO Sans
+- Langit digambar GPU dan semua blur dihapus
+
+## v3.2.2
+- Geser antar kota menempel 1:1 ke jari; pegas per elemen baru aktif setelah jari dilepas
+- Kota sebelah digambar lebih dulu, dan animasi langit berhenti sejenak selama jari menggeser supaya GPU tidak rebutan
+- Batas geser lebih pendek dan jentikan pelan sudah dikenali
+- Contour glow di semua kartu, menu popup, kolom cari, pilihan Garis/Daftar, dan kartu kota
+- Kartu Tentang besar di atas Pengaturan
+
 ## v3.2.1
 - Gradient gelap di header dihapus; isi halaman berhenti tepat di bawah nama kota saat scroll
 - Geser antar kota ala Pusat Kontrol ColorOS 17: tiap elemen punya pegas sendiri, merenggang sesuai kecepatan jari lalu memantul

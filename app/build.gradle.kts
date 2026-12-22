@@ -11,8 +11,8 @@ android {
         applicationId = "id.cuaca.widget"
         minSdk = 26
         targetSdk = 35
-        versionCode = 8
-        versionName = "3.2.1"
+        versionCode = 10
+        versionName = "4.0.0"
     }
     buildTypes {
         release {
