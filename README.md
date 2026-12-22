@@ -23,9 +23,7 @@ An Android weather app with realistic skies, animations that follow your finger,
 
 Requires Android 8.0 or later.
 
-1. Open the **Actions** tab and pick the latest green **Build APK** run.
-2. Download **cuaca-widget-apk** under Artifacts (you need to be signed in to GitHub), then extract it.
-3. Copy `app-debug.apk` to your phone and open it.
+Download it from **Release Github** .apk , and then install it from File manager
 
 ⚠️ If the update is rejected, uninstall the old version first. This also deletes your saved cities and settings.
 
