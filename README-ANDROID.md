@@ -1,4 +1,4 @@
-# Cuaca Widget untuk Android (v4.0.0)
+# Cuaca Widget untuk Android (v4.1.0)
 
 Isi proyek ini: aplikasi cuaca bergaya ColorOS 17 dengan langit realistis dan animasi
 pegas, ditambah widget layar utama.
@@ -43,7 +43,8 @@ atau bahasa diubah. Ketuk widget untuk membuka aplikasi.
 
 - Ini APK debug yang ditandatangani kunci debug: aman dipasang sendiri,
   tapi tidak untuk diunggah ke Play Store.
-- Gambar kartu Tentang di Pengaturan: `app/src/main/assets/art/about.webp` (rasio 4:3), bisa diganti.
+- Gambar kartu Tentang di Pengaturan: `app/src/main/assets/art/about.webp` (rasio 4:3),
+  potongan wallpaper ColorOS 17 © OPPO. Bisa diganti dengan gambar lain.
 - Data cuaca dari Open-Meteo (gratis, tanpa API key).
 - Font: OPPO Sans 3.0 © OPPO, dibundel tanpa modifikasi. Lisensinya ada di
   `app/src/main/assets/fonts/OPPO-Sans-LICENSE.txt` dan harus tetap ikut kalau app dibagikan.

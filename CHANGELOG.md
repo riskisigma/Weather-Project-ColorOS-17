@@ -1,5 +1,14 @@
 # Changelog (Android)
 
+## v4.1.0
+- Langit tetap bergerak saat pindah kota, dan baru berganti cuaca setelah halaman berhenti di kota baru
+- Nama kota di header hanya bergeser beberapa piksel sambil berganti
+- Semua elemen dengan contour glow bisa ditarik: melar ke arah jari lalu memantul, termasuk kartu, menu popup, dan Pengaturan
+- Cahaya sentuhan mengikuti jari di semua elemen itu
+- Pengaturan tidak bisa lagi tergeser ke samping
+- Kartu Tentang memakai wallpaper ColorOS 17 dan judul "Weather"
+- Langit lebih ringan: resolusi render dan perhitungan awan dikurangi, dan 30 fps saat tidak ada hujan, salju, atau petir
+
 ## v4.0.0
 Rilis besar yang merangkum semua perubahan sejak v3.1.0 (rinciannya di v3.2.0 sampai v3.2.2 di bawah).
 - Langit baru: awan volumetrik, bulan dari peta foto NASA, matahari, hujan, dan petir bercabang
