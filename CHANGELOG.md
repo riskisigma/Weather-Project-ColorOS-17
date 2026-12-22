@@ -1,5 +1,11 @@
 # Changelog (Android)
 
+## v3.2.1
+- Gradient gelap di header dihapus; isi halaman berhenti tepat di bawah nama kota saat scroll
+- Geser antar kota ala Pusat Kontrol ColorOS 17: tiap elemen punya pegas sendiri, merenggang sesuai kecepatan jari lalu memantul
+- Lapisan awan depan (depth) dan slidernya dihapus; semua awan sekarang di belakang angka suhu
+- Contour glow di tombol titik tiga, tombol kota, pil bawah, tombol kembali, dan tombol tambah, dengan cahaya yang mengikuti jari
+
 ## v3.2.0
 Langit
 - Awan diganti total: hasil render volumetrik 3D dengan cahaya dan bayangan nyata, bukan gumpalan gradient
