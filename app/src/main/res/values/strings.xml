@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Cuaca</string>
+    <string name="widget_name">Cuaca 4x2</string>
+    <string name="widget_small_name">Cuaca 2x2</string>
+</resources>
