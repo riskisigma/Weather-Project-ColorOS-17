@@ -1,44 +1,46 @@
-# Cuaca
+# 🌦️ Cuaca
 
-Aplikasi cuaca Android dengan langit yang tampak nyata, animasi yang mengikuti jari, dan widget layar utama. Tampilannya terinspirasi ColorOS 17.
+An Android weather app with realistic skies, animations that follow your finger, and home screen widgets. The look is inspired by ColorOS 17.
 
-![Tampilan aplikasi Cuaca](docs/pratinjau.jpg)
+![Screenshots of the Cuaca app](docs/pratinjau.jpg)
 
-*Data cuaca di gambar hanya contoh.*
+*Weather data in the screenshots is sample data. The app is shown in Indonesian.*
 
-## Fitur
+## ✨ Features
 
-- **Langit hidup:** awan volumetrik, hujan, salju, kabut, bintang, dan petir bercabang yang menerangi awan
-- **Bulan sesuai fase hari ini**, dari peta foto permukaan bulan NASA
-- **Prakiraan** 24 jam dan 7 hari, ringkasan hujan, dan saran harian
-- **Kartu detail:** kualitas udara, UV, angin, kelembapan, tekanan, matahari terbit/terbenam, fase bulan, dan lainnya; tiap kartu bisa disembunyikan
-- **Banyak kota:** geser untuk berpindah, dengan gerakan pegas
-- **Widget** 4x2 dan 2x2 yang latarnya berubah sesuai cuaca
-- **6 bahasa:** Indonesia, Inggris, Melayu, Spanyol, Mandarin, Jepang
-- **Mode animasi** Otomatis, Tinggi, dan Hemat
-- Tanpa akun dan tanpa API key
+- ☁️ **Living skies:** volumetric clouds, rain, snow, fog, stars, and branching lightning that lights up the clouds
+- 🌙 **Moon that matches today's phase**, based on NASA imagery of the lunar surface
+- 📅 **Forecasts** for 24 hours and 7 days, plus a rain summary and daily tips
+- 📊 **Detail cards:** air quality, UV, wind, humidity, pressure, sunrise and sunset, moon phase, and more. You can hide any card
+- 👆 **Multiple cities:** swipe between them with spring-based motion
+- 📱 **Widgets** in 4x2 and 2x2, with artwork that changes with the weather
+- 🌐 **6 languages:** Indonesian, English, Malay, Spanish, Chinese, and Japanese
+- ⚙️ **Animation modes:** Auto, High, and Saver
+- 🔓 No account and no API key
 
-## Pasang
+## 📥 Installation
 
-Butuh Android 8.0 atau lebih baru.
+Requires Android 8.0 or later.
 
-1. Buka tab **Actions**, pilih run **Build APK** terbaru yang hijau.
-2. Unduh **cuaca-widget-apk** di bagian Artifacts (perlu login GitHub), lalu ekstrak.
-3. Kirim `app-debug.apk` ke HP dan buka.
+1. Open the **Actions** tab and pick the latest green **Build APK** run.
+2. Download **cuaca-widget-apk** under Artifacts (you need to be signed in to GitHub), then extract it.
+3. Copy `app-debug.apk` to your phone and open it.
 
-Kalau pembaruan ditolak, hapus dulu versi lama. Daftar kota dan pengaturan ikut terhapus.
+⚠️ If the update is rejected, uninstall the old version first. This also deletes your saved cities and settings.
 
-Panduan lengkap, termasuk Android Studio dan widget, ada di [README-ANDROID.md](README-ANDROID.md). Riwayat perubahan ada di [CHANGELOG.md](CHANGELOG.md).
+The full guide, including Android Studio and widget setup, is in [README-ANDROID.md](README-ANDROID.md) (Indonesian). See [CHANGELOG.md](CHANGELOG.md) for the version history (Indonesian).
 
-## Teknologi
+## 🛠️ Tech
 
-Antarmuka HTML/CSS/JavaScript tanpa library di dalam WebView, langit dengan WebGL, widget dan aplikasi pembungkus dengan Kotlin.
+- **Interface:** HTML, CSS, and JavaScript in a WebView, with no libraries
+- **Sky:** WebGL
+- **Widgets and app shell:** Kotlin
 
-## Kredit
+## 🙏 Credits
 
-- Data cuaca, kualitas udara, dan pencarian kota: [Open-Meteo](https://open-meteo.com)
-- Nama lokasi: BigDataCloud
-- Font: OPPO Sans 3.0 © OPPO ([lisensi](app/src/main/assets/fonts/OPPO-Sans-LICENSE.txt))
-- Peta permukaan bulan: NASA, lewat repo three.js
+- Weather, air quality, and city search: [Open-Meteo](https://open-meteo.com)
+- Location names: BigDataCloud
+- Font: OPPO Sans 3.0 © OPPO ([license](app/src/main/assets/fonts/OPPO-Sans-LICENSE.txt))
+- Lunar surface map: NASA, via the three.js repository
 
-Dibuat oleh **riskigma**. Proyek ini tidak berafiliasi dengan OPPO.
+Made by **riskigma**. This project is not affiliated with OPPO.
