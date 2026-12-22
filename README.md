@@ -61,4 +61,10 @@ It doesn't ask for access to your contacts, files, camera, or messages. It only 
 - About card image: ColorOS 17 wallpaper © OPPO
 - Lunar surface map: NASA, via the three.js repository
 
+## 📱 Tested Phone
+
+- Poco M6 Pro 4G | Helio G99 Ultra
+- Poco X6 Pro 5G | Dimensity 8300 Ultra
+- Other Phone? maybe you can try.
+  
 Made by **riskigma**. This project is not affiliated with OPPO.
