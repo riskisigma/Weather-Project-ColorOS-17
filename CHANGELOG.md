@@ -1,5 +1,13 @@
 # Changelog (Android)
 
+## v4.3.0
+- Pengaturan > Performa: sakelar untuk menyalakan atau mematikan contour glow
+
+## v4.2.0
+- Animasi baru Kelola Kota: halaman cuaca mengecil jadi kartu kotanya, dan kartu yang ditekan membesar jadi halaman cuaca
+- Kota dari hasil pencarian terbuka dari baris yang ditekan
+- Animasi bisa dibalik di tengah jalan dengan tombol Kembali
+
 ## v4.1.0
 - Langit tetap bergerak saat pindah kota, dan baru berganti cuaca setelah halaman berhenti di kota baru
 - Nama kota di header hanya bergeser beberapa piksel sambil berganti

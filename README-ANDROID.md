@@ -1,4 +1,4 @@
-# Cuaca Widget untuk Android (v4.1.0)
+# Cuaca Widget untuk Android (v4.3.0)
 
 Isi proyek ini: aplikasi cuaca bergaya ColorOS 17 dengan langit realistis dan animasi
 pegas, ditambah widget layar utama.
