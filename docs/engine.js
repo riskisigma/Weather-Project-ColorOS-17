@@ -1,6 +1,6 @@
 /* Mesin langit yang sama dengan aplikasi Weather. Dibuat oleh make.py dari sumber aplikasi, jangan diubah langsung. */
 const $=s=>document.querySelector(s),t=k=>k,mmin=tt=>+tt.slice(11,13)*60+ +tt.slice(14,16);
-const S={fx:1,drip:true,depth:true,depo:.62,perf:'auto'};let HID=false,PAUSE=false,raf=0,openEl=null;const MC={},MD={},AN=new WeakMap(),win={},pager=document.body,calmN=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S={fx:1,drip:true,depth:false,depo:0,perf:'auto'};let HID=false,PAUSE=false,raf=0,openEl=null;const MC={},MD={},AN=new WeakMap(),win={},pager=document.body,calmN=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const W=c=>{const o=(cover,rain=0,snow=0,storm=0,fog=0)=>({cover,rain,snow,storm,fog});return{0:o(.04),1:o(.25),2:o(.55),3:o(.95),63:o(.95,.7),65:o(1,1),95:o(1,.9,0,1),73:o(.9,0,.8),45:o(.8,0,0,0,1)}[c]};
 let P=null,pool=[],water=()=>{};
 /* ---------- langit ikut jam: warna, letak matahari, dan letak bulan dihitung dari matahari terbit dan terbenam kota itu ---------- */
@@ -120,8 +120,8 @@ function setup(){P1=mk(VS,FS);P2=mk(PV2,PF);P3=mk(VS,BF);TG.length=0;fok=false;b
 const ready=(async()=>{try{if(gl){setup();ok=true}
   const[m,a,b,c]=await Promise.all([pix('art/moon.webp'),layer('scat'),layer('bank'),layer('sheet')]);raw={moon:m,scat:a,bank:b,sheet:c};if(ok)setup()}catch(e){ok=false;console.error(e)}})();
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=false});cv.addEventListener('webglcontextrestored',()=>{setup();ok=true;size()});
-/* layar lebar: jumlah titik dibatasi supaya laptop biasa tetap lancar. Bilah alamat HP yang muncul-hilang tidak mengubah ukuran langit */
-function size(){if(cv.width>300&&innerWidth===W0&&Math.abs(innerHeight-H0)<140&&LV===lvS)return;lvS=LV;W0=innerWidth;H0=innerHeight;cv.style.height=H0+'px';px=Math.min(devicePixelRatio||1,LVT[LV].px,Math.sqrt(1.7e6/(W0*H0)));cv.width=Math.round(W0*px);cv.height=Math.round(H0*px)}
+/* layar lebar: jumlah titik dibatasi supaya laptop biasa tetap lancar. Tinggi kanvas = layar terbesar (100lvh), jadi bilah alamat HP yang muncul-hilang tidak membuka celah di bawah */
+function size(){const h=cv.clientHeight||innerHeight;if(cv.width>300&&innerWidth===W0&&h===H0&&LV===lvS)return;lvS=LV;W0=innerWidth;H0=h;px=Math.min(devicePixelRatio||1,LVT[LV].px,Math.sqrt(1.7e6/(W0*H0)));cv.width=Math.round(W0*px);cv.height=Math.round(H0*px)}
 function level(n){if(n===LV&&W0)return;LV=n;size()}
 /* ---- suasana ---- */
 const s={cover:0,rain:0,snow:0,storm:0,fog:0,day:1,wind:0,gold:0,tw:0,dawn:0,sx:.7,sy:.135,sv:1,mx:.7,my:.175};let tg={...s},first=true,sky=null,T=Math.random()*400,last=0,ld=0,sumI=0,cntI=0,phase=.5,sc=0,scS=0;
@@ -210,6 +210,7 @@ return{ready,moon,colors,strike,level:()=>level(S.perf=='high'?0:S.perf=='lite'?
  /* lapisan awan yang melintas di depan angka, dengan rumus yang sama seperti di shader */
  get fr(){const sy=Math.min(1.2,scS/H0),wx=(x,y)=>(Math.sin(y*9+T*.09)+.5*Math.sin(y*21-T*.13))*.0045,wy=(x,y)=>(Math.sin(x*8+T*.11)+.5*Math.sin(x*17-T*.07))*.0045;
   const z=1+(zf()-1)*1.6,X=cv.width/cv.height*.5,Y=yo[0]+by-sy*.2;return{raw,H:H0,sy,tint:tint(s),wx,wy,L:[{n:'scat',a:yo[1]*ez(D)*ez(D),x:.95/z,x0:.6435+Tw*.009+X*.95*(1-1/z),y:1.9/z,y0:.25+z*(Y-.25),d:1}]}},phase:p=>{phase=p},
+ live(code,q){const c=W(code);tg={cover:c.cover,rain:c.rain,snow:c.snow,storm:c.storm,fog:c.fog,wind:.2,...q};pn=null;out=false;hold=0;for(const k in s)s[k]=tg[k];sky=colors(tg);gs=tg.gold;skT=1;yo[1]=fs();fok=false},
  scene(code,q,wind){const c=W(code),n={cover:c.cover,rain:c.rain,snow:c.snow,storm:c.storm,fog:c.fog,wind:Math.min(1,wind/40),...q},b=pn||tg,d=k=>Math.abs(n[k]-b[k]);if(c.storm&&b.storm<.5)next=1.3;
   /* perubahan besar (ganti kota) melebur; perubahan kecil (jam berjalan) bergeser pelan */
   if(!had){had=first=true;tg=n;if(calm)D=1}else if(!calm&&(pn||d('cover')+d('rain')+d('snow')+d('storm')+d('fog')>.15||d('day')>.2||d('sx')>.06||d('gold')+d('tw')>.3)){if(!pn||d('cover')+d('day')+d('rain')+d('gold')>.02){sk0=sky&&sky.map(a=>[...a]);g0=gs;skT=0}pn=n}else tg=n;return colors(n)},
