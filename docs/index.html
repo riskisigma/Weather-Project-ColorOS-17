@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id" style="overflow-x:clip"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weather untuk Android</title>
+<meta name="claude:search" content="Landing page of Weather, an Android weather app. The whole page sits on a live animated sky: pick sunny, cloudy, rain, thunderstorm, snow, dusk or night, and scroll from rain to dusk to night to dawn. A download button grows into a list of app versions with direct APK links. Indonesian and English.">
+<meta name="description" content="Aplikasi cuaca Android dengan langit yang hidup. Hujannya mengenai angka, awannya lewat di depan suhu.">
+<meta name="theme-color" content="#1d2a44">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Weather untuk Android"><meta property="og:description" content="Aplikasi cuaca Android dengan langit yang hidup. Hujannya mengenai angka, awannya lewat di depan suhu."><meta property="og:url" content="https://riskisigma.github.io/Weather-Project-ColorOS-17/"><meta property="og:image" content="https://riskisigma.github.io/Weather-Project-ColorOS-17/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+/* Satu ide: halamannya adalah langitnya. Teks putih, kaca gelap, garis cahaya tipis seperti di aplikasi. */
+@font-face{font-family:"OPPO Sans";src:url(fonts/OPPOSans3-VF.ttf) format("truetype");font-weight:300 700;font-display:block}
+:root{color-scheme:dark;--ink:#fff;--dim:rgba(255,255,255,.82);--glass:rgba(17,24,40,.46);--solid:#1b2333;--lc:255,250,238;--la:0;
+--rim:inset 1px 1.1px 0 rgba(255,255,255,.40),inset -.9px -1px 0 rgba(255,255,255,.22),inset 0 0 0 .8px rgba(255,255,255,.13),inset 0 0 0 2.2px rgba(255,255,255,.045)}
+*{box-sizing:border-box;min-width:0}html{background:#1d2a44}
+body{margin:0;color:var(--ink);font:17px/1.55 "OPPO Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(32px,4.6vw,52px);line-height:1.08;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#sky{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-2;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<style>
+header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:18px clamp(16px,4vw,48px);z-index:2}
+.pill{min-height:44px;padding:0 18px;border-radius:22px;background:var(--glass);box-shadow:var(--rim);display:inline-flex;align-items:center;font-size:15px;font-weight:500;text-decoration:none;transition:background .2s}
+.pill:hover{background:rgba(17,24,40,.62)}
+main{overflow-x:clip}
+#hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:84px 16px 116px}
+.tw{position:relative}
+#hero::before{content:"";position:absolute;left:50%;top:62%;width:min(900px,100vw);height:62vh;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(10,20,42,.36),transparent);z-index:-1}
+.temp{font-size:clamp(86px,24.5vw,300px);font-weight:600;line-height:1;letter-spacing:-.045em;padding:0 .05em;margin:0 -.05em;background:linear-gradient(168deg,#fff 42%,rgba(255,255,255,.82) 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nc,.nw{position:absolute;pointer-events:none;display:none}.cv .nc{display:block}.cv .temp{background:none}
+#lead{margin-top:14px;font-size:clamp(18px,2.1vw,23px);line-height:1.45;max-width:30em;text-shadow:0 1px 14px rgba(8,16,34,.55),0 0 2px rgba(8,16,34,.35);text-wrap:balance}
+.dw{position:relative;margin-top:30px}
+.dl{position:relative;overflow:hidden;min-height:64px;padding:0 34px;border-radius:32px;background:#fff;color:#12203a;font-size:19px;font-weight:600;display:inline-flex;align-items:center;gap:12px;box-shadow:0 10px 34px rgba(8,16,34,.28),0 0 calc(var(--fl,0)*90px) rgba(196,210,255,calc(var(--fl,0)*.9));transition:transform .5s cubic-bezier(.34,1.4,.64,1)}
+.dl:hover{transform:scale(1.025)}.dl:active{transform:scale(.97)}
+.dl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* pantulan matahari: titik terang di sisi yang menghadap matahari, lalu kilap yang sesekali menyapu */
+.lit::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--la);transition:opacity .8s;background:radial-gradient(circle at var(--lx,50%) var(--ly,0%),rgba(var(--lc),1) 0,rgba(var(--lc),.42) 70px,rgba(var(--lc),0) 210px)}
+.dl.lit::before{background:radial-gradient(circle at var(--lx,50%) var(--ly,0%),rgba(var(--lb),.85) 0,rgba(var(--lb),.35) 60px,rgba(var(--lb),0) 170px)}
+.dl::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:70px;pointer-events:none;opacity:var(--gl,0);background:linear-gradient(90deg,transparent,rgba(var(--lb),.95),transparent);transform:translateX(-140px) skewX(-20deg);animation:sweep 5.5s ease-in-out infinite}
+@keyframes sweep{0%,62%{transform:translateX(-140px) skewX(-20deg)}88%,100%{transform:translateX(420px) skewX(-20deg)}}
+#meta{margin-top:16px;font-size:15px;text-shadow:0 1px 10px rgba(8,16,34,.6)}
+#wx{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:safe center;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px 16px}
+#wx div{display:flex;flex:none;gap:2px;padding:4px;border-radius:27px;background:var(--glass);box-shadow:var(--rim)}
+#wx button{flex:none;height:46px;min-width:46px;padding:0 13px;border-radius:23px;display:flex;align-items:center;gap:8px;font-size:15px;transition:background .3s}
+#wx button:hover{background:rgba(255,255,255,.10)}#wx [aria-pressed=true]{background:rgba(255,255,255,.22)}
+#wx svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:860px){#wx button:not([aria-pressed=true]) span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#wx button{padding:0 11px;min-width:44px}#wx{padding:4px 8px}}
+@media(max-width:480px){#wx button span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#wx button{padding:0;min-width:42px;justify-content:center}#wx div{gap:0}}
+</style>
+<header><button class="pill" id="lg" aria-label="Switch language">English</button><a class="pill" href="https://github.com/riskisigma/Weather-Project-ColorOS-17">GitHub</a></header>
+<main>
+<section id="hero">
+ <div class="tw"><h1 class="temp">Weather</h1><canvas class="nc" aria-hidden="true"></canvas><canvas class="nw" aria-hidden="true"></canvas></div>
+ <p id="lead" data-i="lead"></p>
+ <div class="dw"><button class="dl lit" id="dl" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i="dl"></span></button><canvas class="nw" aria-hidden="true"></canvas></div>
+ <p id="meta"></p>
+ <div id="wx" role="group"><div></div></div>
+</section>
+
+<style>
+.sc{min-height:100svh;display:grid;align-items:center;padding:70px clamp(16px,6vw,88px)}
+.sc>div{width:100%;max-width:1160px;margin:auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,6vw,96px);align-items:center}
+.sc:nth-of-type(even) .ph{order:-1}
+.tx{position:relative;text-shadow:0 1px 16px rgba(8,16,34,.5)}.tx::before{content:"";position:absolute;inset:-90px max(-120px,-6vw);z-index:-1;background:radial-gradient(closest-side,rgba(10,20,42,.34),transparent)}.tx p{margin-top:18px;font-size:clamp(17px,1.5vw,20px);max-width:31em}
+.ph{position:relative;justify-self:center;width:min(300px,70vw);border-radius:44px;padding:8px;background:rgba(10,15,27,.62);box-shadow:var(--rim),0 30px 70px rgba(4,9,22,.38)}
+.ph img{display:block;width:100%;height:auto;border-radius:36px}
+.ph.lit::before{z-index:1;mix-blend-mode:screen}
+.wd{width:min(470px,100%);border-radius:30px;background:none;padding:0;box-shadow:0 30px 70px rgba(4,9,22,.38)}.wd img{border-radius:30px}
+@media(max-width:760px){.sc>div{grid-template-columns:minmax(0,1fr);gap:34px}.sc:nth-of-type(even) .ph{order:0}.sc{padding-block:64px}}
+</style>
+<section class="sc" data-w="rain"><div><div class="tx"><h2 data-i="h1"></h2><p data-i="p1"></p></div><div class="ph" data-wet><img src="img/rain.webp" width="590" height="1278" loading="lazy" data-a="a1"></div></div></section>
+<section class="sc" data-w="dusk"><div><div class="tx"><h2 data-i="h2"></h2><p data-i="p2"></p></div><div class="ph lit"><img src="img/dusk.webp" width="590" height="1278" loading="lazy" data-a="a2"></div></div></section>
+<section class="sc" data-w="night"><div><div class="tx"><h2 data-i="h3"></h2><p data-i="p3"></p></div><div class="ph lit"><img src="img/act.webp" width="590" height="1278" loading="lazy" data-a="a3"></div></div></section>
+<section class="sc" data-w="night"><div><div class="tx"><h2 data-i="h4"></h2><p data-i="p4"></p></div><div class="ph wd"><img src="img/widget.webp" width="1000" height="762" loading="lazy" data-a="a4"></div></div></section>
+
+<style>
+#ins{min-height:100svh;padding:90px clamp(16px,6vw,88px) 40px;display:flex;flex-direction:column;justify-content:space-between;gap:70px}
+#ins>div,footer{width:100%;max-width:1160px;margin-inline:auto}
+#ins h2{text-shadow:0 1px 16px rgba(8,16,34,.5)}
+ol{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gl{position:relative;border-radius:28px;background:var(--glass);box-shadow:var(--rim);padding:24px}
+.gl h3{font-size:20px;font-weight:600;line-height:1.3}.gl p{margin-top:8px;color:var(--dim);font-size:16px}
+#q{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#ins .dl{margin-top:34px}
+footer{font-size:14px;line-height:1.6;color:var(--dim);text-shadow:0 1px 10px rgba(8,16,34,.6);display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+@media(max-width:760px){ol,#q{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="ins" data-w="dawn"><div><h2 data-i="h5"></h2><ol><li class="gl"><h3 data-i="s1"></h3><p data-i="t1"></p></li><li class="gl"><h3 data-i="s2"></h3><p data-i="t2"></p></li><li class="gl"><h3 data-i="s3"></h3><p data-i="t3"></p></li></ol>
+ <div id="q"><div class="gl"><h3 data-i="q1"></h3><p data-i="r1"></p></div><div class="gl"><h3 data-i="q2"></h3><p data-i="r2"></p></div></div>
+ <button class="dl lit" id="dl2" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i="dl"></span></button></div>
+ <footer><span data-i="f1"></span><span data-i="f2"></span></footer></section>
+</main>
+
+<style>
+#vm{position:fixed;inset:0;z-index:5;visibility:hidden}#vm.on{visibility:visible}
+#vd{position:absolute;inset:0;background:rgba(6,10,20,.5);opacity:0}
+#vb{position:absolute;background:var(--solid);box-shadow:var(--rim),0 24px 70px rgba(4,9,22,.5);border-radius:30px;contain:layout paint}
+#vc{position:absolute;transform-origin:0 0;display:flex;flex-direction:column;opacity:0;outline:0}
+#vc>div:first-child{display:flex;align-items:center;justify-content:space-between;padding:20px 14px 10px 24px}#vc h2{font-size:23px;letter-spacing:-.01em}
+#vx{width:46px;height:46px;border-radius:23px;display:grid;place-items:center}#vx:hover{background:rgba(255,255,255,.1)}#vx svg{width:22px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round}
+#vl{overflow-y:auto;overscroll-behavior:contain;padding:0 24px 20px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.v{padding:14px 0;border-top:1px solid rgba(255,255,255,.10)}.v:first-child{border-top:0}
+.v>div:first-child{display:flex;align-items:center;gap:14px}.v b{font-size:19px;font-weight:600}.v i{font-style:normal;font-size:13px;font-weight:500;margin-left:8px;padding:3px 9px;border-radius:10px;background:rgba(255,255,255,.14)}
+.v .new{background:#fff;color:#12203a}.v small{display:block;font-size:14px;color:rgba(255,255,255,.72)}.v>div:first-child>span{flex:1}
+.get{flex:none;min-height:44px;padding:0 18px;border-radius:22px;background:rgba(255,255,255,.14);display:inline-flex;align-items:center;font-size:15px;font-weight:600;text-decoration:none;transition:background .2s}.get:hover{background:rgba(255,255,255,.24)}.v:first-child .get{background:#fff;color:#12203a}
+.v details{margin-top:4px;font-size:15px;color:rgba(255,255,255,.86)}summary{cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:6px;font-size:14px;color:rgba(255,255,255,.76);list-style:none}summary::-webkit-details-marker{display:none}summary svg{width:12px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .25s}[open]>summary svg{transform:rotate(180deg)}
+.v ul{margin:2px 0 8px;padding-left:18px}.v li{margin:4px 0}.v h4{margin:10px 0 2px;font-size:15px}.v p{margin:4px 0}
+#vn{font-size:14px;color:rgba(255,255,255,.72);padding-top:12px;border-top:1px solid rgba(255,255,255,.10)}
+</style>
+<div id="vm"><div id="vd"></div><div id="vb"></div><div id="vc" role="dialog" aria-modal="true" aria-labelledby="vt" tabindex="-1"><div><h2 id="vt" data-i="vt"></h2><button id="vx"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="vl"></div></div></div>
+<script src="engine.js"></script>
+<script src="site.js"></script>
+</body></html>

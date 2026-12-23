@@ -1,0 +1,122 @@
+[
+ {
+  "tag_name": "V5.1.1",
+  "name": "Weather 5.1.1",
+  "published_at": "2026-12-23T03:02:10Z",
+  "prerelease": false,
+  "body": "## 🌦️ Weather 5.1.1\r\n### In this version, we add some feature, fix animation and minor bugs.\r\n\r\n### ✨ New\r\n- 🏃 **Today's activities:** tap the button in the bottom-left corner to see the best hours for running, drying laundry, washing the bike, riding, and opening windows in the next 24 hours\r\n- 💧 **Rain on the temperature:** drops splash on the digits, run down their shape, and drip off the bottom\r\n- 🌧️ **Rain on the cards:** water runs down the cards too. Light rain leaves a little, heavy rain and thunderstorms leave a lot\r\n- ⚡ **New lightning:** one slender bolt coming out of the clouds, with a few small branches\r\n- ☁️ **Cloud opacity:** choose how much the clouds cover the temperature when the depth effect is on\r\n\r\n### 🎬 Smoother\r\n- 🌤️ **Switching cities:** the old clouds thin out and drift away, the sky changes color, then the new clouds grow in\r\n- 🚀 **Opening the app:** the page is already in place while the clouds gather\r\n- ⚙️ **Opening Settings:** the weather page slides along with it, and the panel has rounded corners while it moves\r\n- 🌫️ Depth clouds now pass over the top, middle, or bottom of the temperature\r\n- 🧹 Removed the water drops on the screen\r\n\r\n### 🐛 Fixed\r\n- 📜 Option lists in Settings no longer scroll by themselves when contour glow is on\r\n- 🌡️ The degree sign no longer sits too far from the number 1\r\n- 📍 City dots no longer overlap the bottom buttons when you have many cities\r\n\r\n### 📝 Note\r\nin this version, you can update it from the version 5.0.0, lower that version can't be updated.",
+  "html_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/tag/V5.1.1",
+  "assets": [
+   {
+    "name": "Weather.5.1.1.apk",
+    "size": 2415247,
+    "browser_download_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/download/V5.1.1/Weather.5.1.1.apk"
+   }
+  ]
+ },
+ {
+  "tag_name": "V5.0.0",
+  "name": "Weather 5.0.0",
+  "published_at": "2026-12-22T16:04:48Z",
+  "prerelease": false,
+  "body": "## The biggest update yet: skies that follow the clock, brand new widgets, and a new icon. 🌅\r\n\r\n## ✨ New look\r\n- 🌅 **Skies that follow the clock:** dawn, day, dusk, and night each have their own colors, based on sunrise and sunset in each city\r\n- ☁️ **Depth effect:** clouds drift in front of the temperature\r\n- 💧 **Rain splashes:** drops land on the top edge of the first card\r\n- 🍃 **AQI at a glance:** see air quality under the temperature, and tap it for a 24-hour chart\r\n- ↔️ **Temperature position:** left, center, or right\r\n- 🎨 **New app icon** with a contour glow\r\n\r\n## 📱 Widgets\r\n- 🎬 Redesigned, with animations that play for about 5 seconds and then stop\r\n- 🔲 New 4x4 size\r\n- 🏙️ Each widget can show a different city. Tap the city name to change it\r\n\r\n## 🚀 Features\r\n- 📈 **24-hour charts:** tap a detail card to open one, then slide your finger across it\r\n- 🔔 **Rain alerts and a morning summary:** turn them on in Settings > Notifications\r\n- ✋ **Reorder cities:** hold a city card and drag it\r\n\r\n## ⚡ Improvements\r\n- 💡 **Contour glow** is much lighter, so you can try it on slower phones too\r\n- 🌧️ Rain and snow use less graphics power\r\n- 🌑 **Panel opacity** now makes the cards darker instead of whiter\r\n- 🕐 \"Now\" in the hourly forecast always matches the main temperature\r\n- 🏷️ The app and its widgets are now called **Weather**\r\n\r\nTip: if your phone feels slow, turn off **Depth effect** or **Rain splashes** in Settings > Performance, or set **Animation mode** to **Saver**.\r\n\r\n⚠️ **Updating from 4.3.0 or older?** Uninstall the old version first. This also deletes your saved cities and settings. You only need to do this once: future versions can be installed over this one because the update feature is available only on V5.0.0 or above (too lazy to add this but now it's here😘).",
+  "html_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/tag/V5.0.0",
+  "assets": [
+   {
+    "name": "Weather.5.0.0.apk",
+    "size": 2404679,
+    "browser_download_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/download/V5.0.0/Weather.5.0.0.apk"
+   }
+  ]
+ },
+ {
+  "tag_name": "V4.3.0",
+  "name": "Weather 4.3.0",
+  "published_at": "2026-12-22T10:03:37Z",
+  "prerelease": false,
+  "body": "## New city animation and more control for slower phones. ✨\r\n\r\n## ✨ Animations\r\n- 🏙️ **Manage cities:** the weather page now shrinks into its city card, and tapping a card expands it into the full page\r\n- 🔍 **City search:** new cities open from the result you tap\r\n- ↩️ **Back button** can reverse the animation midway\r\n\r\n## ⚡ Performance\r\n- 💡 **Contour glow switch:** turn the glow on or off in Settings > Performance\r\n\r\nTip: on slower phones, also set **Animation mode** to **Saver**.\r\n\r\n⚠️ If the update is rejected, uninstall the old version first. This also deletes your saved cities and settings.",
+  "html_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/tag/V4.3.0",
+  "assets": [
+   {
+    "name": "Weather.4.3.0.apk",
+    "size": 2774530,
+    "browser_download_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/download/V4.3.0/Weather.4.3.0.apk"
+   }
+  ]
+ },
+ {
+  "tag_name": "V4.1.0",
+  "name": "Weather 4.1.0",
+  "published_at": "2026-12-22T07:30:49Z",
+  "prerelease": false,
+  "body": "Smoother animations and bug fixes. 🛠️\r\n\r\n## ✨ Animations\r\n- 🫧 **Stretchy UI:** cards, buttons, and menus follow your finger, then bounce back\r\n- 💡 **Touch glow** now follows your finger on every card and button\r\n- ☁️ **City switching:** the sky keeps moving while you swipe and changes only after you land on the new city\r\n- 🏷️ **City name** now shifts just a few pixels as you swipe\r\n\r\n## 🐛 Bug fixes\r\n- Fixed Settings sliding sideways when dragged\r\n- Reduced lag by making the sky lighter to render\r\n\r\n⚠️ If the update is rejected, uninstall the old version first. This also deletes your saved cities and settings.",
+  "html_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/tag/V4.1.0",
+  "assets": [
+   {
+    "name": "Weather.4.1.0.apk",
+    "size": 2772338,
+    "browser_download_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/download/V4.1.0/Weather.4.1.0.apk"
+   }
+  ]
+ },
+ {
+  "tag_name": "V4.0.0",
+  "name": "Weather 4.0.0 Release",
+  "published_at": "2026-12-22T06:44:27Z",
+  "prerelease": false,
+  "body": "A big release! The sky, animations, and Settings have been completely rebuilt since v3.1.0. 🎉\r\n\r\n## ✨ What's new\r\n- ☁️ **Realistic skies:** volumetric clouds, sun, rain, and a moon based on NASA imagery that matches today's phase\r\n- ⚡ **New lightning:** branching bolts that light up the clouds and last just over a second\r\n- 👆 **Swipe between cities:** pages stick to your finger, then spring into place when you let go\r\n- 💡 **Contour glow** on cards and buttons\r\n- ⚙️ **Redesigned Settings** inspired by ColorOS 17, with a new About card and the OPPO Sans font\r\n- 🔄 **Pull down** to refresh\r\n- 📱 **Widgets** now use the same cloud, sun, and moon artwork\r\n\r\n## 🚀 Performance\r\n- The sky is now rendered on the GPU\r\n- All blur effects have been removed\r\n\r\n## 📥 Installation\r\nRequires Android 8.0 or later. Download `Weather(version).apk` below and open it on your phone.\r\n\r\n⚠️ If the update is rejected, uninstall the old version first. This also deletes your saved cities and settings.\r\n\r\nThis project is not affiliated with OPPO.",
+  "html_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/tag/V4.0.0",
+  "assets": [
+   {
+    "name": "Weather.4.0.0.apk",
+    "size": 2783174,
+    "browser_download_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/download/V4.0.0/Weather.4.0.0.apk"
+   }
+  ]
+ },
+ {
+  "tag_name": "V3.1.0-Release-Stable",
+  "name": "Weather 3.1.0 Release Stable",
+  "published_at": "2026-12-15T02:00:18Z",
+  "prerelease": false,
+  "body": "# 🌦️ Weather v3.1.0 — First Stable Release\r\n\r\nAfter several beta rounds, Cuaca Widget is now stable! 🎉 A beautiful Android weather app with a living, animated sky, fluid ColorOS 17-style motion, and home-screen widgets, powered by free Open-Meteo data (no API key needed).\r\n\r\n## ✨ Highlights\r\n\r\n### 🌥️ Living weather scene\r\n- Realistic, volumetric clouds that drift and follow your scroll (parallax depth)\r\n- Live rain, thunderstorms with lightning, snow, fog, sun, stars, and moon\r\n- Front cloud layer passes over the temperature for a real sense of depth\r\n\r\n### 👆 Fluid, ColorOS 17-style motion\r\n- Finger-following city swipe: drag between cities and the content tracks your finger, then settles or snaps back\r\n- Smooth right-to-left slide for Settings, big-to-small zoom for Manage Cities\r\n- Fixed city header with a subtle top shade while you scroll\r\n\r\n### 🏙️ Manage Cities\r\n- Every saved city shown as a card with its own live weather background (temperature, AQI, condition)\r\n- Tap a card to jump to that city, tap + to add a new one\r\n- Use your current location or search any city worldwide\r\n\r\n### 📊 Detailed forecast\r\n- 24-hour hourly forecast and 7-day forecast (graph or list view)\r\n- Rain summary and daily tips (umbrella, sunscreen, jacket, mask, and more)\r\n- Air quality, feels-like, humidity, wind, pressure, UV, visibility, dew point, cloud cover, rainfall, sunrise/sunset, and moon phase\r\n\r\n### ⚙️ Clean settings\r\n- Flat black ColorOS 17-style design with an About card\r\n- 6 languages: Indonesia, English, Melayu, Español, 中文, 日本語\r\n- °C/°F, km/h · m/s · mph, 12/24-hour, choose which cards to show\r\n- Auto / High / Saver performance modes, tuned for mid-range phones (e.g. Helio G99)\r\n\r\n### 🏠 Home-screen widgets\r\n- 4x2 and 2x2 widgets with weather-based backgrounds, auto-refreshing about every 30 minutes\r\n\r\n## 📥 Download & install\r\n1. Download **app-debug.apk** from the Assets below.\r\n2. Copy it to your phone and open it; allow \"Install from this source\" if asked.\r\n3. Open **Cuaca**, allow location (or add a city), then long-press your home screen → Widgets → **Cuaca** to add a widget.\r\n\r\n> 🔄 **Coming from a beta?** If installing over the old version fails (\"App not installed\"), uninstall the beta first, then install this release.\r\n\r\n> 🔧 Debug-signed APK, fine for personal use, not for the Play Store.\r\n\r\nMade with ☁️ by **riskigma**",
+  "html_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/tag/V3.1.0-Release-Stable",
+  "assets": [
+   {
+    "name": "Weather.3.1.0.apk",
+    "size": 2181915,
+    "browser_download_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/download/V3.1.0-Release-Stable/Weather.3.1.0.apk"
+   }
+  ]
+ },
+ {
+  "tag_name": "V3.0.1-Beta",
+  "name": "Weather 3.0.1 Beta",
+  "published_at": "2026-12-14T15:20:20Z",
+  "prerelease": false,
+  "body": "## ✨ What's new\r\n- 🧭 **Split navigation** — the three-dot button (top right) opens **Settings**, and the bottom-right button opens a dedicated **Manage Cities** page (search, use-my-location, saved list, and a + button), no longer buried inside Settings.\r\n- 👤 **About card** at the top of Settings — profile photo, creator name (**riskigma**), and app version.\r\n- 🪄 **Staged panel animation** — Settings and Manage Cities now open as a bubble from the button, give a little bounce, then expand to full (and reverse on close) for a much more fluid feel.\r\n- 🫳 **Stronger city-switch swipe** — longer travel, a slight rotation, and a springier motion.\r\n- ☁️ **Parallax clouds** — clouds now drift as you scroll, with nearer layers moving more than far ones for a sense of depth.\r\n- 🧩 Fixed the \"Use my location\" button overlapping the search bar.",
+  "html_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/tag/V3.0.1-Beta",
+  "assets": [
+   {
+    "name": "Weather.3.0.1.apk",
+    "size": 2180791,
+    "browser_download_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/download/V3.0.1-Beta/Weather.3.0.1.apk"
+   }
+  ]
+ },
+ {
+  "tag_name": "V3.0.0-Beta",
+  "name": "Weather 3.0.0 Beta",
+  "published_at": "2026-12-14T14:28:41Z",
+  "prerelease": true,
+  "body": "A big visual and animation refresh, bringing the app's look and feel in line with ColorOS 17. ☀️🌧️\r\n\r\n## ✨ What's new\r\n- 🌥️ **Realistic clouds** — reworked into volumetric, lifelike shapes with depth and shading, replacing the old blurry blobs.\r\n- 📌 **Fixed header** — the city title and the top-right menu button now stay put while you scroll, with a subtle gradient shade at the top so text stays readable.\r\n- 🪄 **More fluid animations** — launch, city-switch, and card transitions now feel springy, like the ColorOS 17 Control Center.\r\n- ⚙️ **Polished settings** — rounder cards with soft shadows, raised colored icons, and clean white segmented pills.\r\n\r\n> ⚠️ Your browser or antivirus may warn that the file \"contains a virus.\" This is a false positive — fresh, self-built APKs that request location have no download reputation yet, so they get flagged automatically. The app only uses **Internet** (weather data) and **Location** (local weather) permissions, and all connections are locked to Open-Meteo. Safe to install; verify on VirusTotal if you'd like.\r\n\r\n> 🔧 This is a debug-signed APK — fine for personal use, not for the Play Store.",
+  "html_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/tag/V3.0.0-Beta",
+  "assets": [
+   {
+    "name": "Weather.3.0.0.apk",
+    "size": 2169192,
+    "browser_download_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/download/V3.0.0-Beta/Weather.3.0.0.apk"
+   }
+  ]
+ }
+]
