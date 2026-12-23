@@ -1,5 +1,18 @@
 # Changelog (Android)
 
+## v5.1.0
+- Tombol baru di kiri bawah: Aktivitas hari ini. Tombolnya membesar jadi kartu berisi jam terbaik untuk lari, jemur baju, cuci motor, motoran, dan buka jendela dalam 24 jam ke depan
+- Pindah kota lebih mulus: langit lama melebur ke langit baru, termasuk dari hujan ke cerah
+- Hujan sekarang mengenai angka suhu: airnya memercik, mengalir mengikuti bentuk angka, lalu menetes
+- Air juga mengalir turun di kartu. Hujan ringan hanya sedikit, hujan deras dan badai petir banyak
+- Efek tetes air di layar dihapus
+- Petir baru: satu sambaran ramping yang keluar dari awan dengan sedikit cabang
+- Perbaikan: titik kota tidak lagi menabrak tombol di sampingnya saat kotanya banyak
+- Perbaikan: daftar pilihan di Pengaturan tidak lagi ikut ter-scroll saat contour glow menyala
+- Geser jari di daftar untuk memilih sekarang juga jalan di daftar panjang seperti Pratinjau efek cuaca, dan kotaknya diam selama jari di dalamnya
+- Efek depth lebih terasa: awan lewat di atas, tengah, atau bawah angka suhu, termasuk saat mendung dan hujan
+- Opasitas awan bisa diatur (muncul saat Efek depth menyala): 100% menutup angka sepenuhnya, 0% tidak menutup
+
 ## v5.0.0
 - Langit ikut jam: subuh, siang, senja, dan malam punya warna sendiri, dan matahari serta bulan bergeser sesuai waktu terbit dan terbenam di tiap kota
 - Pratinjau baru di Pengaturan: Subuh dan Senja

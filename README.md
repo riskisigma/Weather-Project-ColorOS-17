@@ -8,8 +8,9 @@ An Android weather app with realistic skies, animations that follow your finger,
 
 ## ✨ Features
 
-- ☁️ **Living skies:** volumetric clouds, rain, snow, fog, stars, and branching lightning that lights up the clouds
-- 💧 **Rain that lands:** drops splash along the top edge of the first card. You can turn it off
+- ☁️ **Living skies:** volumetric clouds, rain, snow, fog, stars, and slender lightning that lights up the clouds
+- 💧 **Rain that lands:** drops splash on the temperature and the cards, then run down them. You can turn it off
+- 🏃 **Today's activities:** the best hours for running, drying laundry, washing the bike, riding, and opening windows
 - 🪟 **Depth effect:** clouds drift in front of the temperature. You can turn it off
 - 🌅 **Skies that follow the clock:** dawn, day, dusk, and night each have their own colors, based on sunrise and sunset in each city
 - 🌙 **Moon that matches today's phase**, based on NASA imagery of the lunar surface
