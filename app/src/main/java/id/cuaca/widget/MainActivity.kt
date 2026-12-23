@@ -28,8 +28,8 @@ class MainActivity : Activity() {
     private lateinit var web: WebView
     private var geoCallback: GeolocationPermissions.Callback? = null
     private var geoOrigin: String? = null
-    private var insetTop = 0
-    private var insetBottom = 0
+    @Volatile private var insetTop = 0
+    @Volatile private var insetBottom = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -61,6 +61,14 @@ class MainActivity : Activity() {
         web.setBackgroundColor(0xFF0E141C.toInt())
         web.overScrollMode = WebView.OVER_SCROLL_NEVER
         setContentView(web)
+        // tinggi bilah status diketahui sejak awal supaya halaman tidak bergeser setelah tampil
+        if (Build.VERSION.SDK_INT >= 30) {
+            val b = windowManager.currentWindowMetrics.windowInsets.getInsetsIgnoringVisibility(
+                android.view.WindowInsets.Type.systemBars() or android.view.WindowInsets.Type.displayCutout()
+            )
+            insetTop = b.top
+            insetBottom = b.bottom
+        }
 
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
@@ -148,6 +156,13 @@ class MainActivity : Activity() {
 
     /** Dipanggil dari JavaScript untuk menyimpan pengaturan agar widget layar utama ikut kota yang sama. */
     inner class Bridge {
+        /** Dibaca halaman sebelum gambar pertama; {} kalau belum diketahui. */
+        @JavascriptInterface
+        fun insets(): String {
+            val d = resources.displayMetrics.density
+            return if (insetTop == 0 && insetBottom == 0) "{}" else "{\"sat\":${insetTop / d},\"sab\":${insetBottom / d}}"
+        }
+
         @JavascriptInterface
         fun saveSettings(json: String) {
             val sp = getSharedPreferences("cuaca", MODE_PRIVATE)

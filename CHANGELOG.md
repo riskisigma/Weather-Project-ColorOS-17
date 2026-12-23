@@ -1,5 +1,12 @@
 # Changelog (Android)
 
+## v5.1.1
+- Pindah kota: awan lama menipis dan menjauh, warna langit bergeser, lalu awan kota baru tumbuh mendekat
+- Buka aplikasi: isi halaman langsung di tempatnya tanpa animasi masuk dari bawah, dan awannya yang berkumpul
+- Buka Pengaturan: halaman cuaca ikut bergeser, dan sudut panelnya membulat selama bergerak
+- Perbaikan: garis percikan hujan tidak lagi muncul di atas kartu saat aplikasi baru dibuka
+- Perbaikan: isi kartu Aktivitas hari ini tidak lagi kosong saat dibuka, dan tombolnya langsung bisa ditekan lagi setelah ditutup
+
 ## v5.1.0
 - Tombol baru di kiri bawah: Aktivitas hari ini. Tombolnya membesar jadi kartu berisi jam terbaik untuk lari, jemur baju, cuci motor, motoran, dan buka jendela dalam 24 jam ke depan
 - Pindah kota lebih mulus: langit lama melebur ke langit baru, termasuk dari hujan ke cerah

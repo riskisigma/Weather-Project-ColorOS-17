@@ -17,7 +17,7 @@ An Android weather app with realistic skies, animations that follow your finger,
 - 📅 **Forecasts** for 24 hours and 7 days, plus a rain summary and daily tips
 - 📊 **Detail cards:** air quality, UV, wind, humidity, pressure, sunrise and sunset, moon phase, and more. You can hide any card
 - 🍃 **AQI at a glance** under the temperature, which you can place on the left, center, or right
-- 👆 **Multiple cities:** swipe between them with spring-based motion
+- 👆 **Multiple cities:** swipe between them and watch the old clouds drift away while the new ones move in
 - 📱 **Animated widgets** in 2x2, 4x2, and 4x4: they play for about 5 seconds, then stop. Each widget can show a different city
 - 🔔 **Rain alerts and a morning summary** (both optional)
 - 📈 **24-hour charts:** tap a detail card to open one
@@ -31,8 +31,11 @@ An Android weather app with realistic skies, animations that follow your finger,
 ### 🌧️ Weather effects
 ![Heavy rain, a thunderstorm, snow, and fog](docs/effects.jpg)
 
-### 📊 Cards, charts, cities, and settings
-![Detail cards, a 24-hour UV chart, the city list, and settings](docs/features.jpg)
+### ☁️ Switching cities
+![Swiping from sunny Tokyo to cloudy Jakarta: the sky clears, then new clouds grow in](docs/transition.jpg)
+
+### 📊 Cards, charts, cities, activities, and settings
+![Detail cards, a 24-hour UV chart, the city list, today's activities, and settings](docs/features.jpg)
 
 ### 📱 Widgets
 ![Widgets](docs/widget.jpg)
