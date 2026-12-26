@@ -1,5 +1,19 @@
 # Changelog (Android)
 
+## v6.0.0
+- Gaya tampilan baru: pilih ColorOS 17 atau HyperOS 4 di Pengaturan. Gaya HyperOS 4 memakai angka tipis rata kiri, prakiraan harian di atas, kartu biru tembus pandang, tombol kota di kiri dan kanan bawah, dan cahaya sentuh yang merembet ke tepi elemen di sebelahnya
+- Radar hujan: peta hujan 100 menit terakhir sampai perkiraan 1 jam ke depan di sekitar kota. Peta dasarnya ada di dalam aplikasi, jadi yang diunduh hanya gambar hujannya
+- Widget Aktivitas: jam terbaik untuk lari, jemur baju, cuci motor, motoran, dan buka jendela di layar utama
+- Widget bisa pindah kota dengan tombol panah di kanan atas
+- Widget ikut lokasi (Pengaturan > Widget): kota "lokasi saya" berganti sendiri saat berpindah tempat, walau aplikasinya tidak dibuka
+- Perbaikan: widget dan aplikasi macet di tempat lama setelah berpindah kota
+- Efek depth digambar ulang di GPU bersama langit pada frame yang sama, jadi awan di depan angka tidak lagi telat saat di-scroll
+- Langit 60 fps selama aplikasi dipakai, lalu 30 fps kalau layar tidak disentuh 30 detik dan tidak ada hujan atau salju
+- Layar gelap setelah logo hilang: diganti warna langit terakhir pada jam yang mirip
+- Cek versi baru sekali sehari, dengan tombol Unduh. Bisa dimatikan
+- Hemat baterai: gambar berhenti total saat panel terbuka penuh, widget tidak digambar ulang kalau tidak ada yang berubah, dan ikut melambat saat mode hemat baterai HP menyala
+- Hemat data: data per jam yang diunduh 48 jam (sebelumnya 168), kota yang tidak dibuka lebih jarang diperbarui, dan widget memakai data yang sudah diunduh aplikasi
+
 ## v5.1.1
 - Pindah kota: awan lama menipis dan menjauh, warna langit bergeser, lalu awan kota baru tumbuh mendekat
 - Buka aplikasi: isi halaman langsung di tempatnya tanpa animasi masuk dari bawah, dan awannya yang berkumpul

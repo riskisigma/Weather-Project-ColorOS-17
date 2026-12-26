@@ -1,4 +1,4 @@
-# Weather untuk Android (v5.1.1)
+# Weather untuk Android (v6.0.0)
 
 Isi proyek ini: aplikasi cuaca bergaya ColorOS 17 dengan langit realistis dan animasi
 pegas, ditambah widget layar utama.
@@ -32,12 +32,15 @@ Butuh Android 8.0 atau lebih baru.
 
 ## Memasang widget layar utama
 
-Tekan lama di layar utama > Widget > **Weather 2x2**, **4x2**, atau **4x4** > seret ke layar.
+Tekan lama di layar utama > Widget > **Weather 2x2**, **4x2**, **4x4**, atau **Weather Aktivitas** > seret ke layar.
 Susunannya menyesuaikan kalau ukurannya diubah. Animasinya berjalan sekitar 5 detik saat widget
 muncul, lalu berhenti.
 
 - Ketuk widget untuk membuka aplikasi di kota itu.
 - Ketuk nama kotanya untuk memilih kota lain khusus widget itu. Bawaannya kota pertama di aplikasi.
+- Ketuk panah di kanan atas untuk pindah ke kota berikutnya.
+- Supaya kota "lokasi saya" ikut berpindah tanpa membuka aplikasi, nyalakan Pengaturan > Widget > Widget ikut lokasi,
+  lalu pilih "Izinkan sepanjang waktu".
 - Data diperbarui sekitar tiap 30 menit dan saat kota, satuan, atau bahasa diubah.
 
 ## Catatan

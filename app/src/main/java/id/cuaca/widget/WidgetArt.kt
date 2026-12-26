@@ -333,8 +333,74 @@ object WidgetArt {
         }
     }
 
+    /** Tombol panah kecil di kanan atas untuk pindah kota. */
+    private fun arrow(c: Canvas, s: Spec) {
+        val x = s.w - 25f
+        val y = 24f
+        val p = paint()
+        p.color = Color.argb(58, 10, 18, 36)
+        c.drawCircle(x, y, 13f, p)
+        p.color = Color.argb(36, 255, 255, 255)
+        c.drawCircle(x, y, 13f, p)
+        p.color = Color.WHITE
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.8f
+        p.strokeCap = Paint.Cap.ROUND
+        c.drawLine(x - 2f, y - 4.4f, x + 2.4f, y, p)
+        c.drawLine(x + 2.4f, y, x - 2f, y + 4.4f, p)
+    }
+
+    /** Latar widget Aktivitas: warna langit saja. */
+    fun plain(s: Spec, scale: Float, kind: String, day: Boolean): Bitmap = layer(s, scale) { c ->
+        val g = grad(kind, day)
+        val p = paint()
+        p.shader = LinearGradient(0f, 0f, 0f, s.h, g[0], g[1], Shader.TileMode.CLAMP)
+        c.drawRect(0f, 0f, s.w, s.h, p)
+        p.shader = null
+        p.color = Color.argb(44, 8, 14, 30)
+        c.drawRect(0f, 0f, s.w, s.h, p)
+        round(c, s)
+    }
+
+    /** Daftar kegiatan dan jam terbaiknya. Yang bisa dilakukan didahulukan kalau tempatnya sempit. */
+    fun acts(ctx: Context, s: Spec, scale: Float, city: String, list: List<Act.Best>, l: String, glow: Boolean, many: Boolean): Bitmap = layer(s, scale) { c ->
+        val t = Pen(ctx, c)
+        val end = s.w - (if (many) 58f else 16f)
+        if (s.w >= 210f) {
+            val w = t.text(Txt.acts(l), 17f, 29f, 14.5f, 500, 1f, 0, end - 17f)
+            if (end - 17f - w > 60f) t.text(city, 17f + w + 8f, 29f, 12.5f, 400, 0.78f, 0, end - 25f - w)
+        } else t.text(city, 15f, 28f, 14f, 500, 1f, 0, end - 15f)
+        if (list.isEmpty()) t.text(Txt.open(l), 17f, s.h / 2f + 14f, 13f, 500, 1f, 0, s.w - 34f)
+        else {
+            val top = 40f
+            val room = s.h - top - 9f
+            val n = Math.min(list.size, Math.max(1, (room / 23.5f).toInt()))
+            val pick = list.sortedBy { if (it.why.isEmpty()) 0 else 1 }.take(n)
+            val show = list.filter { pick.contains(it) }
+            val rh = Math.min(room / n, 46f)
+            val f = if (rh > 32f) 15f else 13f
+            for ((i, b) in show.withIndex()) {
+                val m = top + rh * (i + 0.5f)
+                val y = m + f * 0.35f
+                val ok = b.why.isEmpty()
+                val a = if (ok) 1f else 0.62f
+                image(c, sprite(ctx, "ac_" + b.key), 26f, m, f + 5f, a)
+                val narrow = s.w < 210f
+                val lab = Act.label(ctx, b, l, narrow)
+                if (narrow) t.text(if (ok) lab else "–", s.w - 14f, y, 12f, 500, a, 2, s.w - 52f)
+                else {
+                    val w = t.text(lab, s.w - 17f, y, f - 0.5f, if (ok) 500 else 400, a, 2, s.w * 0.52f)
+                    t.text(Txt.act(l, b.key), 43f, y, f, 500, a, 0, s.w - 17f - w - 53f)
+                }
+            }
+        }
+        if (many) arrow(c, s)
+        if (glow) rim(c, RectF(0f, 0f, s.w, s.h), s.r, 1.2f, 0.8f)
+        round(c, s)
+    }
+
     /** Lapisan teratas: teks, prakiraan, dan garis tepi. */
-    fun text(ctx: Context, s: Spec, scale: Float, w: Wx?, l: String, glow: Boolean): Bitmap = layer(s, scale) { c ->
+    fun text(ctx: Context, s: Spec, scale: Float, w: Wx?, l: String, glow: Boolean, many: Boolean = false): Bitmap = layer(s, scale) { c ->
         val t = Pen(ctx, c)
         if (w == null) {
             t.text("--°", 16f, s.h / 2f + 6f, 40f, 600)
@@ -344,7 +410,7 @@ object WidgetArt {
             val lab = Txt.label(l, w.code)
             val hl = if (w.days.isEmpty()) "" else "${Store.temp(ctx, w.days[0].lo)}° / ${Store.temp(ctx, w.days[0].hi)}°"
             if (s.size == SMALL) {
-                t.text(w.city, 15f, 27f, 14f, 500, 1f, 0, s.w - 30f)
+                t.text(w.city, 15f, 27f, 14f, 500, 1f, 0, s.w - (if (many) 58f else 30f))
                 val ts = Math.min(50f, s.h * 0.32f)
                 t.text(tp, 14f, 31f + ts, ts, 600)
                 t.text(lab, 15f, s.h - 31f, 13.5f, 500, 1f, 0, s.w - 30f)
@@ -377,6 +443,7 @@ object WidgetArt {
                 }
             }
         }
+        if (many && w != null) arrow(c, s)
         if (glow) rim(c, RectF(0f, 0f, s.w, s.h), s.r, 1.2f, 0.8f)
         round(c, s)
     }

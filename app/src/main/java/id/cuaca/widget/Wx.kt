@@ -61,26 +61,40 @@ object Store {
         return all.firstOrNull { it.key == k } ?: all.firstOrNull()
     }
 
-    /** Ambil dari jaringan; kalau gagal pakai data tersimpan. Data kurang dari 10 menit dipakai ulang. */
+    fun key(c: City) = "wx_${c.lat},${c.lon}"
+
+    /** Data mentah terakhir satu kota, dari widget sendiri atau dari aplikasi. */
+    fun body(ctx: Context, c: City): String? = prefs(ctx).getString(key(c), null)
+
+    /** Umur data yang masih dipakai ulang: 25 menit, tengah malam atau mode hemat baterai 2 jam. */
+    private fun keep(ctx: Context): Long {
+        val h = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+        val save = ctx.getSystemService(android.os.PowerManager::class.java)?.isPowerSaveMode == true
+        return if (save || h < 5) 7200000L else 1500000L
+    }
+
+    /** Ambil dari jaringan; kalau gagal pakai data tersimpan. Data yang masih baru dipakai ulang, termasuk yang baru diunduh aplikasi. */
     fun load(ctx: Context, c: City, fresh: Boolean = false): Wx? {
         val sp = prefs(ctx)
-        val k = "wx_${c.lat},${c.lon}"
+        val k = key(c)
         val old = sp.getString(k, null)
         val age = System.currentTimeMillis() - sp.getLong(k + "_t", 0L)
-        if (!fresh && old != null && age in 0..600000L) parse(c, old)?.let { return it }
+        if (old != null && age in 0..(if (fresh) 600000L else keep(ctx))) parse(c, old)?.let { return it }
         try {
             val url = URL(
                 "https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}" +
                     "&current=temperature_2m,weather_code,is_day" +
-                    "&hourly=temperature_2m,weather_code,is_day,precipitation_probability" +
+                    "&hourly=temperature_2m,weather_code,is_day,precipitation_probability,apparent_temperature,relative_humidity_2m,wind_speed_10m,uv_index,cloud_cover,precipitation,visibility" +
                     "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
-                    "&timezone=auto&forecast_days=6"
+                    "&timezone=auto&forecast_days=6&forecast_hours=36"
             )
             val conn = url.openConnection() as HttpURLConnection
             conn.connectTimeout = 10000
             conn.readTimeout = 10000
-            val body = try { conn.inputStream.bufferedReader().use { it.readText() } } finally { conn.disconnect() }
+            var body = try { conn.inputStream.bufferedReader().use { it.readText() } } finally { conn.disconnect() }
             val w = parse(c, body)
+            // AQI per jam hanya diunduh aplikasi; yang lama tetap dipakai
+            if (old != null) try { JSONObject(old).optJSONObject("aqh")?.let { body = JSONObject(body).put("aqh", it).toString() } } catch (e: Exception) { }
             if (w != null) {
                 sp.edit().putString(k, body).putLong(k + "_t", System.currentTimeMillis()).apply()
                 return w
@@ -172,6 +186,26 @@ object Txt {
 
     fun myLoc(l: String) = pick(l, "Lokasi saya", "My location", "Lokasi saya", "Mi ubicación", "我的位置", "現在地")
     fun open(l: String) = pick(l, "Buka aplikasi", "Open the app", "Buka aplikasi", "Abre la app", "请打开应用", "アプリを開く")
+    fun tomorrow(l: String) = pick(l, "Besok", "Tomorrow", "Esok", "Mañana", "明天", "明日")
+    fun acts(l: String) = pick(l, "Aktivitas hari ini", "Today's activities", "Aktiviti hari ini", "Actividades de hoy", "今日活动", "今日のアクティビティ")
+    fun next(l: String) = pick(l, "Kota berikutnya", "Next city", "Bandar seterusnya", "Siguiente ciudad", "下一个城市", "次の都市")
+    fun act(l: String, k: String) = when (k) {
+        "run" -> pick(l, "Lari", "Running", "Berlari", "Correr", "跑步", "ランニング")
+        "dry" -> pick(l, "Jemur baju", "Drying laundry", "Jemur baju", "Tender la ropa", "晾衣服", "洗濯物干し")
+        "wash" -> pick(l, "Cuci motor", "Washing the bike", "Cuci motosikal", "Lavar la moto", "洗车", "洗車")
+        "ride" -> pick(l, "Motoran", "Riding", "Menunggang motosikal", "Pasear en moto", "骑摩托", "ツーリング")
+        else -> pick(l, "Buka jendela", "Opening windows", "Buka tingkap", "Abrir ventanas", "开窗通风", "窓を開ける")
+    }
+    fun why(l: String, k: String) = when (k) {
+        "rain" -> pick(l, "Terlalu sering hujan", "Too rainy", "Terlalu kerap hujan", "Demasiada lluvia", "降雨太频繁", "雨が多すぎます")
+        "hot" -> pick(l, "Terlalu panas", "Too hot", "Terlalu panas", "Demasiado calor", "太热", "暑すぎます")
+        "cold" -> pick(l, "Terlalu dingin", "Too cold", "Terlalu sejuk", "Demasiado frío", "太冷", "寒すぎます")
+        "uv" -> pick(l, "Sinar UV terlalu kuat", "UV is too strong", "Sinaran UV terlalu kuat", "Radiación UV muy alta", "紫外线过强", "紫外線が強すぎます")
+        "aqi" -> pick(l, "Udara sedang tidak sehat", "Air quality is poor", "Udara tidak sihat", "Mala calidad del aire", "空气质量差", "空気が良くありません")
+        "hum" -> pick(l, "Udara terlalu lembap", "Air is too humid", "Udara terlalu lembap", "Demasiada humedad", "空气太潮湿", "湿度が高すぎます")
+        "wind" -> pick(l, "Angin terlalu kencang", "Too windy", "Angin terlalu kuat", "Demasiado viento", "风太大", "風が強すぎます")
+        else -> pick(l, "Kabut tebal", "Dense fog", "Kabus tebal", "Niebla densa", "浓雾", "濃い霧")
+    }
     fun now(l: String) = pick(l, "Kini", "Now", "Kini", "Ahora", "现在", "今")
     fun today(l: String) = pick(l, "Hari ini", "Today", "Hari ini", "Hoy", "今天", "今日")
     fun choose(l: String) = pick(l, "Kota untuk widget", "City for this widget", "Bandar untuk widget", "Ciudad del widget", "小组件城市", "ウィジェットの都市")

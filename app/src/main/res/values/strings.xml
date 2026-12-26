@@ -3,5 +3,6 @@
     <string name="widget_name">Weather 4x2</string>
     <string name="widget_small_name">Weather 2x2</string>
     <string name="widget_large_name">Weather 4x4</string>
+    <string name="widget_act_name">Weather Activities</string>
     <string name="widget_config">Widget city</string>
 </resources>

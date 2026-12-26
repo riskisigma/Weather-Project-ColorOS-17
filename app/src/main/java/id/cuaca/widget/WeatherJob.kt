@@ -68,6 +68,7 @@ class WeatherJob : JobService() {
         private fun check(ctx: Context) {
             val s = Store.settings(ctx)
             if (Build.VERSION.SDK_INT >= 33 && ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
+            if (Loc.sync(ctx)) WeatherWidget.refreshAll(ctx)
             val all = Store.cities(ctx)
             val c = all.firstOrNull { it.key == "loc" } ?: all.firstOrNull() ?: return
             val cal = Calendar.getInstance()

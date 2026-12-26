@@ -57,7 +57,7 @@ class WidgetConfig : Activity() {
 
         val rows = ArrayList<Pair<String, String>>()
         rows.add(Pair("", Txt.first(lg)))
-        for (c in cities) rows.add(Pair(c.key, c.name))
+        for (c in cities) rows.add(Pair(c.key, if (c.key == "loc" && c.name != Txt.myLoc(lg)) "${c.name} (${Txt.myLoc(lg)})" else c.name))
         val chosen = if (rows.any { it.first == cur }) cur else ""
         for ((key, name) in rows) {
             val t = TextView(this)
