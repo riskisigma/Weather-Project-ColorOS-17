@@ -1,5 +1,20 @@
 [
  {
+  "tag_name": "V6.0.0",
+  "name": "Weather 6.0.0",
+  "published_at": "2026-12-26T05:30:06Z",
+  "prerelease": false,
+  "body": "## 🌦️ Weather 6.0.0\r\n### A second look, a rain radar, and widgets that move with you.\r\n\r\n### ✨ New\r\n- 🎨 **HyperOS 4 style:** choose between ColorOS 17 and HyperOS 4 in Settings\r\n- 🛰️ **Rain radar:** see the rain around your city, from the last 100 minutes to one hour ahead\r\n- 🏃 **Activities widget:** the best hours for running, drying laundry, washing the bike, riding, and opening windows\r\n- ➡️ **Switch cities on the widget:** tap the arrow in the top-right corner\r\n- 📍 **Widgets follow your location:** turn it on in Settings > Widgets, then choose \"Allow all the time\"\r\n- 🆕 **Update check:** the app tells you when a new version is out. You can turn it off\r\n\r\n### 🎬 Smoother\r\n- ☁️ Depth clouds now move together with the temperature while you scroll\r\n- 🌤️ The sky aims for 60 fps while you use the app in Auto and High modes\r\n- 🚀 The dark screen after the logo is replaced with sky colors\r\n\r\n### 🔋 Lighter\r\n- 🪫 Drawing slows down when the screen is idle and stops behind open panels\r\n- 📶 Smaller weather downloads, shared between the app and widgets\r\n\r\n### 🐛 Fixed\r\n- 📱 Widgets no longer stay stuck on one city\r\n\r\n### 📥 Install\r\nRequires Android 8.0 or later. Install it over 5.0.0 or newer to keep your cities and settings. On 4.3.0 or older, uninstall the old version first.\r\n\r\nℹ️ Rain data: LibreWXR (CC BY 4.0), NOAA. In places without radar coverage, including most of Indonesia, it is estimated from satellites, so small showers may be off.",
+  "html_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/tag/V6.0.0",
+  "assets": [
+   {
+    "name": "Weather.6.0.0.apk",
+    "size": 3821963,
+    "browser_download_url": "https://github.com/riskisigma/Weather-Project-ColorOS-17/releases/download/V6.0.0/Weather.6.0.0.apk"
+   }
+  ]
+ },
+ {
   "tag_name": "V5.1.1",
   "name": "Weather 5.1.1",
   "published_at": "2026-12-23T03:02:10Z",
